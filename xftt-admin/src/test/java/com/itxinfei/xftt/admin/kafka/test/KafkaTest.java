@@ -14,7 +14,7 @@ public class KafkaTest {
     @Test
     public void test(){
         try {
-            kafkaTemplate.send("topic.test","123KEY","itcast...");
+            kafkaTemplate.send("topic.test","123KEY","itxinfei...");
             System.out.println("==========消息发送了============");
             Thread.sleep(5000000);
         } catch (InterruptedException e) {
