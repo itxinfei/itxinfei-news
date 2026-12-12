@@ -35,7 +35,7 @@
     import Api from '@/apis/search_result/api'
 
     export default {
-        name: 'Xftt-Home',
+        name: 'News-Home',
         components: {Home_Bar,WxcTabPage, Item0,Item1,Item3,WxcPanItem},
         props:{
             keyword:''//当前搜索的关键字

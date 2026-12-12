@@ -4,7 +4,7 @@ Navicat MySQL Data Transfer
 Source Server         : mysql
 Source Server Version : 50540
 Source Host           : localhost:3306
-Source Database       : xftt
+Source Database       : itxinfei_news
 
 Target Server Type    : MYSQL
 Target Server Version : 50540
