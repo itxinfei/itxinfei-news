@@ -8,7 +8,7 @@
   import util from "@/utils/font"
 
 export default {
-  name: 'Xftt-App',
+  name: 'News-App',
   created () {
     util.initIconFont();
   }

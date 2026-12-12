@@ -38,7 +38,7 @@
         </el-date-picker>
       </el-form-item>
       <el-form-item label="内容">
-        <XfttEditor ref="xfttEditor" :data="FormData.content" @addImg="selectXfttImg"/>
+        <NewsEditor ref="xfttEditor" :data="FormData.content" @addImg="selectNewsImg"/>
       </el-form-item>
       <el-form-item label="封面">
         <el-radio-group v-model="FormData.type">
@@ -119,7 +119,7 @@
 </template>
 
 <script>
-  import XfttEditor from "@/components/editor/itxinfei-news-editor.vue";
+  import NewsEditor from "@/components/editor/itxinfei-news-editor.vue";
   import Upload from "@/components/Upload/upload.vue";
   import { getArticleById } from "@/api/content";
   import {
@@ -129,8 +129,8 @@
     modifyArticles
   } from "@/api/publish";
   export default {
-    name: "Xftt",
-    components: { Upload,XfttEditor },
+    name: "News",
+    components: { Upload,NewsEditor },
     data() {
       return {
         FormData: {
@@ -203,7 +203,7 @@
       uploadSuccess(url) {
         this.selectedImg = { url }; //将上传的图片认为是新组件
       },
-      selectXfttImg(key){
+      selectNewsImg(key){
         this.currentType.key = key;
         this.currentType.type="insert"
         this.uploadPic();

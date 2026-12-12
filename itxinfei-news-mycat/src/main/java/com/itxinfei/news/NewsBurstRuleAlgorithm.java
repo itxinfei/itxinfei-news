@@ -3,7 +3,7 @@ package com.itxinfei.news;
 import io.mycat.config.model.rule.RuleAlgorithm;
 import io.mycat.route.function.AbstractPartitionAlgorithm;
 
-public class XfttBurstRuleAlgorithm extends AbstractPartitionAlgorithm implements RuleAlgorithm {
+public class NewsBurstRuleAlgorithm extends AbstractPartitionAlgorithm implements RuleAlgorithm {
 
     private Long volume;
     private Integer step;

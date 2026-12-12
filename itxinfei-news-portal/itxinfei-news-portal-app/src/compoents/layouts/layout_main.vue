@@ -12,7 +12,7 @@
     import Menu from "@/compoents/menus/menu";
 
     export default {
-        name: 'Xftt-Layout-Mian',
+        name: 'News-Layout-Mian',
         components: {Menu}
     }
 </script>

@@ -43,7 +43,7 @@
   const modal = weex.requireModule("modal")
 
   export default {
-    name: 'Xftt-Home',
+    name: 'News-Home',
     components: {Home_Bar,WxcTabPage, Item0,Item1,Item3,WxcPanItem},
     data: () => ({
       api:null,// API
