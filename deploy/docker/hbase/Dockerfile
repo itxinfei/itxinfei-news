@@ -2,7 +2,7 @@
 # 镜像源无社区 2.6.x tag，改为本地固定版本构建：
 # 基础镜像 eclipse-temurin:17.0.15_6-jre（已验证存在）；
 # 二进制 tar 包在宿主机预下载（mirrors.aliyun.com/apache/hbase/2.6.7），构建期零外网依赖。
-FROM eclipse-temurin:17.0.15_6-jre
+FROM eclipse-temurin:17.0.21_1-jre
 
 ENV HBASE_VERSION=2.6.7 \
     HBASE_HOME=/opt/hbase
