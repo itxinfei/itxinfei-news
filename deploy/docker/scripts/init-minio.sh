@@ -10,7 +10,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export MINIO_ENDPOINT="${MINIO_ENDPOINT:-http://${MW_HOST:-192.168.20.88}:9000}"
 export MINIO_ACCESS_KEY="${MINIO_ROOT_USER:-minioadmin}"
 export MINIO_SECRET_KEY="${MINIO_ROOT_PASSWORD:-itxinfei123}"
-export MINIO_BUCKET="${XFTT_BUCKET:-itxinfei-news}"
+export MINIO_BUCKET="${ITXINFEI_NEWS_BUCKET:-itxinfei-news}"
 
 echo ">>> 对象存储 ${MINIO_ENDPOINT} | bucket=${MINIO_BUCKET}"
 python3 "$HERE/s3_public_bucket.py"

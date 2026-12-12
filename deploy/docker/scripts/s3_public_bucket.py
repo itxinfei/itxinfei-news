@@ -3,7 +3,7 @@
 
 背景：共享栈的 minio 容器已改用 RustFS（S3 兼容，镜像内无 mc）。
 默认值与《部署手册-中间件与数据》一致：endpoint 192.168.20.88:9000、
-minioadmin/itxinfei123、bucket xftt；均可用环境变量覆盖。
+minioadmin/itxinfei123、bucket itxinfei-news；均可用环境变量覆盖。
 
 用法：python3 s3_public_bucket.py
 """
@@ -18,7 +18,7 @@ from urllib.parse import quote
 ENDPOINT = os.getenv("MINIO_ENDPOINT", "http://192.168.20.88:9000")
 ACCESS_KEY = os.getenv("MINIO_ACCESS_KEY", "minioadmin")
 SECRET_KEY = os.getenv("MINIO_SECRET_KEY", "itxinfei123")
-BUCKET = os.getenv("MINIO_BUCKET", "xftt")
+BUCKET = os.getenv("MINIO_BUCKET", "itxinfei-news")
 REGION = os.getenv("AWS_REGION", "us-east-1")
 SERVICE = "s3"
 

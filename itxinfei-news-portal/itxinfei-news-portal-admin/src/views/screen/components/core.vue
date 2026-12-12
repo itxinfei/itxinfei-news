@@ -2,7 +2,7 @@
     <div class="wcore" :style="{height:getHeightPx()}">
       <div class="spirographs" ref="spirographs" :style="{height:getHeightPx()}"></div>
       <div class="text" :style="{height:getHeightPx(),lineHeight:getHeightPx()}">
-        <span ref="text">WELCOME-TO-XFTT-SCREEN</span>
+        <span ref="text">WELCOME-TO-ITXINFEI-SCREEN</span>
       </div>
     </div>
 </template>
@@ -51,7 +51,7 @@
           getValue:function(){
             let p = parseInt(Math.random()*1000)%5
             if(p==0){
-              return "WELCOME-TO-XFTT-SCREEN"
+              return "WELCOME-TO-ITXINFEI-SCREEN"
             }else
               return (this.value || 0).toString().replace(/(\d)(?=(?:\d{3})+$)/g, '$1,');
           },
