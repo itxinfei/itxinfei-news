@@ -7,7 +7,7 @@
 #   VM_PASS=123456 bash deploy/docker/scripts/verify-kafka-naming.sh test 192.168.20.88 itxinfei
 #
 # 校验四项:
-#   1) maven 渲染产物 xftt-common/target/classes/kafka.properties 的 group/topic 格式
+#   1) maven 渲染产物 itxinfei-news-common/target/classes/kafka.properties 的 group/topic 格式
 #   2) nacos 9 个服务配置集不得再声明 kafka.group（否则会覆盖 classpath 渲染结果）
 #   3) VM 上不得存在旧前缀 kafka.topic.*，且 5 个统一命名的业务 topic 必须存在
 #   4) VM 消费组不得含未解析占位符 ${，且 article 的两个组必须存在
@@ -22,9 +22,9 @@ VM_USER="${3:-itxinfei}"
 
 # 脚本位于 <仓库>/deploy/docker/scripts/，回退三层到仓库根
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-RENDERED="$ROOT_DIR/xftt-common/target/classes/kafka.properties"
+RENDERED="$ROOT_DIR/itxinfei-news-common/target/classes/kafka.properties"
 NACOS_HOST="192.168.20.88:8848"
-NACOS_NAMESPACE="xftt"
+NACOS_NAMESPACE="itxinfei-news"
 NACOS_SERVICES="login article behavior user media admin crawler images migration"
 
 PASS=0
@@ -46,14 +46,14 @@ fi
 
 echo "== 1. maven 渲染产物 (${RENDERED#$ROOT_DIR/}) =="
 if [ ! -f "$RENDERED" ]; then
-  bad "未找到渲染产物，请先执行 mvn package（或先构建 xftt-common）"
+  bad "未找到渲染产物，请先执行 mvn package（或先构建 itxinfei-news-common）"
 else
-  grep -q "^kafka\.group=xftt\.${ENV_SUFFIX}\.\${spring\.application\.name}$" "$RENDERED"
-  check $? "kafka.group = xftt.${ENV_SUFFIX}.\${spring.application.name}（profile=${ENV_SUFFIX}）"
+  grep -q "^kafka\.group=itxinfei-news\.${ENV_SUFFIX}\.\${spring\.application\.name}$" "$RENDERED"
+  check $? "kafka.group = itxinfei-news.${ENV_SUFFIX}.\${spring.application.name}（profile=${ENV_SUFFIX}）"
   for key in submit-article-auth article-audit-success article-incr-handle hot-article article-update-bus; do
-    # 值必须落在统一前缀下：xftt.topic.<业务>.<env>
-    grep -Eq "^kafka\.topic\.${key}=xftt\.topic\..*\.${ENV_SUFFIX}$" "$RENDERED"
-    check $? "kafka.topic.${key} 为 xftt.topic.*.${ENV_SUFFIX}"
+    # 值必须落在统一前缀下：itxinfei-news.topic.<业务>.<env>
+    grep -Eq "^kafka\.topic\.${key}=itxinfei-news\.topic\..*\.${ENV_SUFFIX}$" "$RENDERED"
+    check $? "kafka.topic.${key} 为 itxinfei-news.topic.*.${ENV_SUFFIX}"
   done
   if grep -q "^kafka\.topic\.admin-test=" "$RENDERED"; then
     bad "仍存在自引用死行 kafka.topic.admin-test"
@@ -64,22 +64,22 @@ fi
 
 echo "== 2. nacos 配置集 =="
 TOKEN="$(curl -s -m 10 -X POST "http://${NACOS_HOST}/nacos/v1/auth/login" \
-  --data-urlencode "username=${NACOS_AUTH_USER:-xftt}" \
+  --data-urlencode "username=${NACOS_AUTH_USER:-itxinfei-news}" \
   --data-urlencode "password=${NACOS_AUTH_PASSWORD:-123456}" \
   | sed -n 's/.*"accessToken":"\([^"]*\)".*/\1/p')"
 if [ -z "$TOKEN" ]; then
   bad "nacos 登录失败（${NACOS_HOST}）"
 else
   for svc in $NACOS_SERVICES; do
-    CONTENT="$(curl -s -m 10 "http://${NACOS_HOST}/nacos/v3/admin/cs/config?dataId=xftt-${svc}.properties&groupName=DEFAULT_GROUP&namespaceId=${NACOS_NAMESPACE}&content=&accessToken=${TOKEN}")"
+    CONTENT="$(curl -s -m 10 "http://${NACOS_HOST}/nacos/v3/admin/cs/config?dataId=itxinfei-news-${svc}.properties&groupName=DEFAULT_GROUP&namespaceId=${NACOS_NAMESPACE}&content=&accessToken=${TOKEN}")"
     if echo "$CONTENT" | grep -q '"code":10000'; then
-      bad "xftt-${svc}.properties 读取失败：$(echo "$CONTENT" | head -c 120)"
+      bad "itxinfei-news-${svc}.properties 读取失败：$(echo "$CONTENT" | head -c 120)"
       continue
     fi
     if echo "$CONTENT" | grep -q "kafka\.group="; then
-      bad "xftt-${svc}.properties 仍声明 kafka.group（会覆盖 classpath 渲染值）"
+      bad "itxinfei-news-${svc}.properties 仍声明 kafka.group（会覆盖 classpath 渲染值）"
     else
-      ok "xftt-${svc}.properties 未声明 kafka.group"
+      ok "itxinfei-news-${svc}.properties 未声明 kafka.group"
     fi
   done
 fi
@@ -103,11 +103,11 @@ else
     ok "无旧前缀 kafka.topic.*"
   fi
   for name in \
-    "xftt.topic.submit.article.auth.sigle.${ENV_SUFFIX}" \
-    "xftt.topic.article.audit.success.sigle.${ENV_SUFFIX}" \
-    "xftt.topic.article.incr.handle.sigle.${ENV_SUFFIX}" \
-    "xftt.topic.hot.article.sigle.${ENV_SUFFIX}" \
-    "xftt.topic.app.article.update.bus.${ENV_SUFFIX}"; do
+    "itxinfei-news.topic.submit.article.auth.sigle.${ENV_SUFFIX}" \
+    "itxinfei-news.topic.article.audit.success.sigle.${ENV_SUFFIX}" \
+    "itxinfei-news.topic.article.incr.handle.sigle.${ENV_SUFFIX}" \
+    "itxinfei-news.topic.hot.article.sigle.${ENV_SUFFIX}" \
+    "itxinfei-news.topic.app.article.update.bus.${ENV_SUFFIX}"; do
     if echo "$TOPICS" | grep -qx "$name"; then
       ok "topic 存在: $name"
     else
@@ -127,7 +127,7 @@ else
   else
     ok "消费组无 \${...} 字面量"
   fi
-  for g in "xftt.${ENV_SUFFIX}.xftt-article" "xftt.${ENV_SUFFIX}.xftt-article_stream_aid"; do
+  for g in "itxinfei-news.${ENV_SUFFIX}.itxinfei-news-article" "itxinfei-news.${ENV_SUFFIX}.itxinfei-news-article_stream_aid"; do
     if echo "$GROUP_LIST" | grep -qx "$g"; then
       ok "消费组存在: $g"
     else

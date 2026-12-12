@@ -1,0 +1,73 @@
+/**
+ * itxinfei-news-app 设计令牌 —— 唯一取值来源，对应 DESIGN.md 第 3-4 节。
+ * 页面/组件样式一律 var() 引用；长度单位统一 rpx（750rpx = 屏宽）。
+ */
+:root {
+  /* ===== 品牌 ===== */
+  --brand: #f74346;            /* 主色；旧 #ED4040 / #ff6b35 全部废弃 */
+  --brand-dark: #d93a3d;
+  --brand-subtle: #fff1f0;     /* 主色浅底 */
+
+  /* ===== 文字 ===== */
+  --text-title: #1a1a1a;
+  --text-body: #4e5969;
+  --text-secondary: #86909c;
+  --text-placeholder: #a9aeb8;
+  --text-inverse: #ffffff;
+
+  /* ===== 面 ===== */
+  --surface-page: #f7f7f7;     /* 页面底色 */
+  --surface-card: #ffffff;     /* 卡片底 */
+  --surface-muted: #f2f3f5;    /* 输入框/缩略图占位底 */
+  --surface-brand: #fff1f0;
+  /* 品牌色头部上的白色层级（半透明白无对应实色 token，单独登记） */
+  --white-30: rgba(255, 255, 255, 0.3);
+  --white-70: rgba(255, 255, 255, 0.7);
+  --white-85: rgba(255, 255, 255, 0.85);
+
+  /* ===== 线 ===== */
+  --line: #e5e6eb;
+  --line-strong: #c9cdd4;
+
+  /* ===== 语义 ===== */
+  --success: #07c160;
+  --success-bg: #e8f7ee;
+  --warning: #ff9500;
+  --warning-bg: #fff4e5;
+  --danger: #de3026;
+  --danger-bg: #fdecea;
+
+  /* ===== 间距（rpx） ===== */
+  --space-1: 4rpx;
+  --space-2: 8rpx;
+  --space-3: 12rpx;
+  --space-4: 16rpx;
+  --space-5: 20rpx;
+  --space-6: 24rpx;
+  --space-8: 32rpx;
+  --space-10: 40rpx;
+
+  /* ===== 圆角（rpx） ===== */
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-lg: 16rpx;
+  --radius-pill: 999rpx;
+
+  /* ===== 字号（rpx） ===== */
+  --font-caption: 22rpx;
+  --font-body: 28rpx;
+  --font-title: 32rpx;
+  --font-strong: 36rpx;
+  --font-display: 48rpx;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ===== 阴影与遮罩 ===== */
+  --shadow-pop: 0 -8rpx 24rpx rgba(0, 0, 0, 0.08);
+  --mask: rgba(0, 0, 0, 0.45);
+
+  /* ===== 组件尺寸 ===== */
+  /* 评论输入条高度（含上下内边距），列表底部留白需与其对齐 */
+  --composer-height: 152rpx;
+}

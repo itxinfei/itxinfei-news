@@ -32,12 +32,12 @@
 
 | 日期 | 模块 | 变更内容 | 提交 |
 |---|---|---|---|
-| 2026-10-22 | xftt-app | APP-F11 搜索闭环：搜索页对接 ES 关键词搜索、联想词与历史接口 | `067bf2b2` |
+| 2026-10-22 | itxinfei-news-app | APP-F11 搜索闭环：搜索页对接 ES 关键词搜索、联想词与历史接口 | `067bf2b2` |
 | 2026-10-22 | 前端三端 | 主题色统一为头条设计令牌（#ED4040）；APP 首页新增搜索胶囊顶栏与搜索页 | `ef878965` |
-| 2026-10-22 | xftt-article / behavior | 补齐 APP 端频道与评论后端接口，前端行为接口对齐 behavior 服务 | `68d5eb06` |
-| 2026-10-22 | xftt-app | 频道接口动态加载，详情页新增评论栏与分享栏 | `559b29f1` |
-| 2026-10-22 | 前端三端 | 重构为 xftt-app（uni-app Vue3）、xftt-wemedia 与 xftt-admin（Vue3 + Element Plus） | `c4c90d4d` |
-| 2026-10-22 | 后端全量 | 新增 xftt-* 微服务模块（com.xftt 包迁移后的完整代码） | `13d78655` |
+| 2026-10-22 | itxinfei-news-article / behavior | 补齐 APP 端频道与评论后端接口，前端行为接口对齐 behavior 服务 | `68d5eb06` |
+| 2026-10-22 | itxinfei-news-app | 频道接口动态加载，详情页新增评论栏与分享栏 | `559b29f1` |
+| 2026-10-22 | 前端三端 | 重构为 itxinfei-news-app（uni-app Vue3）、itxinfei-news-wemedia 与 itxinfei-news-admin（Vue3 + Element Plus） | `c4c90d4d` |
+| 2026-10-22 | 后端全量 | 新增 itxinfei-news-* 微服务模块（com.itxinfei-news 包迁移后的完整代码） | `13d78655` |
 
 ### docs（文档）
 
@@ -57,8 +57,8 @@
 
 | 日期 | 模块 | 变更内容 | 提交 |
 |---|---|---|---|
-| 2026-10-22 | 后端全量 | 删除旧 xinfei-leadnews-* 模块（已迁移至 xftt-* 与 com.xftt 包） | `18fbba27` |
-| 2026-10-22 | 基础设施 | SCG 5 新前缀配置、MyCat com.xftt 包迁移与文档更新 | `a38f6902` |
+| 2026-10-22 | 后端全量 | 删除旧 xinfei-leadnews-* 模块（已迁移至 itxinfei-news-* 与 com.itxinfei-news 包） | `18fbba27` |
+| 2026-10-22 | 基础设施 | SCG 5 新前缀配置、MyCat com.itxinfei-news 包迁移与文档更新 | `a38f6902` |
 | 2026-10-21 | 后端全量 | 升级至 Spring Boot 4.1.1 与 JDK 25 | `b0fbd287` |
 
 ---

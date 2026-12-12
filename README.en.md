@@ -1,4 +1,4 @@
-# Xinfei Headlines (xftt)
+# Xinfei Headlines (itxinfei-news)
 
 [中文](README.md) · English
 
@@ -25,7 +25,7 @@ This is not a demo: every service starts on its own, the gateway is the only ent
 | Search / cache | Elasticsearch 9.5.7 + Redis |
 | Other | FastDFS + ZooKeeper + Quartz; identity verification via OCR and face comparison |
 
-Services: `xftt-gateway` (10000, single entry), `xftt-login` (9001), `xftt-article` (9003), `xftt-behavior` (9004) and their companions.
+Services: `itxinfei-news-gateway` (10000, single entry), `itxinfei-news-login` (9001), `itxinfei-news-article` (9003), `itxinfei-news-behavior` (9004) and their companions.
 
 ## License
 

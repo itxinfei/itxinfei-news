@@ -1,14 +1,14 @@
-# 心飞头条 xftt —— 增量中间件（共享栈之外的遗留组件）
+# 心飞头条 itxinfei-news —— 增量中间件（共享栈之外的遗留组件）
 # 版本/端口/凭据统一按《部署手册-中间件与数据》(2026-11) 定版执行：
 #   Kafka 4.4.0 / Elasticsearch(+Kibana) 9.5.7 / MongoDB 8.2.12 / ZooKeeper 3.9.3 /
 #   MySQL 8.4.13 / Redis 8.10.3 / Nacos 3.3.0 / MinIO RELEASE.2026-06-06T02-44-06Z /
 #   RabbitMQ 4.4.0 均由共享栈 /opt/middleware 提供（容器名无前缀），本文件不重复部署。
 # 默认地址统一 192.168.20.88，全部使用 §3 标准端口。
 
-name: xftt-extra
+name: itxinfei-news-extra
 
 services:
-  # ---------- HBase 2.6.7（手册 §2 遗留组件，仅 xftt 冷数据迁移使用）----------
+  # ---------- HBase 2.6.7（手册 §2 遗留组件，仅 itxinfei-news 冷数据迁移使用）----------
   # 本地构建：hbase/Dockerfile（Apache 官方二进制 2.6.7，镜像源无社区 2.6.x tag）
   # 部署形态：伪分布式（distributed=true）+ host 网络 + 共享 ZooKeeper(2181)。
   # 不用 standalone 的原因：local cluster 下 hbase.regionserver.hostname 既作 IPC bind 又作通告地址，

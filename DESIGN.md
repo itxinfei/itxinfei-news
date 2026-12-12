@@ -1,6 +1,6 @@
-# 心飞头条（xftt）设计语言基线
+# 心飞头条（itxinfei-news）设计语言基线
 
-> 真源：本文件是 xftt 全部前端的唯一设计口径。各端令牌只能映射到本文件，禁止自造色值与尺度。
+> 真源：本文件是 itxinfei-news 全部前端的唯一设计口径。各端令牌只能映射到本文件，禁止自造色值与尺度。
 >
 > 修订顺序：先改本文件 → 再改各端令牌文件 → 再改页面。
 
@@ -8,10 +8,10 @@
 
 | 端 | 技术栈（实测） | 令牌文件 | 状态 |
 |---|---|---|---|
-| `xftt-web/xftt-admin` | Vue ^3.5.46 / Element Plus ^2.14.9 / Pinia ^4.1.0 / Vite ^8.4.1 / TS ^6.0.3 | `src/theme.css` | 在用 |
-| `xftt-web/xftt-wemedia` | Vue ^3.5.46 / Element Plus ^2.14.9 / Pinia ^4.1.0 / Vite ^8.4.1 / TS ^6.0.3 | `src/tokens.css` | 在用 |
-| `xftt-web/xftt-app` | uni-app / Vue ^3.4.21 / Pinia ^2.2.6 / Vite ^5.4.8 / TS ^5.5.4 | `src/tokens.css` | 在用 |
-| `xftt-portal/**`（三套） | Vue ^2.6.5 / Element UI ^2.4.11 | `src/styles/variables.scss` | **冻结**，只修 bug 不加新页面 |
+| `itxinfei-news-web/itxinfei-news-admin` | Vue ^3.5.46 / Element Plus ^2.14.9 / Pinia ^4.1.0 / Vite ^8.4.1 / TS ^6.0.3 | `src/theme.css` | 在用 |
+| `itxinfei-news-web/itxinfei-news-wemedia` | Vue ^3.5.46 / Element Plus ^2.14.9 / Pinia ^4.1.0 / Vite ^8.4.1 / TS ^6.0.3 | `src/tokens.css` | 在用 |
+| `itxinfei-news-web/itxinfei-news-app` | uni-app / Vue ^3.4.21 / Pinia ^2.2.6 / Vite ^5.4.8 / TS ^5.5.4 | `src/tokens.css` | 在用 |
+| `itxinfei-news-portal/**`（三套） | Vue ^2.6.5 / Element UI ^2.4.11 | `src/styles/variables.scss` | **冻结**，只修 bug 不加新页面 |
 
 ## 2. 品牌色：存在冲突，待拍板
 
@@ -19,10 +19,10 @@
 
 | 来源 | 值 | 依据 |
 |---|---|---|
-| `xftt-web/xftt-admin/src/theme.css`、`xftt-wemedia` 侧 | `#ED4040` | 注释写「今日头条设计令牌主题」，`--el-color-primary` 与 `--brand` 同为该值 |
-| `xftt-web/xftt-app/src/tokens.css` | `#F74346` | 注释写「主色；旧 `#ED4040` / `#ff6b35` 全部废弃」 |
+| `itxinfei-news-web/itxinfei-news-admin/src/theme.css`、`itxinfei-news-wemedia` 侧 | `#ED4040` | 注释写「今日头条设计令牌主题」，`--el-color-primary` 与 `--brand` 同为该值 |
+| `itxinfei-news-web/itxinfei-news-app/src/tokens.css` | `#F74346` | 注释写「主色；旧 `#ED4040` / `#ff6b35` 全部废弃」 |
 
-裁决建议：以 `xftt-app` 的 `#F74346` 为全端唯一主色（它是明确声明废弃旧值的一侧），把 admin 与 wemedia 的 `#ED4040` 收敛过去。**这条待你拍板后执行**，执行前新页面按 `#ED4040` 写会与 C 端不一致，须注意。
+裁决建议：以 `itxinfei-news-app` 的 `#F74346` 为全端唯一主色（它是明确声明废弃旧值的一侧），把 admin 与 wemedia 的 `#ED4040` 收敛过去。**这条待你拍板后执行**，执行前新页面按 `#ED4040` 写会与 C 端不一致，须注意。
 
 收敛后令牌口径：
 
@@ -33,7 +33,7 @@
 | `--brand-dark` | `#D93A3D` | 按压 |
 | `--brand-subtle` | `#FFF1F0` | 主色浅底 |
 
-## 3. 中性与语义色（`xftt-app/tokens.css` 实测值）
+## 3. 中性与语义色（`itxinfei-news-app/tokens.css` 实测值）
 
 | 令牌 | 值 | 用途 |
 |---|---|---|
@@ -81,4 +81,4 @@
 
 1. 拍板主色（`#F74346` vs `#ED4040`）。
 2. 拍板后把 admin / wemedia 的 `--el-color-primary` 六档与 `--brand` 成套改齐。
-3. `xftt-portal` 三套 Vue 2 工程保持冻结，不参与令牌收敛。
+3. `itxinfei-news-portal` 三套 Vue 2 工程保持冻结，不参与令牌收敛。
