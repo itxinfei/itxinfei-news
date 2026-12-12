@@ -38,7 +38,7 @@
         </el-date-picker>
       </el-form-item>
       <el-form-item label="内容">
-        <NewsEditor ref="xfttEditor" :data="FormData.content" @addImg="selectNewsImg"/>
+        <NewsEditor ref="newsEditor" :data="FormData.content" @addImg="selectNewsImg"/>
       </el-form-item>
       <el-form-item label="封面">
         <el-radio-group v-model="FormData.type">
@@ -224,7 +224,7 @@
             this.threePicList[this.currentType.index] = this.selectedImg.url; //找到那条记录更新
             this.$forceUpdate(); //由于直接改变的对象 所以这里强制更新下
           } else if (this.currentType.type == "insert") {
-            this.$refs['xfttEditor'].saveImage(this.currentType.key,this.selectedImg.url)
+            this.$refs['newsEditor'].saveImage(this.currentType.key,this.selectedImg.url)
           }
         }
         this.currentType = {}; //清空类型缓存
@@ -297,7 +297,7 @@
         let data = {
           ...this.FormData,
           images: images,
-          content:this.$refs.xfttEditor.getContent()
+          content:this.$refs.newsEditor.getContent()
         }; //请求参数
         if (!draft) {
           //非草稿需要校验
