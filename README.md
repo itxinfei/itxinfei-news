@@ -5,17 +5,17 @@
 
   <p>
     <b>GitHub Pages</b>　
-    <a href="https://itxinfei.github.io/xftt/"><b>🌐 官网</b></a> ·
-    <a href="https://itxinfei.github.io/xftt/demo/admin/"><b>🖥 后台演示</b></a> ·
-    <a href="https://itxinfei.github.io/xftt/demo/app/"><b>📱 读者端</b></a> ·
-    <a href="https://itxinfei.github.io/xftt/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
+    <a href="https://itxinfei.github.io/itxinfei-news/"><b>🌐 官网</b></a> ·
+    <a href="https://itxinfei.github.io/itxinfei-news/demo/admin/"><b>🖥 后台演示</b></a> ·
+    <a href="https://itxinfei.github.io/itxinfei-news/demo/app/"><b>📱 读者端</b></a> ·
+    <a href="https://itxinfei.github.io/itxinfei-news/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
   </p>
   <p>
     <b>Cloudflare</b>　
-    <a href="https://itxinfei-xftt.pages.dev/xftt/"><b>🌐 官网</b></a> ·
-    <a href="https://itxinfei-xftt.pages.dev/xftt/demo/admin/"><b>🖥 后台演示</b></a> ·
-    <a href="https://itxinfei-xftt.pages.dev/xftt/demo/app/"><b>📱 读者端</b></a> ·
-    <a href="https://itxinfei-xftt.pages.dev/xftt/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
+    <a href="https://itxinfei-xftt.pages.dev/itxinfei-news/"><b>🌐 官网</b></a> ·
+    <a href="https://itxinfei-xftt.pages.dev/itxinfei-news/demo/admin/"><b>🖥 后台演示</b></a> ·
+    <a href="https://itxinfei-xftt.pages.dev/itxinfei-news/demo/app/"><b>📱 读者端</b></a> ·
+    <a href="https://itxinfei-xftt.pages.dev/itxinfei-news/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
   </p>
   <p><sub>官网里讲了 APP / 自媒体 / 管理后台三端分别怎么用，点开就能看。</sub></p>
 
@@ -28,8 +28,8 @@
   <img alt="Vue3" src="https://img.shields.io/badge/Vue-3-blueviolet">
   <img alt="uni-app" src="https://img.shields.io/badge/uni--app-Vue3-blueviolet">
   <br>
-  <a href="https://gitee.com/itxinfei/xftt/stargazers"><img alt="star" src="https://gitee.com/itxinfei/xftt/badge/star.svg?theme=gvp"></a>
-  <a href="https://gitee.com/itxinfei/xftt/members"><img alt="fork" src="https://gitee.com/itxinfei/xftt/badge/fork.svg?theme=gvp"></a>
+  <a href="https://gitee.com/itxinfei/news/stargazers"><img alt="star" src="https://gitee.com/itxinfei/news/badge/star.svg?theme=gvp"></a>
+  <a href="https://gitee.com/itxinfei/news/members"><img alt="fork" src="https://gitee.com/itxinfei/news/badge/fork.svg?theme=gvp"></a>
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
   <img alt="Business" src="https://img.shields.io/badge/business-content%20platform-important">
   <img alt="Services" src="https://img.shields.io/badge/microservices-5-success">
@@ -65,22 +65,22 @@
 服务拆分：
 
 ```
-xftt-gateway   10000   统一入口
-xftt-login     9001    登录注册
-xftt-article   9003    文章
-xftt-behavior  9004    行为采集
-xftt-user      9005    用户
-xftt-media     9006    自媒体
-xftt-admin     9007    管理后台
-xftt-crawler   9008    内容采集
-xftt-images    9010    图片服务
-xftt-migration 9012    数据迁移
-xftt-mycat     8066    分库分表中间件
+itxinfei-news-gateway   10000   统一入口
+itxinfei-news-login     9001    登录注册
+itxinfei-news-article   9003    文章
+itxinfei-news-behavior  9004    行为采集
+itxinfei-news-user      9005    用户
+itxinfei-news-media     9006    自媒体
+itxinfei-news-admin     9007    管理后台
+itxinfei-news-crawler   9008    内容采集
+itxinfei-news-images    9010    图片服务
+itxinfei-news-migration 9012    数据迁移
+itxinfei-news-mycat     8066    分库分表中间件
 ```
 
-端口以 `xftt-common/src/main/resources/config/application.properties` 为准，README 里的数字只是方便你对照。
+端口以 `itxinfei-news-common/src/main/resources/config/application.properties` 为准，README 里的数字只是方便你对照。
 
-公共库 `xftt-common / xftt-utils / xftt-apis / xftt-model` 单独抽出来，是因为十个服务都要用同一套 DTO 和工具，复制粘贴迟早会分叉。
+公共库 `itxinfei-news-common / itxinfei-news-utils / itxinfei-news-apis / itxinfei-news-model` 单独抽出来，是因为十个服务都要用同一套 DTO 和工具，复制粘贴迟早会分叉。
 
 ## 四、为什么拆五个库
 
@@ -98,18 +98,18 @@ Admin      管理员与权限
 
 ```bash
 # 依赖：Nacos 单机、MySQL、Redis、Kafka、ZooKeeper、ES、FastDFS
-# 先在 Nacos 建 xftt 命名空间
+# 先在 Nacos 建 itxinfei-news 命名空间
 
-mysql -u root -p < xftt.sql
+mysql -u root -p < itxinfei-news.sql
 
 mvn -U clean compile
-mvn -pl xftt-gateway spring-boot:run    # :10000
-mvn -pl xftt-login   spring-boot:run    # :9001
-mvn -pl xftt-article spring-boot:run    # :9003
+mvn -pl itxinfei-news-gateway spring-boot:run    # :10000
+mvn -pl itxinfei-news-login   spring-boot:run    # :9001
+mvn -pl itxinfei-news-article spring-boot:run    # :9003
 
-cd xftt-web/xftt-app     && npm install && npm run dev:h5   # APP H5
-cd xftt-web/xftt-wemedia && npm install && npm run dev      # :8081
-cd xftt-web/xftt-admin   && npm install && npm run dev      # :8082
+cd itxinfei-news-web/itxinfei-news-app     && npm install && npm run dev:h5   # APP H5
+cd itxinfei-news-web/itxinfei-news-wemedia && npm install && npm run dev      # :8081
+cd itxinfei-news-web/itxinfei-news-admin   && npm install && npm run dev      # :8082
 ```
 
 中间件不少，一次全起对机器有要求。只想看前端效果的话，APP 端 H5 模式可以单独跑。
@@ -152,7 +152,7 @@ Apache-2.0，见 [LICENSE](LICENSE)。
 
 ## 九、联系
 
-前端仓库：[xftt-portal](https://gitee.com/itxinfei/xftt-portal) ｜ QQ 747011882 ｜ 邮箱 itxinfei@gmail.com
+前端仓库：[itxinfei-news-portal](https://gitee.com/itxinfei/itxinfei-news-portal) ｜ QQ 747011882 ｜ 邮箱 itxinfei@gmail.com
 
 ## 联系
 

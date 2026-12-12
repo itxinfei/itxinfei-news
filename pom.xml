@@ -5,29 +5,29 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.itxinfei</groupId>
-    <artifactId>xftt</artifactId>
+    <artifactId>itxinfei-news</artifactId>
     <packaging>pom</packaging>
     <version>1.0.0</version>
-    <name>xftt</name>
+    <name>itxinfei-news</name>
     <description>心飞头条 - 微服务资讯平台</description>
 
     <!--子模块-->
     <modules>
-        <module>xftt-common</module>
-        <module>xftt-utils</module>
-        <module>xftt-apis</module>
-        <module>xftt-model</module>
-        <module>xftt-article</module>
-        <module>xftt-behavior</module>
-        <module>xftt-user</module>
-        <module>xftt-login</module>
-        <module>xftt-media</module>
-        <module>xftt-admin</module>
-        <module>xftt-crawler</module>
-        <module>xftt-images</module>
-        <module>xftt-migration</module>
-        <module>xftt-gateway</module>
-        <module>xftt-mycat</module>
+        <module>itxinfei-news-common</module>
+        <module>itxinfei-news-utils</module>
+        <module>itxinfei-news-apis</module>
+        <module>itxinfei-news-model</module>
+        <module>itxinfei-news-article</module>
+        <module>itxinfei-news-behavior</module>
+        <module>itxinfei-news-user</module>
+        <module>itxinfei-news-login</module>
+        <module>itxinfei-news-media</module>
+        <module>itxinfei-news-admin</module>
+        <module>itxinfei-news-crawler</module>
+        <module>itxinfei-news-images</module>
+        <module>itxinfei-news-migration</module>
+        <module>itxinfei-news-gateway</module>
+        <module>itxinfei-news-mycat</module>
     </modules>
 
     <!-- 继承心飞系列统一父 POM（内部已继承 Spring Boot 4.0.10 / JDK 25） -->
@@ -59,9 +59,9 @@
         <mybatis.version>3.5.19</mybatis.version>
         <mybatis.spring.version>4.1.0</mybatis.spring.version>
         <pagehelper.version>6.1.1</pagehelper.version>
-        <!-- 全局保持新版（xftt-utils 的 SimHashUtils 用 jsoup 1.15+ 才有的 org.jsoup.safety.Safelist）。
+        <!-- 全局保持新版（itxinfei-news-utils 的 SimHashUtils 用 jsoup 1.15+ 才有的 org.jsoup.safety.Safelist）。
              爬虫模块例外：webmagic 0.7.3 的 xpath 实现 xsoup 0.3.1 依赖 org.jsoup.helper.StringUtil，
-             该类在 1.15+ 已移除，故 xftt-crawler/pom.xml 单独把 jsoup 钉在 1.11.3。 -->
+             该类在 1.15+ 已移除，故 itxinfei-news-crawler/pom.xml 单独把 jsoup 钉在 1.11.3。 -->
         <jsoup.version>1.24.1</jsoup.version>
         <jwt.version>0.13.0</jwt.version>
         <hanlp.version>portable-1.8.6</hanlp.version>
@@ -97,22 +97,22 @@
         <dependencies>
             <!--内部依赖工程-->
             <dependency>
-                <artifactId>xftt-apis</artifactId>
+                <artifactId>itxinfei-news-apis</artifactId>
                 <groupId>com.itxinfei</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>xftt-common</artifactId>
+                <artifactId>itxinfei-news-common</artifactId>
                 <groupId>com.itxinfei</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>xftt-model</artifactId>
+                <artifactId>itxinfei-news-model</artifactId>
                 <groupId>com.itxinfei</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>xftt-utils</artifactId>
+                <artifactId>itxinfei-news-utils</artifactId>
                 <groupId>com.itxinfei</groupId>
                 <version>${project.version}</version>
             </dependency>

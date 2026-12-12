@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# 心飞头条（xftt）一键启动脚本（jar 方式，不依赖 Docker）
+# 心飞头条（itxinfei-news）一键启动脚本（jar 方式，不依赖 Docker）
 # 用法：bash deploy/start.sh   （先在各模块执行 mvn package 产出 jar）
 set -uo pipefail
 
 # =================== 可配置区 ===================
-# 中间件宿主统一为 192.168.20.88（Nacos 3.3.0，命名空间 xftt）
+# 中间件宿主统一为 192.168.20.88（Nacos 3.3.0，命名空间 itxinfei-news）
 NACOS_SERVER="${NACOS_SERVER:-192.168.20.88:8848}"
-NAMESPACE="${NAMESPACE:-xftt}"
+NAMESPACE="${NAMESPACE:-itxinfei-news}"
 PROFILES="${PROFILES:-prod}"
 JAVA_OPTS="${JAVA_OPTS:--Xms256m -Xmx512m}"
 # ZooKeeper 客户端禁用 SASL：建连时 ZK 会对服务端地址做反向 DNS 解析，
@@ -25,16 +25,16 @@ mkdir -p "$RUN_DIR" "$LOG_DIR"
 
 # 启动顺序：先业务服务，最后网关。格式：模块目录|jar名|端口
 SERVICES=(
-  "xftt-login|xftt-login-1.0-SNAPSHOT.jar|9001"
-  "xftt-article|xftt-article-1.0-SNAPSHOT.jar|9003"
-  "xftt-behavior|xftt-behavior-1.0-SNAPSHOT.jar|9004"
-  "xftt-user|xftt-user-1.0-SNAPSHOT.jar|9005"
-  "xftt-media|xftt-media-1.0-SNAPSHOT.jar|9006"
-  "xftt-admin|xftt-admin-1.0-SNAPSHOT.jar|9007"
-  "xftt-crawler|xftt-crawler-1.0-SNAPSHOT.jar|9008"
-  "xftt-images|xftt-images-1.0-SNAPSHOT.jar|9010"
-  "xftt-migration|xftt-migration-1.0-SNAPSHOT.jar|9012"
-  "xftt-gateway|xftt-gateway-1.0-SNAPSHOT.jar|10000"
+  "itxinfei-news-login|itxinfei-news-login-1.0-SNAPSHOT.jar|9001"
+  "itxinfei-news-article|itxinfei-news-article-1.0-SNAPSHOT.jar|9003"
+  "itxinfei-news-behavior|itxinfei-news-behavior-1.0-SNAPSHOT.jar|9004"
+  "itxinfei-news-user|itxinfei-news-user-1.0-SNAPSHOT.jar|9005"
+  "itxinfei-news-media|itxinfei-news-media-1.0-SNAPSHOT.jar|9006"
+  "itxinfei-news-admin|itxinfei-news-admin-1.0-SNAPSHOT.jar|9007"
+  "itxinfei-news-crawler|itxinfei-news-crawler-1.0-SNAPSHOT.jar|9008"
+  "itxinfei-news-images|itxinfei-news-images-1.0-SNAPSHOT.jar|9010"
+  "itxinfei-news-migration|itxinfei-news-migration-1.0-SNAPSHOT.jar|9012"
+  "itxinfei-news-gateway|itxinfei-news-gateway-1.0-SNAPSHOT.jar|10000"
 )
 
 start_one() {

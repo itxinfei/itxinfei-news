@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# xftt 中间件连通性验证（端口/版本按《部署手册-中间件与数据》2026-11 定版）
+# itxinfei-news 中间件连通性验证（端口/版本按《部署手册-中间件与数据》2026-11 定版）
 # MySQL 8.4.13 · Redis 8.10.3 · Nacos 3.3.0 · Kafka 4.4.0 · ES 9.5.7 ·
 # MongoDB 8.2.12 · ZooKeeper 3.9.x · MinIO RELEASE.2026-06-06T02-44-06Z · HBase 2.6.7
 set -uo pipefail
 
 HOST="${MW_HOST:-192.168.20.88}"
 MYSQL_ROOT_PASSWORD="${MYSQL_ROOT_PASSWORD:-123456}"
-NACOS_USER="${NACOS_USER:-xftt}"
+NACOS_USER="${NACOS_USER:-itxinfei-news}"
 NACOS_PASSWORD="${NACOS_PASSWORD:-123456}"
 IDENTITY_KEY="${NACOS_IDENTITY_KEY:-xfwms}"
 IDENTITY_VALUE="${NACOS_IDENTITY_VALUE:-123456}"
@@ -55,10 +55,10 @@ else
     echo "FAIL    MinIO liveness=${MINIO_HEALTH}"; fail=$((fail + 1))
 fi
 
-echo "===== 4. xftt 库表 ====="
+echo "===== 4. itxinfei-news 库表 ====="
 TABLE_COUNT=$(docker exec -e MYSQL_PWD="${MYSQL_ROOT_PASSWORD}" mysql mysql -uroot -N \
-    -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='xftt'" 2>/dev/null || echo 0)
-echo "xftt 表数量: ${TABLE_COUNT}"
+    -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='itxinfei-news'" 2>/dev/null || echo 0)
+echo "itxinfei-news 表数量: ${TABLE_COUNT}"
 if [ "${TABLE_COUNT:-0}" -ge 100 ]; then
     ok=$((ok + 1))
 else
@@ -76,11 +76,11 @@ else
     # 登录不可用时退回服务身份头
     NS=$(curl -s --max-time 10 -H "${IDENTITY_KEY}: ${IDENTITY_VALUE}" "${NACOS_BASE}/nacos/v3/admin/core/namespace/list")
 fi
-if echo "$NS" | grep -q '"namespace":"xftt"'; then
-    echo "OK      命名空间 xftt 存在"
+if echo "$NS" | grep -q '"namespace":"itxinfei-news"'; then
+    echo "OK      命名空间 itxinfei-news 存在"
     ok=$((ok + 1))
 else
-    echo "FAIL    命名空间 xftt 缺失: $(echo "$NS" | head -c 150)"
+    echo "FAIL    命名空间 itxinfei-news 缺失: $(echo "$NS" | head -c 150)"
     fail=$((fail + 1))
 fi
 

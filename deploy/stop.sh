@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 心飞头条（xftt）一键停止脚本（优雅停止：SIGTERM → 等待 → kill -9 兜底）
+# 心飞头条（itxinfei-news）一键停止脚本（优雅停止：SIGTERM → 等待 → kill -9 兜底）
 # 用法：bash deploy/stop.sh
 set -uo pipefail
 
@@ -27,6 +27,6 @@ stop_one() {
 }
 
 # 停止顺序：先网关，再业务（启动反序）
-MODULES=(xftt-gateway xftt-migration xftt-images xftt-crawler xftt-admin xftt-media xftt-user xftt-behavior xftt-article xftt-login)
+MODULES=(itxinfei-news-gateway itxinfei-news-migration itxinfei-news-images itxinfei-news-crawler itxinfei-news-admin itxinfei-news-media itxinfei-news-user itxinfei-news-behavior itxinfei-news-article itxinfei-news-login)
 for m in "${MODULES[@]}"; do stop_one "$m"; done
 echo "停止完成"

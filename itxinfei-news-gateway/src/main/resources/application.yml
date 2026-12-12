@@ -1,0 +1,46 @@
+# 心飞头条 - Gateway 服务配置
+spring:
+  application:
+    name: itxinfei-news-gateway
+  profiles:
+    active: dev
+  config:
+    import: optional:nacos:itxinfei-news-gateway.yml?group=DEFAULT_GROUP&refreshEnabled=true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.20.88:8848
+        namespace: itxinfei-news
+        group: DEFAULT_GROUP
+        username: itxinfei-news
+        password: 123456
+      config:
+        server-addr: 192.168.20.88:8848
+        namespace: itxinfei-news
+        group: DEFAULT_GROUP
+        username: itxinfei-news
+        password: 123456
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+server:
+  port: 10000
+
+logging:
+  level:
+    org.springframework.cloud.gateway: debug
+    org.springframework.cloud.loadbalancer: debug
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: gateway,health
+  endpoint:
+    gateway:
+      access: read-only

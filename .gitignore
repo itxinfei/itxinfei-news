@@ -31,8 +31,8 @@ deploy/run/
 deploy/logs/
 
 # 前端构建产物
-xftt-portal/xftt-portal-app/releases/
-xftt-portal/xftt-portal-app/platforms/android/bundlejs/
+itxinfei-news-portal/itxinfei-news-portal-app/releases/
+itxinfei-news-portal/itxinfei-news-portal-app/platforms/android/bundlejs/
 
 # === 仓库清理：以下本地/临时/备份类文件不入库 ===
 .idea/
@@ -105,9 +105,9 @@ pd_goods_info.sql
 uploads/
 
 # 真实云凭证
-xftt-common/src/main/resources/aliyun.properties
+itxinfei-news-common/src/main/resources/aliyun.properties
 
-# 本机浏览器驱动等二进制工具（与 Chrome 版本绑定，不入库；见 xftt-crawler/src/main/resources/crawler.properties）
+# 本机浏览器驱动等二进制工具（与 Chrome 版本绑定，不入库；见 itxinfei-news-crawler/src/main/resources/crawler.properties）
 tools/
 **/tools/chromedriver/
 

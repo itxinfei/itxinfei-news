@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# 在 Nacos（共享栈，手册定版 3.3.0）中初始化命名空间并导入 xftt 配置集
+# 在 Nacos（共享栈，手册定版 3.3.0）中初始化命名空间并导入 itxinfei-news 配置集
 #
 # Data ID 与服务名一致（9 个），分组 DEFAULT_GROUP，格式 properties：
-#   xftt-{login,article,behavior,user,media,admin,crawler,images,migration}.properties
-#   xftt-gateway.yml 按既定约定不录入（网关用本地 yml）。
-# 目标内容来自 nacos/xftt-config-template.properties。
+#   itxinfei-news-{login,article,behavior,user,media,admin,crawler,images,migration}.properties
+#   itxinfei-news-gateway.yml 按既定约定不录入（网关用本地 yml）。
+# 目标内容来自 nacos/itxinfei-news-config-template.properties。
 #
 # Nacos 3.x Open API 前缀为 /nacos/v3/admin（旧 /nacos/v1/console|cs 已不可用）：
 #   命名空间：POST/GET /nacos/v3/admin/core/namespace[/list]
@@ -12,13 +12,13 @@
 #
 # 鉴权两种模式自适应：
 #   1) NACOS_AUTH_ENABLE=true：用 NACOS_USER/NACOS_PASSWORD 登录取 accessToken，随 URL query 携带
-#      （使用本项目自建账号 xftt/123456；未改动实例内既有用户）；
+#      （使用本项目自建账号 itxinfei-news/123456；未改动实例内既有用户）；
 #   2) 登录不可用时退回共享栈服务身份头（默认 xfwms: 123456）。
 set -euo pipefail
 
 NACOS_HOST="${NACOS_HOST:-192.168.20.88}"
 NACOS_PORT="${NACOS_PORT:-8848}"
-NAMESPACE_ID="${NAMESPACE_ID:-xftt}"
+NAMESPACE_ID="${NAMESPACE_ID:-itxinfei-news}"
 GROUP="${GROUP:-DEFAULT_GROUP}"
 NACOS_USER="${NACOS_USER:-nacos}"
 NACOS_PASSWORD="${NACOS_PASSWORD:-123456}"
@@ -26,7 +26,7 @@ IDENTITY_KEY="${NACOS_IDENTITY_KEY:-xfwms}"
 IDENTITY_VALUE="${NACOS_IDENTITY_VALUE:-123456}"
 
 BASE_URL="http://${NACOS_HOST}:${NACOS_PORT}/nacos/v3/admin"
-TEMPLATE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/nacos/xftt-config-template.properties"
+TEMPLATE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/nacos/itxinfei-news-config-template.properties"
 
 if [ ! -f "$TEMPLATE" ]; then
     echo "找不到模板文件: $TEMPLATE" >&2
@@ -67,7 +67,7 @@ login() {
 ensure_namespace() {
     local url body resp code
     url="$(with_auth "${BASE_URL}/core/namespace")"
-    body="namespaceId=${NAMESPACE_ID}&namespaceName=xftt&namespaceDesc=%E5%BF%83%E9%A3%9E%E5%A4%B4%E6%9D%A1%E4%B8%9A%E5%8A%A1%E9%85%8D%E7%BD%AE"
+    body="namespaceId=${NAMESPACE_ID}&namespaceName=itxinfei-news&namespaceDesc=%E5%BF%83%E9%A3%9E%E5%A4%B4%E6%9D%A1%E4%B8%9A%E5%8A%A1%E9%85%8D%E7%BD%AE"
     resp=$(curl -s -m 10 -X POST "$url" -H 'Content-Type: application/x-www-form-urlencoded' "${AUTH_HEADERS[@]}" --data "$body")
     code=$(echo "$resp" | sed -n 's/.*"code":\([0-9]*\).*/\1/p')
     if [ "$code" = "0" ]; then
@@ -110,7 +110,7 @@ SERVICES=(login article behavior user media admin crawler images migration)
 echo ">>> 开始导入 ${#SERVICES[@]} 个配置集 ..."
 failed=0
 for svc in "${SERVICES[@]}"; do
-    publish "xftt-${svc}.properties" || failed=$((failed + 1))
+    publish "itxinfei-news-${svc}.properties" || failed=$((failed + 1))
 done
 
 if [ "$failed" -gt 0 ]; then
