@@ -28,8 +28,8 @@
   <img alt="Vue3" src="https://img.shields.io/badge/Vue-3-blueviolet">
   <img alt="uni-app" src="https://img.shields.io/badge/uni--app-Vue3-blueviolet">
   <br>
-  <a href="https://gitee.com/itxinfei/news/stargazers"><img alt="star" src="https://gitee.com/itxinfei/news/badge/star.svg?theme=gvp"></a>
-  <a href="https://gitee.com/itxinfei/news/members"><img alt="fork" src="https://gitee.com/itxinfei/news/badge/fork.svg?theme=gvp"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-news/stargazers"><img alt="star" src="https://gitee.com/itxinfei/itxinfei-news/badge/star.svg?theme=gvp"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-news/members"><img alt="fork" src="https://gitee.com/itxinfei/itxinfei-news/badge/fork.svg?theme=gvp"></a>
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
   <img alt="Business" src="https://img.shields.io/badge/business-content%20platform-important">
   <img alt="Services" src="https://img.shields.io/badge/microservices-5-success">
@@ -114,7 +114,7 @@ cd itxinfei-news-web/itxinfei-news-admin   && npm install && npm run dev      # 
 
 中间件不少，一次全起对机器有要求。只想看前端效果的话，APP 端 H5 模式可以单独跑。
 
-环境要求：JDK 25、Maven 3.9+、Node 26.13.1（LTS）。端口表、Nacos 配置集和常见坑见[环境搭建与启动指南](docs/环境搭建与启动指南.md)。
+环境要求：JDK 25、Maven 3.9+、Node 24.16.0（见 `.nvmrc`）。端口表、Nacos 配置集和常见坑见[环境搭建与启动指南](docs/环境搭建与启动指南.md)。
 
 ## 六、截图
 
