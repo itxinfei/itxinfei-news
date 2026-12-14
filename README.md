@@ -152,7 +152,7 @@ Apache-2.0，见 [LICENSE](LICENSE)。
 
 ## 九、联系
 
-前端仓库：[itxinfei-news-portal](https://gitee.com/itxinfei/itxinfei-news-portal) ｜ QQ 747011882 ｜ 邮箱 itxinfei@gmail.com
+前端仓库：[itxinfei-news-portal](https://gitee.com/itxinfei/itxinfei-news) ｜ QQ 747011882 ｜ 邮箱 itxinfei@gmail.com
 
 ## 联系
 
