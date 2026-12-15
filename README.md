@@ -165,6 +165,34 @@ cd itxinfei-news-web/itxinfei-news-admin   && npm install && npm run dev      # 
 | 8 | [开发规范](docs/开发规范.md) | 编码、分支、提交 |
 | 9 | [变更日志](CHANGELOG.md) | 版本记录 |
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-01.png" alt="管理后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-02.png" alt="管理后台 · 内容审核" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 内容审核</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-03.png" alt="管理后台 · 栏目管理" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 栏目管理</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-04.png" alt="管理后台 · 数据看板" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 数据看板</sub></p>
+
 ## 边界与限制
 
 - 三张功能截图原挂阿里云 OSS 临时签名地址，已到期失效，现从 README 摘除，故未收录真实 UI 截图。
