@@ -12,10 +12,10 @@
   </p>
   <p>
     <b>Cloudflare</b>　
-    <a href="https://itxinfei-news.pages.dev/itxinfei-news/"><b>🌐 官网</b></a> ·
-    <a href="https://itxinfei-news.pages.dev/itxinfei-news/demo/admin/"><b>🖥 后台演示</b></a> ·
-    <a href="https://itxinfei-news.pages.dev/itxinfei-news/demo/app/"><b>📱 读者端</b></a> ·
-    <a href="https://itxinfei-news.pages.dev/itxinfei-news/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
+    <a href="https://itxinfei-news.pages.dev/"><b>🌐 官网</b></a> ·
+    <a href="https://itxinfei-news.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+    <a href="https://itxinfei-news.pages.dev/demo/app/"><b>📱 读者端</b></a> ·
+    <a href="https://itxinfei-news.pages.dev/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
   </p>
   <p><sub>官网里讲了 APP / 自媒体 / 管理后台三端分别怎么用，点开就能看。</sub></p>
 
@@ -40,6 +40,16 @@
 一套完整跑通的内容平台：用户端看新闻、自媒体后台写稿、管理端审核发频道。后端是 Spring Cloud 微服务，检索走 Elasticsearch，行为数据走 Kafka，库按业务拆成五个。
 
 不是 demo。每个服务都能单独起，网关统一收口，端口分配、Nacos 配置集、分库规则都写在文档里。
+
+## 60 秒看懂：痛点 → 系统怎么解
+
+| 你关心的 | 心飞头条怎么解 |
+| --- | --- |
+| 读者、作者、管理员三类人需求不同 | 三端一体：读者看新闻、自媒体写稿、管理端审核发频道 |
+| 行为日志量远大于文章，混库拖垮查询 | 按业务拆五库，Behavior 库单独扩容 |
+| 热点文章按 ID 分片会压垮单库 | 自定义分片键，热点内容不集中在一个库 |
+| 全文检索与行为分析要求高 | 检索走 Elasticsearch，行为数据走 Kafka |
+| 服务多、配置乱 | 网关统一收口，Nacos 配置集与端口表齐全 |
 
 ## 二、三端
 
@@ -94,6 +104,15 @@ Admin      管理员与权限
 
 行为日志写入量是文章表的几十倍，混在一起会把主业务的查询拖垮。拆开之后 Behavior 库单独扩容，其他库不受影响。热点文章的分片键是自定义的，不按文章 ID 直接取模——热点内容集中在一篇上，按 ID 分片会把压力全压到一个库。
 
+## 关键数字
+
+以下数字来自本 README 端口表与分库描述，可核对（结构统计，非压测数据）：
+
+- **10** 个业务/中间件服务（网关、登录、文章、行为、用户、自媒体、管理、采集、图片、迁移）
+- **5** 个业务库（AppInfo / Behavior / WeMedia / Crawlers / Admin）
+- 网关端口 **10000**，业务服务端口 **9001–9012**，MyCat 分库分表端口 **8066**
+- 环境：**JDK 25 / Maven 3.9+ / Node 24.16.0**
+
 ## 五、跑起来
 
 ```bash
@@ -145,6 +164,13 @@ cd itxinfei-news-web/itxinfei-news-admin   && npm install && npm run dev      # 
 | 7 | [部署运维手册](docs/部署运维手册.md) | 打包发布排障 |
 | 8 | [开发规范](docs/开发规范.md) | 编码、分支、提交 |
 | 9 | [变更日志](CHANGELOG.md) | 版本记录 |
+
+## 边界与限制
+
+- 三张功能截图原挂阿里云 OSS 临时签名地址，已到期失效，现从 README 摘除，故未收录真实 UI 截图。
+- 未附压测报告与性能数字；上文数字是结构与端口统计，不是性能数据。
+- 依赖 Nacos、MySQL、Redis、Kafka、ZooKeeper、ES、FastDFS 等多个中间件，完整启动对机器有要求；前端 APP H5 可单独跑看效果。
+- 项目用于学习与二次开发参考，生产部署前需自行完成安全审计。
 
 ## 八、许可
 
