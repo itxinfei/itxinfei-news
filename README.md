@@ -1,39 +1,52 @@
-<div align="center">
-  <img src="docs/brand/banner.png" alt="心飞头条 · XINFEI HEADLINES" width="100%">
-  <h1>心飞头条</h1>
-  <p>微服务 + 大数据的资讯平台，三端一体</p>
+<p align="center"><img src="docs/brand/banner.png" alt="心飞头条 · ITXINFEI HEADLINES" width="100%"/></p>
 
-  <p>
-    <b>GitHub Pages</b>　
-    <a href="https://itxinfei.github.io/itxinfei-news/"><b>🌐 官网</b></a> ·
-    <a href="https://itxinfei.github.io/itxinfei-news/demo/admin/"><b>🖥 后台演示</b></a> ·
-    <a href="https://itxinfei.github.io/itxinfei-news/demo/app/"><b>📱 读者端</b></a> ·
-    <a href="https://itxinfei.github.io/itxinfei-news/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
-  </p>
-  <p>
-    <b>Cloudflare</b>　
-    <a href="https://itxinfei-news.pages.dev/"><b>🌐 官网</b></a> ·
-    <a href="https://itxinfei-news.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
-    <a href="https://itxinfei-news.pages.dev/demo/app/"><b>📱 读者端</b></a> ·
-    <a href="https://itxinfei-news.pages.dev/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
-  </p>
-  <p><sub>官网里讲了 APP / 自媒体 / 管理后台三端分别怎么用，点开就能看。</sub></p>
+<h1 align="center">心飞头条</h1>
 
-  <img alt="JDK" src="https://img.shields.io/badge/JDK-25.0.5.1-brightgreen">
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-brightgreen">
-  <img alt="Spring Cloud" src="https://img.shields.io/badge/Spring%20Cloud-2025.1.4-orange">
-  <img alt="Kafka" src="https://img.shields.io/badge/Kafka-4.4.0-red">
-  <img alt="Elasticsearch" src="https://img.shields.io/badge/Elasticsearch-9.5.7-red">
-  <img alt="Nacos" src="https://img.shields.io/badge/Nacos-3.3.0-blue">
-  <img alt="Vue3" src="https://img.shields.io/badge/Vue-3-blueviolet">
-  <img alt="uni-app" src="https://img.shields.io/badge/uni--app-Vue3-blueviolet">
-  <br>
-  <a href="https://gitee.com/itxinfei/itxinfei-news/stargazers"><img alt="star" src="https://gitee.com/itxinfei/itxinfei-news/badge/star.svg?theme=gvp"></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-news/members"><img alt="fork" src="https://gitee.com/itxinfei/itxinfei-news/badge/fork.svg?theme=gvp"></a>
-  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
-  <img alt="Business" src="https://img.shields.io/badge/business-content%20platform-important">
-  <img alt="Services" src="https://img.shields.io/badge/microservices-5-success">
-</div>
+<p align="center">
+  <b>微服务 + 大数据的资讯内容平台，读者 / 自媒体 / 管理三端一体</b><br/>
+  10 个可启动服务 + 4 个公共模块 + 1 个 MyCat 中间件模块，5 个业务库；检索走 Elasticsearch，行为数据走 Kafka
+</p>
+
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-news/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-news/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-news/demo/app/"><b>📱 读者端</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-news/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-news.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-news.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-news.pages.dev/demo/app/"><b>📱 读者端</b></a> ·
+  <a href="https://itxinfei-news.pages.dev/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-news" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-news" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-news/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-news/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-news/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-news/members"><img src="https://gitee.com/itxinfei/itxinfei-news/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，各端登录页直接点「登录」即可。完整后端需按「快速开始」本地部署。GitHub Pages 为备用镜像。</sub></p>
+
+---
 
 ## 一、这是什么
 
@@ -65,7 +78,7 @@
 
 | 层 | 选型 |
 |---|---|
-| 框架 | Spring Boot 4.0.10 + Spring Cloud 2025.1.1 + Gateway + OpenFeign |
+| 框架 | Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Gateway + OpenFeign |
 | 注册配置 | Nacos 3.3.0 |
 | 消息 | Kafka 4.4.0 + Kafka Stream |
 | 存储 | MySQL 8.4.13（MyCat 分库分表）+ MongoDB + HBase |
@@ -203,10 +216,6 @@ cd itxinfei-news-web/itxinfei-news-admin   && npm install && npm run dev      # 
 ## 八、许可
 
 Apache-2.0，见 [LICENSE](LICENSE)。
-
-## 九、联系
-
-前端仓库：[itxinfei-news-portal](https://gitee.com/itxinfei/itxinfei-news) ｜ QQ 747011882 ｜ 邮箱 itxinfei@gmail.com
 
 ## 联系
 
