@@ -128,7 +128,7 @@ public class ReviewCrawlerArticleServiceImpl implements ReviewCrawlerArticleServ
             try {
                 createEsIndex(apArticle,clNews);
             }catch (Exception e){
-                e.printStackTrace();
+                log.error("autoReivewArticleByCrawler 创建ES索引失败", e);
             }
 
             //更改状态 为 9

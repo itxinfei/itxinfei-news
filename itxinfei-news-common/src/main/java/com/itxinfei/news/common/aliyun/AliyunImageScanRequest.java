@@ -37,6 +37,8 @@ import java.util.UUID;
 @PropertySource("classpath:aliyun.properties")
 public class AliyunImageScanRequest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AliyunImageScanRequest.class);
+
     private String accessKey;
     private String secret;
 
@@ -80,16 +82,16 @@ public class AliyunImageScanRequest {
                         for (JsonNode sceneResult : taskResult.path("results")) {
                             String scene = sceneResult.path("scene").asString();
                             String suggestion = sceneResult.path("suggestion").asString();
-                            System.out.println("scene = [" + scene + "]");
-                            System.out.println("suggestion = [" + suggestion + "]");
+                            log.info("scene = [{}]", scene);
+                            log.info("suggestion = [{}]", suggestion);
                             return suggestion;
                         }
                     } else {
-                        System.out.println("task process fail. task response:" + taskResult);
+                        log.info("task process fail. task response:{}", taskResult);
                     }
                 }
             } else {
-                System.out.println("the whole image scan request failed. response:" + scrResponse);
+                log.info("the whole image scan request failed. response:{}", scrResponse);
             }
         }
         return null;

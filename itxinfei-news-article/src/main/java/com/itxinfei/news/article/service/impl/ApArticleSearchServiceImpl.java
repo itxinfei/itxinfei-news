@@ -190,7 +190,7 @@ public class ApArticleSearchServiceImpl implements ApArticleSearchService {
             }
             return ResponseResult.okResult(resultList);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("esArticleSearch", e);
         }
         return ResponseResult.errorResult(AppHttpCodeEnum.PARAM_INVALID);
     }

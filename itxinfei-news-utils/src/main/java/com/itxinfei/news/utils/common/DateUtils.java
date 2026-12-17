@@ -6,6 +6,9 @@ import java.util.Calendar;
 import java.util.Date;
 
 public class DateUtils {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DateUtils.class);
+
     public static String DATE_FORMAT = "yyyy-MM-dd";
 
     public static String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
@@ -95,7 +98,7 @@ public class DateUtils {
         try {
             date = df.parse(datestr);
         } catch (ParseException e) {
-            e.printStackTrace();
+            log.error("字符串转日期失败,datestr:{},dateformat:{}", datestr, dateformat, e);
         }
         return date;
     }
@@ -463,7 +466,7 @@ public class DateUtils {
 
 
         long s = DateUtils.getDayByMinusDate("2012-01-01", "2012-12-31");
-        System.err.println(s);
+        log.error("{}", s);
 
 
     }

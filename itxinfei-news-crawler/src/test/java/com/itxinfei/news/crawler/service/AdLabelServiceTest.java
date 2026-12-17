@@ -7,18 +7,20 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 public class AdLabelServiceTest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AdLabelServiceTest.class);
+
     @Autowired
     private AdLabelService adLabelService;
 
     @Test
     public void testGetLabelIds(){
         String labelIds = adLabelService.getLabelIds("java,docker,8888xxxx");
-        System.out.println(labelIds);
+        log.info("{}", labelIds);
     }
 
     @Test
     public void testGetAdChannelByLabelIds(){
         Integer adChannelByLabelIds = adLabelService.getAdChannelByLabelIds("1,2");
-        System.out.println(adChannelByLabelIds);
+        log.info("{}", adChannelByLabelIds);
     }
 }

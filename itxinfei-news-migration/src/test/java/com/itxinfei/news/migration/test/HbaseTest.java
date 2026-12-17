@@ -20,6 +20,8 @@ import java.util.List;
 @SpringBootTest
 public class HbaseTest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(HbaseTest.class);
+
     @Autowired
     private HBaseClent hBaseClent;
 
@@ -47,7 +49,7 @@ public class HbaseTest {
     @Test
     public void testFindByRowKey(){
         Result hbaseResult = hBaseClent.getHbaseResult("hbase_test_table_name", "test_row_key_001");
-        System.out.println(hbaseResult);
+        log.info("{}", hbaseResult);
     }
 
     @Autowired
@@ -82,7 +84,7 @@ public class HbaseTest {
     @Test
     public void testStorageGet(){
         ApArticle apArticle = storageClient.getStorageDataEntity("hbase_storage_test_table_name", "storage_row_key_00001", ApArticle.class);
-        System.out.println(apArticle);
+        log.info("{}", apArticle);
     }
 
 }

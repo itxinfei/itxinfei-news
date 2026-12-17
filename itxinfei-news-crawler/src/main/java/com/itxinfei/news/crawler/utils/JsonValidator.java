@@ -47,7 +47,7 @@ public class JsonValidator {
     }
 
     private static boolean error(String type, int col) {
-        System.out.printf("type: %s, col: %s%s", type, col, System.getProperty("line.separator"));
+        logger.info("type: {}, col:{}", type, col);
         return false;
     }
 
@@ -55,9 +55,9 @@ public class JsonValidator {
 
 
         boolean n = JsonValidator.getJsonValidator().validate("[\"703502\",\"703502\",\"703502\",\"703502\",\"703502\",\"703502\",\"703502\",\"703502\"]");
-        System.out.println(n);
+        logger.info("{}", n);
         n = JsonValidator.getJsonValidator().validate("[\"906102\",\"906102\",\"906102\",\"906102\",\"906101\",\"906101\",\"906101\",\"906101\",\"906101\",\"906101\"]");
-        System.out.println(n);
+        logger.info("{}", n);
     }
 
     /**

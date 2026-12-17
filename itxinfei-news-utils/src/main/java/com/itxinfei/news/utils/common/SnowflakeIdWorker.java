@@ -14,6 +14,8 @@ package com.itxinfei.news.utils.common;
  */
 public class SnowflakeIdWorker {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SnowflakeIdWorker.class);
+
     // ==============================Fields===========================================
     /** 开始时间截 (2015-01-01) */
     private final long twepoch = 1420041600000L;
@@ -139,7 +141,7 @@ public class SnowflakeIdWorker {
         SnowflakeIdWorker idWorker = new SnowflakeIdWorker(10, 10);
         for (int i = 0; i < 10000; i++) {
             long id = idWorker.nextId();
-            System.out.println(id);
+            log.info("{}", id);
         }
     }
 }

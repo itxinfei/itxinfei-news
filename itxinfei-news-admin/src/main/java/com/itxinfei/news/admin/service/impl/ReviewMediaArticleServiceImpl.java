@@ -117,7 +117,7 @@ public class ReviewMediaArticleServiceImpl implements ReviewMediaArticleService 
                     }*/
 
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("autoReviewArticleByMedia", e);
                 }
 
 

@@ -8,6 +8,8 @@ import org.springframework.kafka.core.KafkaTemplate;
 @SpringBootTest
 public class KafkaTest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(KafkaTest.class);
+
     @Autowired
     private KafkaTemplate<String,String> kafkaTemplate;
 
@@ -15,10 +17,10 @@ public class KafkaTest {
     public void test(){
         try {
             kafkaTemplate.send("topic.test","123KEY","itxinfei...");
-            System.out.println("==========消息发送了============");
+            log.info("==========消息发送了============");
             Thread.sleep(5000000);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            log.error("test", e);
         }
     }
 }

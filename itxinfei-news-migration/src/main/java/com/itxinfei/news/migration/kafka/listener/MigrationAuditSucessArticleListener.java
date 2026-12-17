@@ -44,7 +44,7 @@ public class MigrationAuditSucessArticleListener implements KafkaListener<String
             try {
                 message = mapper.readValue(value, ArticleAuditSuccessMessage.class);
             } catch (Exception e) {
-                e.printStackTrace();
+                log.error("onMessage 解析审核消息失败", e);
             }
             ArticleAuditSuccess auditSuccess = message.getData();
             if(null != auditSuccess){

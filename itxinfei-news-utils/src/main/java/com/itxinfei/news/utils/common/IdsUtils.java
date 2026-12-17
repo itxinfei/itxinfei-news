@@ -9,6 +9,8 @@ import javax.crypto.spec.SecretKeySpec;
  */
 public class IdsUtils {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(IdsUtils.class);
+
     private static final String KEY_AES = "AES";
     private static final String KEY_SECART = "12345678901234561234567890123456";
 
@@ -78,7 +80,7 @@ public class IdsUtils {
     }
 
     public static void main(String[] args) throws Exception{
-        System.out.println("========:"+encryptNumber(2l));
+        log.info("========:{}", encryptNumber(2l));
     }
 
 }

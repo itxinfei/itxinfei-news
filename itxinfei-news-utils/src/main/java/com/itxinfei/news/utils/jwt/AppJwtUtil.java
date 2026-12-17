@@ -16,6 +16,8 @@ import java.util.*;
  */
 public class AppJwtUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AppJwtUtil.class);
+
     // TOKEN 的有效期一天（S）
     private static final int TOKEN_TIME_OUT = 3_600;
     // 加密 KEY（Base64 编码后的 AES key）
@@ -130,6 +132,6 @@ public class AppJwtUtil {
     public static void main(String[] args) {
         ApUser user = new ApUser();
         user.setId(1L);
-        System.out.println(AppJwtUtil.getToken(user));
+        log.info("{}", AppJwtUtil.getToken(user));
     }
 }

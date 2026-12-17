@@ -15,6 +15,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest(classes = ArticleJarApplication.class)
 public class ArticleTest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ArticleTest.class);
+
     @Autowired
     private AppArticleService appArticleService;
 
@@ -26,6 +28,6 @@ public class ArticleTest {
         ArticleHomeDto dto = new ArticleHomeDto();
         dto.setTag("3");
         ResponseResult result = appArticleService.loadV2(ArticleConstans.LOADTYPE_LOAD_MORE, null,true);
-        System.out.println(result.getData());
+        log.info("{}", result.getData());
     }
 }

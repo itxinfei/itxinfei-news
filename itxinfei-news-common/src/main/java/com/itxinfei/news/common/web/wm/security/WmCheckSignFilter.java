@@ -30,7 +30,7 @@ import java.util.TreeMap;
 @WebFilter(filterName = "wmCheckSignFilter" ,urlPatterns = "/*")
 public class WmCheckSignFilter extends GenericFilterBean {
 
-    Logger logger = LoggerFactory.getLogger(WmCheckSignFilter.class);
+    private static final Logger logger = LoggerFactory.getLogger(WmCheckSignFilter.class);
 
     // URL有效果的验签效果
     public final static int URL_TIMEOUT = 2 * 60 * 1000;
@@ -92,7 +92,7 @@ public class WmCheckSignFilter extends GenericFilterBean {
                 param = URLDecoder.decode(request.getQueryString(), "utf-8");
             }
         } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
+            logger.error("getUrlParams URL解码失败", e);
         }
         Map<String, String> result = new HashMap<>();
         String[] params = param.split("&");

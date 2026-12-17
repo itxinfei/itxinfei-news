@@ -7,6 +7,9 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class TestKafkaListener implements KafkaListener {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TestKafkaListener.class);
+
     @Override
     public String topic() {
         return "topic.test";
@@ -14,7 +17,7 @@ public class TestKafkaListener implements KafkaListener {
 
     @Override
     public void onMessage(ConsumerRecord data, Consumer consumer) {
-        System.out.println("===接收到的消息为===》"+data);
+        log.info("===接收到的消息为===》{}", data);
     }
 
     @Override

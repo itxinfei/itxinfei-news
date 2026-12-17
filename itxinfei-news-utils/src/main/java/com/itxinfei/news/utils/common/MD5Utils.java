@@ -5,6 +5,8 @@ import java.security.NoSuchAlgorithmException;
 
 public class MD5Utils {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MD5Utils.class);
+
     /**
      * MD5加密
      * @param str
@@ -34,7 +36,7 @@ public class MD5Utils {
             }
             return hash;
         } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
+            log.error("MD5算法不可用,str:{}", str, e);
         }
         return "";
     }
@@ -44,7 +46,7 @@ public class MD5Utils {
     }
 
     public static void main(String[] args) {
-        System.out.println(encode("test"));//e10adc3949ba59abbe56e057f20f883e
-        System.out.println(encodeWithSalt("123456","123456"));//5f1d7a84db00d2fce00b31a7fc73224f
+        log.info("{}", encode("test"));//e10adc3949ba59abbe56e057f20f883e
+        log.info("{}", encodeWithSalt("123456","123456"));//5f1d7a84db00d2fce00b31a7fc73224f
     }
 }

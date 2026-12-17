@@ -31,6 +31,8 @@ import java.util.stream.Collectors;
 @SuppressWarnings("all")
 public class NewsServiceImpl implements NewsService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(NewsServiceImpl.class);
+
     @Autowired
     private WmNewsMapper wmNewsMapper;
 
@@ -87,7 +89,7 @@ public class NewsServiceImpl implements NewsService {
             //流程处理完成返回处理结果
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("saveNews", e);
         }
 
 

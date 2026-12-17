@@ -23,6 +23,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 @SuppressWarnings("all")
 public class CommonServiceImpl implements CommonService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CommonServiceImpl.class);
+
     @Autowired
     private CommonDao commonDao;
 
@@ -62,7 +64,7 @@ public class CommonServiceImpl implements CommonService {
         //后处理的bean
         doFilter(dto, "list");
         //打印数据
-        System.out.println("map:"+map.toString());
+        log.info("map:{}", map);
         return ResponseResult.okResult(map);
     }
 
