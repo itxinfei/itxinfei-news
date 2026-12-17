@@ -28,7 +28,7 @@ public class CrawlerReviewArticleJob extends AbstractJob {
         try {
             reviewCrawlerArticleService.autoReivewArticleByCrawler();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("executeInternal", e);
         }
         log.info("定时任务结束，耗时:{}",System.currentTimeMillis()-currentTimeMillis);
     }

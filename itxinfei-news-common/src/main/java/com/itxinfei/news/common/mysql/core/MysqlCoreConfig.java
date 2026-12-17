@@ -24,6 +24,8 @@ import java.io.IOException;
 @MapperScan(basePackages = "com.itxinfei.news.model.mappers", sqlSessionFactoryRef = "mysqlCoreSessionFactory")
 public class MysqlCoreConfig {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MysqlCoreConfig.class);
+
     String jdbcUrl;
     String jdbcUserName;
     String jdbcPassword;
@@ -46,7 +48,7 @@ public class MysqlCoreConfig {
         //最小连接数
         dataSource.setMinimumIdle(5);
         //输出连接池
-        System.out.println("数据库连接：" + dataSource.toString());
+        log.info("数据库连接：{}", dataSource);
         return dataSource;
     }
 

@@ -51,8 +51,8 @@ public class MessagesRegister implements InitializingBean {
                     String type = mess.getType();
                     messages.put(type, cla);
                 } catch (Exception e) {
-                    System.out.println(cla + "====================:" + cla.getConstructors()[0].getParameterCount());
-                    e.printStackTrace();
+                    log.info("{}====================:{}", cla, cla.getConstructors()[0].getParameterCount());
+                    log.error("KafkaMessage 实例化失败", e);
                 }
             });
         }

@@ -14,6 +14,8 @@ import java.util.concurrent.ThreadPoolExecutor;
 @EnableAsync
 public class ThreadPoolConfig {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ThreadPoolConfig.class);
+
 /*    private static final int corePoolSize = 10;       		// 核心线程数（默认线程数）
     private static final int maxPoolSize = 100;			    // 最大线程数
     private static final int keepAliveTime = 10;			// 允许线程空闲时间（单位：默认为秒）
@@ -45,7 +47,7 @@ public class ThreadPoolConfig {
         // 直接在execute方法的调用线程中运行
         pool.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
         // 初始化
-        System.out.println("线程初始化。。。");
+        log.info("线程初始化。。。");
         pool.initialize();
         return pool;
     }

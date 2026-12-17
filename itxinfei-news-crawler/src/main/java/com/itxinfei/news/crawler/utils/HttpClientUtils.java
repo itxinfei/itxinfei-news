@@ -32,6 +32,8 @@ import java.util.Map;
 
 public class HttpClientUtils {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(HttpClientUtils.class);
+
     private HttpClientUtils() {
     }
 
@@ -238,7 +240,7 @@ public class HttpClientUtils {
         setJSONHttpMethod(post);
         if (params != null) {
             String json = JSON.toJSONString(params);
-            System.out.println(json);
+            log.info("{}", json);
             StringEntity stringEntity = new StringEntity(json, utf8);
             stringEntity.setContentEncoding(new BasicHeader(HTTP.CONTENT_TYPE, application_json));
             post.setEntity(stringEntity);

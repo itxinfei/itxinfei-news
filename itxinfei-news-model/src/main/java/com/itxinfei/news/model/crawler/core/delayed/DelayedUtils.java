@@ -5,11 +5,13 @@ import com.itxinfei.news.model.crawler.core.callback.DelayedCallBack;
 
 public class DelayedUtils {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DelayedUtils.class);
+
     public static void delayed(long delayedTime) {
         try {
             Thread.sleep(delayedTime);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            log.error("delayed(long)", e);
         }
     }
 
@@ -28,7 +30,7 @@ public class DelayedUtils {
             try {
                 Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                log.error("delayed(DelayedCallBack)", e);
             }
             long duration = System.currentTimeMillis() - currentTime;
             boolean isExist = callBack.isExist();

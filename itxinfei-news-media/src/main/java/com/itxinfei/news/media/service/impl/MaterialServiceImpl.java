@@ -58,7 +58,6 @@ public class MaterialServiceImpl implements MaterialService {
         try {
             fileId = fastDfsClient.uploadFile(multipartFile.getBytes(), extName);
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("user {} upload file {} to fastDfs error,error info:n", wmUser.getId(),originalFilename,e.getMessage());
             return ResponseResult.errorResult(AppHttpCodeEnum.SERVER_ERROR);
         }
@@ -97,7 +96,6 @@ public class MaterialServiceImpl implements MaterialService {
         try {
             fastDfsClient.delFile(fileId);
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("user {} delete file {} from fastDfs error,error info :n",user.getId(),fileId,e.getMessage());
             return ResponseResult.errorResult(AppHttpCodeEnum.SERVER_ERROR);
         }

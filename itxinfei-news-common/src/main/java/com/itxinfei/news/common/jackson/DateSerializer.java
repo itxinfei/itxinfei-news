@@ -12,6 +12,8 @@ import java.util.Date;
  */
 public class DateSerializer extends ValueSerializer<Object> {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DateSerializer.class);
+
     public void serialize(Object value, JsonGenerator jsonGenerator, SerializationContext serializers) throws JacksonException {
         try {
             if (value != null) {
@@ -19,7 +21,7 @@ public class DateSerializer extends ValueSerializer<Object> {
                 return;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("DateSerializer 日期序列化失败", e);
         }
         serializers.writeValue(jsonGenerator, value);
     }

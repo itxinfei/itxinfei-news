@@ -12,6 +12,8 @@ import java.util.List;
 @SpringBootTest
 public class CrawlerNewsAdditionalServiceTest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CrawlerNewsAdditionalServiceTest.class);
+
     @Autowired
     private CrawlerNewsAdditionalService crawlerNewsAdditionalService;
 
@@ -20,12 +22,12 @@ public class CrawlerNewsAdditionalServiceTest {
         ClNewsAdditional clNewsAdditional = new ClNewsAdditional();
         clNewsAdditional.setUrl("https://blog.csdn.net/weixin_43976602/article/details/96971651");
         List<ClNewsAdditional> clNewsAdditionals = crawlerNewsAdditionalService.queryList(clNewsAdditional);
-        System.out.println(clNewsAdditionals);
+        log.info("{}", clNewsAdditionals);
     }
 
     @Test
     public void testCheckExist(){
         boolean b = crawlerNewsAdditionalService.checkExist("https://blog.csdn.net/weixin_43976602/article/details/96971651");
-        System.out.println(b);
+        log.info("{}", b);
     }
 }

@@ -11,6 +11,8 @@ import tools.jackson.databind.ValueSerializer;
  */
 public class ConfusionSerializer extends ValueSerializer<Object> {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConfusionSerializer.class);
+
     public void serialize(Object value, JsonGenerator jsonGenerator, SerializationContext serializers) throws JacksonException {
         try {
             if (value != null) {
@@ -18,7 +20,7 @@ public class ConfusionSerializer extends ValueSerializer<Object> {
                 return;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("ConfusionSerializer 自增数字混淆序列化失败", e);
         }
         serializers.writeValue(jsonGenerator, value);
     }

@@ -10,13 +10,15 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 public class SeleniumClientTest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SeleniumClientTest.class);
+
     @Autowired
     private SeleniumClient seleniumClient;
 
     @Test
     public void test(){
         CrawlerHtml crawlerHtml =  seleniumClient.getCrawlerHtml("http://www.baidu.com",null,null);
-        System.out.println(crawlerHtml.getHtml());
+        log.info("{}", crawlerHtml.getHtml());
     }
 
 }

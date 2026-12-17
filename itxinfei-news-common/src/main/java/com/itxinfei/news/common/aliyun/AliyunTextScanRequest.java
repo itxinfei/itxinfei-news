@@ -36,6 +36,8 @@ import java.util.UUID;
 @PropertySource("classpath:aliyun.properties")
 public class AliyunTextScanRequest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AliyunTextScanRequest.class);
+
     private String accessKey;
     private String secret;
 
@@ -73,22 +75,22 @@ public class AliyunTextScanRequest {
                             for (JsonNode sceneResult : taskResult.path("results")) {
                                 String scene = sceneResult.path("scene").asString();
                                 String suggestion = sceneResult.path("suggestion").asString();
-                                System.out.println("args = [" + scene + "]");
-                                System.out.println("args = [" + suggestion + "]");
+                                log.info("args = [{}]", scene);
+                                log.info("args = [{}]", suggestion);
                                 return suggestion;
                             }
                         } else {
-                            System.out.println("task process fail:" + taskResult.path("code").asInt());
+                            log.info("task process fail:{}", taskResult.path("code").asInt());
                         }
                     }
                 } else {
-                    System.out.println("detect not success. code:" + scrResponse.path("code").asInt());
+                    log.info("detect not success. code:{}", scrResponse.path("code").asInt());
                 }
             } else {
-                System.out.println("response not success. status:" + httpResponse.getStatus());
+                log.info("response not success. status:{}", httpResponse.getStatus());
             }
         } catch (ClientException e) {
-            e.printStackTrace();
+            log.error("textScanRequest 文本审核调用异常", e);
         }
         return null;
     }

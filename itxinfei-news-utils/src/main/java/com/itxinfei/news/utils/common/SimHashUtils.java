@@ -13,6 +13,8 @@ import java.util.Map;
 
 @SuppressWarnings("all")
 public class SimHashUtils {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SimHashUtils.class);
     /**
      * 清除html标签
      * @param content
@@ -172,6 +174,6 @@ public class SimHashUtils {
                 "版权声明：本文为博主原创文章，转载请附上博文链接！";
 
         double semblance = getSemblance(s1, s2);
-        System.out.println(semblance);
+        log.info("{}", semblance);
     }
 }

@@ -100,7 +100,7 @@ public class AppCheckSignFilter extends GenericFilterBean {
                 param = URLDecoder.decode(request.getQueryString(), "utf-8");
             }
         } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
+            log.error("getUrlParams URL解码失败", e);
         }
         Map<String, String> result = new HashMap<>();
         String[] params = param.split("&");

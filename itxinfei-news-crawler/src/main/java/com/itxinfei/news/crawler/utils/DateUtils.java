@@ -6,6 +6,9 @@ import java.util.Calendar;
 import java.util.Date;
 
 public class DateUtils {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DateUtils.class);
+
     public static String DATE_FORMAT = "yyyy-MM-dd";
 
     public static String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
@@ -93,7 +96,7 @@ public class DateUtils {
         try {
             date = df.parse(datestr);
         } catch (ParseException e) {
-            e.printStackTrace();
+            log.error("字符串转日期失败,datestr:{},dateformat:{}", datestr, dateformat, e);
         }
         return date;
     }
@@ -472,7 +475,7 @@ public class DateUtils {
 
 
         Date date = DateUtils.addHours(new Date(), 1);
-        System.err.println(DateUtils.dateToDateTime(date));
+        log.error("{}", DateUtils.dateToDateTime(date));
 
 
     }

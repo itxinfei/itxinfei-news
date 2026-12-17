@@ -296,7 +296,7 @@ public abstract class AbstractProcessFlow implements ProcessFlow {
         try {
             isJson = JsonValidator.getJsonValidator().validate(jsonData);
         } catch (ExecutionException e) {
-            e.printStackTrace();
+            log.error("JSON格式校验失败,jsonData:{}", jsonData, e);
         }
         return isJson;
     }

@@ -12,6 +12,8 @@ import java.util.regex.Pattern;
 
 public class ParseRuleUtils {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ParseRuleUtils.class);
+
 
     /**
      * 获取有效的抓取规则
@@ -67,7 +69,7 @@ public class ParseRuleUtils {
                             //通过正则表达式进行校验
                             validateResult = Pattern.matches(validateRegular, url);
                         } catch (Exception e) {
-                            e.printStackTrace();
+                            log.error("URL正则校验失败,validateRegular:{},url:{}", validateRegular, url, e);
                         }
                     }
 

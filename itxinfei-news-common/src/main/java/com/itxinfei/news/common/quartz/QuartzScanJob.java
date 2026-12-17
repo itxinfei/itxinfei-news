@@ -82,7 +82,7 @@ public class QuartzScanJob extends QuartzJobBean {
                 }
             }
         }catch (Exception e){
-            e.printStackTrace();
+            log.error("clearGroupJobAndTrigger 清理分组JOB和触发器失败", e);
         }
     }
 
@@ -126,7 +126,7 @@ public class QuartzScanJob extends QuartzJobBean {
             try {
                 scheduler.scheduleJob(detail, (Trigger) defaultListableBeanFactory.getBean(triggerName));
             }catch (Exception e){
-                e.printStackTrace();
+                log.error("createdTrigger 注册触发器失败, triggerName={}", triggerName, e);
             }
             log.info("success register trigger : [{}]",triggerName);
         }

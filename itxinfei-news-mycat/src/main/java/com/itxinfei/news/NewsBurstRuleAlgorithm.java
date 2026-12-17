@@ -5,6 +5,8 @@ import io.mycat.route.function.AbstractPartitionAlgorithm;
 
 public class NewsBurstRuleAlgorithm extends AbstractPartitionAlgorithm implements RuleAlgorithm {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(NewsBurstRuleAlgorithm.class);
+
     private Long volume;
     private Integer step;
     private Integer mod;
@@ -26,10 +28,10 @@ public class NewsBurstRuleAlgorithm extends AbstractPartitionAlgorithm implement
                     Long burstId = Long.valueOf(temp[1]);
                     int group = (int)(dataId/volume)*step;
                     int pos = group+(int)(burstId/mod);
-                    System.out.println("XINFEI RULE INFO ["+columnValue+"]-[{"+pos+"}]");
+                    log.info("XINFEI RULE INFO [{}]-[{}]", columnValue, pos);
                     return pos;
                 }catch (Exception e){
-                    System.out.println("XINFEI RULE INFO ["+columnValue+"]-[{"+e.getMessage()+"}]");
+                    log.info("XINFEI RULE INFO [{}]-[{}]", columnValue, e.getMessage());
                 }
 
             }

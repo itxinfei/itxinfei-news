@@ -10,6 +10,8 @@ import java.util.Date;
 @SpringBootTest
 public class CrawlerIpPoolServiceTest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CrawlerIpPoolServiceTest.class);
+
     @Autowired
     private CrawlerIpPoolService crawlerIpPoolService;
 
@@ -27,6 +29,6 @@ public class CrawlerIpPoolServiceTest {
     @Test
     public void testCheckExist(){
         boolean b = crawlerIpPoolService.checkExist("2222.3333.444.555555666555", 1111);
-        System.out.println(b);
+        log.info("{}", b);
     }
 }

@@ -71,7 +71,6 @@ public class ZookeeperClient {
             }
         } catch (Exception e) {
             logger.error("获取[{}]Sequence错误:{}",name,e);
-            e.printStackTrace();
         }
         return null;
 

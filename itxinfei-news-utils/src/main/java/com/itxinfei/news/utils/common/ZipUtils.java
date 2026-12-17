@@ -12,6 +12,7 @@ import java.util.zip.*;
  */
 public class ZipUtils {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ZipUtils.class);
 
     /**
      * 使用gzip进行压缩
@@ -30,13 +31,13 @@ public class ZipUtils {
             gzip = new GZIPOutputStream(out);
             gzip.write(primStr.getBytes());
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("gzip压缩失败,primStr:{}", primStr, e);
         } finally {
             if (gzip != null) {
                 try {
                     gzip.close();
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    log.error("关闭gzip输出流失败", e);
                 }
             }
         }
@@ -76,7 +77,7 @@ public class ZipUtils {
             }
             decompressed = out.toString();
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("gzip解压失败,compressedStr:{}", compressedStr, e);
         } finally {
             if (ginzip != null) {
                 try {
