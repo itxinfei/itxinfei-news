@@ -140,11 +140,6 @@
             <artifactId>itxinfei-news-apis</artifactId>
         </dependency>
 
-        <!-- Spring cloud starter -->
-        <!--<dependency>-->
-            <!--<groupId>org.springframework.cloud</groupId>-->
-            <!--<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>-->
-        <!--</dependency>-->
         <!-- Spring boot starter -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
