@@ -15,7 +15,7 @@ import javax.sql.DataSource;
  * LocalDataSourceJobStore 会因取不到 DataSource 而在启动时报 “There is no DataSource named 'null'”。
  * 官方扩展点是 SchedulerFactoryBeanCustomizer，这里显式把 mysqlCoreDataSource 交给调度器。
  *
- * @author xinfei
+ * @author itxinfei
  */
 @Configuration
 public class QuartzDataSourceConfig {

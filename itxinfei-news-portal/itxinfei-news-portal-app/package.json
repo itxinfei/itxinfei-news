@@ -2,7 +2,7 @@
   "name": "itxinfei-news-app-legacy",
   "version": "1.0.0",
   "description": "心飞头条-移动端",
-  "author": "",
+  "author": "itxinfei",
   "private": true,
   "scripts": {
     "start": "npm run serve",
