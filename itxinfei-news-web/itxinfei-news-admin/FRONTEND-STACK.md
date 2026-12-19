@@ -17,7 +17,7 @@
 
 ## 二、本项目当前版本 -> 基线差距（2026-12-03 实测升级后）
 
-- [x] vue ^3.5.12 -> **^3.5.46**（RuoYi 血统，npm build 验证）
+- [x] vue ^3.5.12 -> **^3.5.46**（npm build 验证）
 - [x] vue-router ^4.4.5 -> **^5.6.0**（跨大版本，peer 实测满足）
 - [x] pinia ^2.2.6 -> **^4.1.0**（2->4 跨大版本）
 - [x] element-plus ^2.8.6 -> **^2.14.9**
@@ -32,4 +32,4 @@
 
 1. 一次一队，改完 npm build 验证再进下一队
 2. vue-tsc 3 时代 build 必须含 `vue-tsc --noEmit` 类型检查（本项目 scripts 待核）
-3. RuoYi 血统 pinia 2->4 注意 store 写法兼容（defineStore setup 风格不变）
+3. pinia 2->4 注意 store 写法兼容（defineStore setup 风格不变）

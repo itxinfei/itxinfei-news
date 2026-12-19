@@ -2,7 +2,7 @@
   "name": "itxinfei-news-admin-legacy",
   "version": "1.0.0",
   "description": "心飞头条自媒体端",
-  "author": "miukoo <miukoo@126.com>",
+  "author": "itxinfei",
   "private": true,
   "scripts": {
     "dev": "webpack-dev-server --progress --inline --hot --config build/webpack.dev.conf.js",
