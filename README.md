@@ -1,24 +1,24 @@
 <p align="center"><img src="docs/brand/banner.png" alt="心飞头条 · ITXINFEI HEADLINES" width="100%"/></p>
 
-<h1 align="center">心飞头条</h1>
+<h1 align="center">心飞头条 · itxinfei-news</h1>
 
 <p align="center">
-  <b>微服务 + 大数据的资讯内容平台，读者 / 自媒体 / 管理三端一体</b><br/>
-  10 个可启动服务 + 4 个公共模块 + 1 个 MyCat 中间件模块，5 个业务库；检索走 Elasticsearch，行为数据走 Kafka
+  <b>微服务 + 大数据的资讯内容平台：读者 / 自媒体 / 管理三端一体</b><br/>
+  Spring Boot 4.0.10 · JDK 25 · Spring Cloud Alibaba（Nacos）· Elasticsearch · Kafka · Vue 3 / UniApp · Apache-2.0
 </p>
 
 <p align="center">
   <b>GitHub Pages</b>　
   <a href="https://itxinfei.github.io/itxinfei-news/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-news/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-news/demo/admin/"><b>🖥️ 运营后台</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-news/demo/app/"><b>📱 读者端</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-news/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　
+  <b>Cloudflare Pages</b>　
   <a href="https://itxinfei-news.pages.dev/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-news.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-news.pages.dev/demo/admin/"><b>🖥️ 运营后台</b></a> ·
   <a href="https://itxinfei-news.pages.dev/demo/app/"><b>📱 读者端</b></a> ·
   <a href="https://itxinfei-news.pages.dev/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
 </p>
@@ -35,201 +35,235 @@
 </p>
 
 <p align="center">
-  <img src="docs/badges/jdk.svg" alt="Java 25"/>
-  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
-  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
-  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
-  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot 4.0.10"/>
+  <img src="https://img.shields.io/badge/JDK-25-orange.svg?logo=openjdk&logoColor=white" alt="JDK 25"/>
+  <img src="https://img.shields.io/badge/Vue-3.5.46-42B883.svg?logo=vuedotjs&logoColor=white" alt="Vue 3.5.46"/>
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License Apache-2.0"/>
 </p>
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
-<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，各端登录页直接点「登录」即可。完整后端需按「快速开始」本地部署。GitHub Pages 为备用镜像。</sub></p>
+<p align="center"><sub>在线演示为静态页面 mock，仅展示界面与交互，不连接真实微服务与大数据组件；入口访问码 <code>itxinfei</code>，演示账号 <code>admin / 123456</code> 已预填，各端登录页直接点「登录」即可。完整后端需按「快速启动」本地部署。GitHub Pages 为备用镜像。</sub></p>
 
 ---
 
-## 一、这是什么
+## 60 秒看懂
 
-一套完整跑通的内容平台：用户端看新闻、自媒体后台写稿、管理端审核发频道。后端是 Spring Cloud 微服务，检索走 Elasticsearch，行为数据走 Kafka，库按业务拆成五个。
+心飞头条（itxinfei-news）是一个**微服务 + 大数据方向的资讯内容平台教学与交付骨架**，覆盖读者浏览、自媒体写稿、管理审核发频道三条主线。后端按领域拆分为 15 个 Maven 模块，网关统一收口，注册配置使用 Nacos，检索走 Elasticsearch，用户行为数据走 Kafka，并保留 MyCat 分库中间件模块；前端同时包含 Vue 3 / UniApp 新工程与 Vue 2 / Weex 旧工程。
 
-不是 demo。每个服务都能单独起，网关统一收口，端口分配、Nacos 配置集、分库规则都写在文档里。
-
-## 60 秒看懂：痛点 → 系统怎么解
-
-| 你关心的 | 心飞头条怎么解 |
+| 维度 | 说明 |
 | --- | --- |
-| 读者、作者、管理员三类人需求不同 | 三端一体：读者看新闻、自媒体写稿、管理端审核发频道 |
-| 行为日志量远大于文章，混库拖垮查询 | 按业务拆五库，Behavior 库单独扩容 |
-| 热点文章按 ID 分片会压垮单库 | 自定义分片键，热点内容不集中在一个库 |
-| 全文检索与行为分析要求高 | 检索走 Elasticsearch，行为数据走 Kafka |
-| 服务多、配置乱 | 网关统一收口，Nacos 配置集与端口表齐全 |
+| 定位 | 资讯内容平台（读者 / 自媒体 / 管理三端），适合学习微服务、检索与行为数据链路 |
+| 后端 | Spring Boot 4.0.10 + JDK 25 + Spring Cloud Alibaba（Nacos）+ Spring Cloud Gateway，15 个 Maven 模块 |
+| 数据与中间件 | MySQL 多业务库、Elasticsearch 检索、Kafka 行为数据、MyCat 分库模块（版本以各模块 pom 为准） |
+| 前端 | 新主线 `itxinfei-news-web`（admin / wemedia 为 Vue 3 + Vite，app 为 UniApp）；旧 `itxinfei-news-portal`（Vue 2 / Weex）保留 |
+| 开源 | Apache-2.0，可自由使用、修改与商用 |
 
-## 二、三端
+> 本仓为教学 / 演示型微服务骨架，组件与服务数量较多，本地全量启动资源开销大；生产使用前需完成部署编排、配置替换、安全加固与高可用设计，详见「边界与限制」。
 
-| 端 | 技术 | 干什么 |
-|---|---|---|
-| APP | uni-app 3 + Vue 3 + TS + Pinia + wot-design-uni | 看文章、搜内容、收藏关注、实名认证 |
-| 自媒体（wemedia） | Vue 3 + Vite 8 + Element Plus | 写稿、发布、管评论、看数据 |
-| 管理后台（admin） | Vue 3 + Vite 8 + Element Plus | 审内容、管用户、配频道、看大盘 |
+## 三条主线
 
-三端共用一套视觉基线，主色 `#ED4040`，交互习惯对齐主流资讯产品——不是为了像谁，是因为用户看新闻的手势已经定型了，改反而增加成本。
-
-## 三、后端
-
-| 层 | 选型 |
-|---|---|
-| 框架 | Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Gateway + OpenFeign |
-| 注册配置 | Nacos 3.3.0 |
-| 消息 | Kafka 4.4.0 + Kafka Stream |
-| 存储 | MySQL 8.4.13（MyCat 分库分表）+ MongoDB + HBase |
-| 检索缓存 | Elasticsearch 9.5.7 + Redis |
-| 其他 | FastDFS + ZooKeeper + Quartz，实名认证走 OCR + 人脸比对 |
-
-服务拆分：
-
-```
-itxinfei-news-gateway   10000   统一入口
-itxinfei-news-login     9001    登录注册
-itxinfei-news-article   9003    文章
-itxinfei-news-behavior  9004    行为采集
-itxinfei-news-user      9005    用户
-itxinfei-news-media     9006    自媒体
-itxinfei-news-admin     9007    管理后台
-itxinfei-news-crawler   9008    内容采集
-itxinfei-news-images    9010    图片服务
-itxinfei-news-migration 9012    数据迁移
-itxinfei-news-mycat     8066    分库分表中间件
-```
-
-端口以 `itxinfei-news-common/src/main/resources/config/application.properties` 为准，README 里的数字只是方便你对照。
-
-公共库 `itxinfei-news-common / itxinfei-news-utils / itxinfei-news-apis / itxinfei-news-model` 单独抽出来，是因为十个服务都要用同一套 DTO 和工具，复制粘贴迟早会分叉。
-
-## 四、为什么拆五个库
-
-```
-AppInfo    用户、文章、评论
-Behavior   点赞、转发、阅读等行为日志
-WeMedia    自媒体图文、粉丝关系
-Crawlers   采集内容
-Admin      管理员与权限
-```
-
-行为日志写入量是文章表的几十倍，混在一起会把主业务的查询拖垮。拆开之后 Behavior 库单独扩容，其他库不受影响。热点文章的分片键是自定义的，不按文章 ID 直接取模——热点内容集中在一篇上，按 ID 分片会把压力全压到一个库。
+1. **读者内容主线**：文章与频道（article）、检索（Elasticsearch）、读者端 App（UniApp / 旧 Weex）、媒体与图片（media / images），支撑浏览、搜索与内容展示。
+2. **自媒体创作主线**：自媒体工作台（wemedia，Vue 3 新前端 + 旧 Vue 2 工程），支持写稿、图片素材与提交审核，对应媒体、图片与文章服务。
+3. **平台管理与数据主线**：运营后台（admin）、用户与登录（user / login）、行为数据采集（behavior + Kafka）、爬虫（crawler）、数据迁移（migration）、网关（gateway）与 MyCat 分库（mycat），由 Nacos 统一注册配置。
 
 ## 关键数字
 
-以下数字来自本 README 端口表与分库描述，可核对（结构统计，非压测数据）：
+以下为 2026-12-19 对当前工作区的结构统计（非压测数据）：
 
-- **10** 个业务/中间件服务（网关、登录、文章、行为、用户、自媒体、管理、采集、图片、迁移）
-- **5** 个业务库（AppInfo / Behavior / WeMedia / Crawlers / Admin）
-- 网关端口 **10000**，业务服务端口 **9001–9012**，MyCat 分库分表端口 **8066**
-- 环境：**JDK 25 / Maven 3.9+ / Node 24.16.0**
+- **后端结构**：根 POM 聚合 **15 个 Maven 模块**（common、utils、apis、model、article、behavior、user、login、media、admin、crawler、images、migration、gateway、mycat）；约 **557 个 Java 文件**、**9 个后端 Spring 启动类**（admin、article、behavior、crawler、images、login、media、migration、user，多为 `*JarApplication`）、约 **32 个 Controller**。
+- **网关端口**：`itxinfei-news-gateway` 配置 `server.port=10000`，应用名 `itxinfei-news-gateway`，active profile 为 `dev`，使用 Spring Cloud Gateway（WebFlux）并开启服务发现路由；其余服务端口由 Nacos 配置下发，以实际启动日志为准。
+- **前端工程（6 个 package.json，新旧两套）**：
+  - 新主线 `itxinfei-news-web/`：`itxinfei-news-admin`（Vue **3.5.46** + Element Plus **2.14.9** + Pinia **4.1.0** + vue-router **5.6.0** + axios，`npm run dev`，Node **24.16.0**）、`itxinfei-news-wemedia`（Vue 3.5.46 + Element Plus + ECharts **6.1.0** + Pinia，`npm run dev`，Node 24.16.0）、`itxinfei-news-app`（**UniApp** Vue 3.4.21 + Pinia，`npm run dev:h5` / `build:h5`，Node 24.16.0）。
+  - 旧遗留 `itxinfei-news-portal/`：portal-admin / portal-wemedia（Vue **2.6** + element-ui **2.4** + ECharts 4 + webpack，Node **14.21.3**）、portal-app（Vue 2.5 + Weex 渲染，Node 14.21.3），仅作历史参考。
+- **数据脚本**：随仓 SQL 含主脚本 `itxinfei_news.sql`（约 **117** 张表、**49** 条 INSERT）与 `bak.sql` 备份（约 **393** 张表、**71** 条 INSERT，可能为全量 / 分库导出，导入前需核对）。
+- **演示与素材**：`docs/demo/` 含 **admin / app / wemedia** 三端静态演示（另有 assets 资源目录），`docs/screenshots/` 附 **4 张**截图，`docs/paid/` 附商业交付方案，`docs/brand/banner.png` 为项目 Banner，`docs/badges/` 含本地徽章 SVG。
+- **编译验证**：2026-12-19 在本机 JDK 25 环境执行 `mvn -DskipTests compile` **EXIT=0**（15 个模块全量编译通过）。
+- **许可**：Apache-2.0（见 [LICENSE](LICENSE)）。
 
-## 五、跑起来
+## 为什么选它
 
-```bash
-# 依赖：Nacos 单机、MySQL、Redis、Kafka、ZooKeeper、ES、FastDFS
-# 先在 Nacos 建 itxinfei-news 命名空间
+- **微服务 + 大数据链路完整**：覆盖网关、注册配置、文章、用户、媒体、行为、爬虫、迁移与分库等模块，可作为资讯类微服务架构的学习与二次开发骨架。
+- **三端产品形态齐全**：运营后台、读者端、自媒体工作台均有静态演示，便于对外展示与需求沟通。
+- **前端技术栈现代与遗留并存**：新主线采用 Vue 3 + Vite + Element Plus + Pinia 与 UniApp，旧 Vue 2 / Weex 工程保留可追溯，迁移路径清晰。
+- **基础设施贴近主流**：Nacos 注册配置、Spring Cloud Gateway、Elasticsearch 检索、Kafka 行为消息、MyCat 分库等组件组合，覆盖常见内容平台后端能力。
+- **可商用开源**：Apache-2.0 协议允许自由使用、修改与商用；定制开发、部署实施与整体交付见「开源版与商业交付」。
 
-mysql -u root -p < itxinfei-news.sql
+## 界面预览
 
-mvn -U clean compile
-mvn -pl itxinfei-news-gateway spring-boot:run    # :10000
-mvn -pl itxinfei-news-login   spring-boot:run    # :9001
-mvn -pl itxinfei-news-article spring-boot:run    # :9003
+仓库自带截图位于 [docs/screenshots/](docs/screenshots/)（共 4 张，文件名以仓库实际文件为准），覆盖运营后台、读者端与自媒体工作台等界面。
 
-cd itxinfei-news-web/itxinfei-news-app     && npm install && npm run dev:h5   # APP H5
-cd itxinfei-news-web/itxinfei-news-wemedia && npm install && npm run dev      # :8081
-cd itxinfei-news-web/itxinfei-news-admin   && npm install && npm run dev      # :8082
+在线静态演示（访问码 `itxinfei`，`admin / 123456`）：
+
+- [运营后台（GitHub Pages）](https://itxinfei.github.io/itxinfei-news/demo/admin/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/admin/)
+- [读者端（GitHub Pages）](https://itxinfei.github.io/itxinfei-news/demo/app/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/app/)
+- [自媒体工作台（GitHub Pages）](https://itxinfei.github.io/itxinfei-news/demo/wemedia/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/wemedia/)
+
+> 在线演示为静态 mock，不连接真实微服务与大数据组件；完整功能以本地启动的前后端为准。
+
+## 系统架构
+
+后端按领域拆分为 15 个 Maven 模块，前端分新（Vue 3 / UniApp）旧（Vue 2 / Weex）两套工程，演示站为纯静态页面。
+
+```text
+itxinfei-news/
+├── pom.xml                         根 POM（Spring Boot 4.0.10 / JDK 25）
+├── itxinfei-news-common/           公共模块
+├── itxinfei-news-utils/           工具模块
+├── itxinfei-news-apis/            对外 API / 接口定义
+├── itxinfei-news-model/           数据模型
+├── itxinfei-news-article/         文章服务
+├── itxinfei-news-behavior/        用户行为服务（Kafka）
+├── itxinfei-news-user/             用户服务
+├── itxinfei-news-login/            登录认证服务
+├── itxinfei-news-media/            媒体服务
+├── itxinfei-news-images/          图片服务
+├── itxinfei-news-admin/           运营后台后端
+├── itxinfei-news-crawler/         爬虫服务
+├── itxinfei-news-migration/       数据迁移服务
+├── itxinfei-news-gateway/         API 网关（端口 10000）
+├── itxinfei-news-mycat/           MyCat 分库中间件模块
+├── itxinfei-news-web/             新前端：admin / wemedia（Vue3+Vite）、app（UniApp）
+├── itxinfei-news-portal/          旧前端：admin / wemedia（Vue2+webpack）、app（Weex）
+├── deploy/                        部署相关文件
+├── docs/                          演示站、截图、商业方案、徽章与品牌素材
+└── tools/                         辅助工具
 ```
 
-中间件不少，一次全起对机器有要求。只想看前端效果的话，APP 端 H5 模式可以单独跑。
+- **请求链路**：客户端请求经 `itxinfei-news-gateway`（10000）统一入口，由 Nacos 服务发现路由到 article、user、media、admin 等领域服务；服务间通过 Spring Cloud 体系协作。
+- **数据与消息**：MySQL 承载业务数据（项目文档称按业务拆分为多个库），Elasticsearch 支撑文章检索，Kafka 承载用户行为数据，MyCat 模块用于分库分表中间件相关能力；具体依赖版本与连接配置以各模块 `pom.xml`、`application*.yml` / `bootstrap*.yml` 与 `deploy/` 为准。
+- **配置中心提示**：网关 `application.yml` 默认连接内网 Nacos `192.168.20.88:8848`（namespace `itxinfei-news`、group `DEFAULT_GROUP`），并带有开发示例账号密码；本地 / 生产部署必须替换为自有 Nacos 地址与凭据，使用配置加密与最小权限，勿在公开仓库保留真实密钥。
+- **演示部署**：`docs/demo/` 为纯静态站，由 `.github/workflows/deploy-cf-pages.yml` 部署到 GitHub Pages / Cloudflare Pages。
 
-环境要求：JDK 25、Maven 3.9+、Node 24.16.0（见 `.nvmrc`）。端口表、Nacos 配置集和常见坑见[环境搭建与启动指南](docs/环境搭建与启动指南.md)。
+## 技术栈
 
-## 六、截图
+| 类别 | 选型（以根 POM 与各模块 pom.xml 实际声明为准） |
+| --- | --- |
+| 后端框架 | Spring Boot **4.0.10**、JDK **25** |
+| 微服务 | Spring Cloud / Spring Cloud Alibaba（Nacos 注册与配置）、Spring Cloud Gateway（WebFlux） |
+| 数据存储 | MySQL（多业务库）、Elasticsearch（检索）、MyCat（分库模块） |
+| 消息与行为 | Kafka（用户行为数据，具体版本以 pom 为准） |
+| 持久层 | MyBatis 体系（具体实现以各模块 pom 与 Mapper 为准） |
+| 新前端 | Vue **3.5.46**、Vite、Element Plus **2.14.9**、Pinia **4.1.0**、vue-router **5.6.0**、ECharts **6.1.0**、axios **1.7.7** |
+| 移动前端 | UniApp（Vue 3.4.21 + Pinia，`dev:h5` / `build:h5`） |
+| 旧前端（遗留） | Vue **2.6**、element-ui **2.4**、ECharts 4、webpack、Weex；Node **14.21.3** |
+| 运行时 | 新前端 Node **24.16.0**（`.nvmrc`）；旧 portal Node **14.21.3**（遗留例外） |
+| 演示与部署 | 静态 mock 演示站、GitHub Pages + Cloudflare Pages |
 
-三张功能截图原来挂在阿里云 OSS 的临时签名地址上，`Expires` 是 2026-05-16，到期即失效，现在打开只会看到裂图。已经把它们从 README 里摘掉，免得一直占着位置。
+> 说明：Elasticsearch、Kafka、MyCat 等组件的具体版本与启用方式以各模块依赖和配置为准；本 README 的结构数字为 2026-12-19 工作区实测，版本号若与 pom 不一致以 pom 为准。
 
-重新截图后放到 `docs/images/screenshots/`，按这三个文件名引用：
+## 快速启动
 
-| 文件 | 内容 |
-|---|---|
-| `app.png` | 用户端（APP H5 或真机） |
-| `wemedia.png` | 自媒体后台 |
-| `admin.png` | 管理后台 |
+### 1. 准备基础设施
 
-图片进仓库，别再引外部临时地址——签名一过期，README 就是空白，这种事发生过一次就够了。
+按各服务配置准备 MySQL（多业务库）、Nacos、Elasticsearch、Kafka，以及按需的 MyCat 等组件；首次启动前导入随仓 SQL（主脚本 `itxinfei_news.sql` 与 `bak.sql` 备份，导入前核对库名、字符集与重复执行风险）。
 
-## 七、文档
+### 2. 编译后端（JDK 25、Maven 3.9+）
 
-先读 [文档中心](docs/README.md)，再按顺序：
+```bash
+mvn -f pom.xml -DskipTests compile
+```
 
-| 序 | 文档 | 用途 |
-|---|---|---|
-| 1 | [后端工程说明](MYREADME.md) | 子工程职责 |
-| 2 | [环境搭建与启动指南](docs/环境搭建与启动指南.md) | 依赖、端口、Nacos、自检 |
-| 3 | [需求文档](docs/需求文档.md) | 三端功能基线与里程碑 |
-| 4 | [架构设计说明书](docs/架构设计说明书.md) | 分层、调用链、数据架构 |
-| 5 | [接口清单](docs/接口清单.md) | HTTP 接口汇总 |
-| 6 | [数据库规范设计说明书](docs/心飞头条-数据库规范设计说明书.md) | 表设计与分片 |
-| 7 | [部署运维手册](docs/部署运维手册.md) | 打包发布排障 |
-| 8 | [开发规范](docs/开发规范.md) | 编码、分支、提交 |
-| 9 | [变更日志](CHANGELOG.md) | 版本记录 |
+2026-12-19 本机 JDK 25 环境全量编译 **EXIT=0**。随后按「基础设施 → Nacos → 网关 → 各业务服务」的顺序启动各模块的 `*JarApplication` / `*Application` 启动类；网关默认端口 **10000**，其余服务端口与配置以 Nacos 下发和启动日志为准。
 
-## 界面截图
+### 3. 启动新前端（Node 24.16.0）
 
-> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+```bash
+# 运营后台
+cd itxinfei-news-web/itxinfei-news-admin
+npm install
+npm run dev
 
-<div align="center">
-<img src="docs/screenshots/demo-admin-01.png" alt="管理后台 · 工作台" width="100%">
-</div>
+# 自媒体工作台
+cd ../itxinfei-news-wemedia
+npm install
+npm run dev
 
-<p align="center"><sub>管理后台 · 工作台</sub></p>
+# 读者端（UniApp H5）
+cd ../itxinfei-news-app
+npm install
+npm run dev:h5
+```
 
-<div align="center">
-<img src="docs/screenshots/demo-admin-02.png" alt="管理后台 · 内容审核" width="100%">
-</div>
+### 4. 旧前端（仅历史参考，Node 14.21.3）
 
-<p align="center"><sub>管理后台 · 内容审核</sub></p>
+`itxinfei-news-portal/` 下的 portal-admin / portal-wemedia / portal-app 为 Vue 2 + webpack / Weex 旧工程，需使用 Node 14.21.3 安装依赖并按各自 `package.json` 脚本启动；新功能建议在 `itxinfei-news-web` 主线开发。
 
-<div align="center">
-<img src="docs/screenshots/demo-admin-03.png" alt="管理后台 · 栏目管理" width="100%">
-</div>
+### 5. 访问在线演示（无需本地环境）
 
-<p align="center"><sub>管理后台 · 栏目管理</sub></p>
+打开 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-news/) 或 [Cloudflare 镜像](https://itxinfei-news.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看三端静态演示；在线页面不连接真实微服务。
 
-<div align="center">
-<img src="docs/screenshots/demo-admin-04.png" alt="管理后台 · 数据看板" width="100%">
-</div>
+## 文档与资源
 
-<p align="center"><sub>管理后台 · 数据看板</sub></p>
+- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-news/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/)
+- [docs/demo/](docs/demo/)：admin / app / wemedia 三端静态演示站源码。
+- [docs/screenshots/](docs/screenshots/)：界面截图；[docs/paid/](docs/paid/)：商业交付说明；[docs/badges/](docs/badges/)：本地徽章。
+- [DESIGN.md](DESIGN.md)：设计说明；[README.en.md](README.en.md)：English README；[CHANGELOG.md](CHANGELOG.md)：版本变更。
+- 仓库：[Gitee](https://gitee.com/itxinfei/itxinfei-news) · [GitHub](https://github.com/itxinfei/itxinfei-news) · [Releases](https://gitee.com/itxinfei/itxinfei-news/releases)。
 
 ## 边界与限制
 
-- 三张功能截图原挂阿里云 OSS 临时签名地址，已到期失效，现从 README 摘除，故未收录真实 UI 截图。
-- 未附压测报告与性能数字；上文数字是结构与端口统计，不是性能数据。
-- 依赖 Nacos、MySQL、Redis、Kafka、ZooKeeper、ES、FastDFS 等多个中间件，完整启动对机器有要求；前端 APP H5 可单独跑看效果。
-- 项目用于学习与二次开发参考，生产部署前需自行完成安全审计。
+- **教学 / 演示型微服务骨架**：本仓用于学习与二次开发，服务与中间件数量多（Nacos、Elasticsearch、Kafka、MyCat、MySQL 等），本地全量启动资源开销大，不承诺开箱即用于生产资讯平台。
+- **配置含开发示例凭据**：网关配置默认连接内网 Nacos `192.168.20.88:8848` 并带有示例账号密码，仅用于开发 / 演示；生产必须替换为自有地址、使用配置加密与最小权限账号，避免真实密钥入库。
+- **新旧前端并存**：`itxinfei-news-web`（Vue 3 / UniApp，Node 24.16.0）为当前主线；`itxinfei-news-portal`（Vue 2 / Weex，Node 14.21.3）为遗留工程，两者 Node 版本与构建方式不同，需分别管理依赖，新功能不应继续在旧 portal 上堆叠。
+- **SQL 脚本需核对**：`itxinfei_news.sql` 与 `bak.sql` 的表 / 数据量差异较大，`bak.sql` 可能是全量备份或分库导出；导入前务必核对目标库、字符集、外键与重复执行风险，勿直接在生产库执行。
+- **大数据组件版本以 pom 为准**：Elasticsearch、Kafka、MyCat 等组件的具体版本、启用方式与连接配置以各模块 `pom.xml`、配置文件与 `deploy/` 目录为准；本 README 的结构数字为 2026-12-19 工作区实测。
+- **演示站为静态 mock**：`docs/demo/` 三端仅展示界面与交互，不连接真实微服务、不写入数据库；资讯内容为教学演示数据，不构成真实新闻来源，也不代表具备新闻采编 / 发布资质。
+- **无 SLA 承诺**：项目按 Apache-2.0 协议「原样」提供，不附带可用性、性能或兼容性保证；正式商用与交付请通过商业支持渠道确认。
 
-## 八、许可
+## 开源版与商业交付
 
-Apache-2.0，见 [LICENSE](LICENSE)。
+- 本仓源码以 **Apache-2.0** 协议开源（见 [LICENSE](LICENSE)），可自由使用、修改与商用。
+- 若需要在开源版基础上提供**资讯平台定制、微服务与大数据组件部署、前端开发、数据迁移或整体交付**，可参考商业交付方案：
+  - [在线查看方案](docs/paid/商业交付方案-news.md)　·　[下载 Word 版](docs/paid/商业交付方案-news.docx)
+  - 咨询与报价：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 
-## 联系
+## 授权与联系
 
-技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
-
+- 开源协议：[Apache-2.0](LICENSE)。
+- 作者：心飞为你飞（itxinfei）。
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
-- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
-- 微信公众号：心飞为你飞 · 扫码关注
-  <img src="docs/心飞为你飞.jpg" alt="心飞为你飞 公众号二维码" width="160">
 - Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+- 微信公众号「心飞为你飞」，扫码关注：
 
-## 商业交付方案
+<p align="center">
+  <img src="docs/心飞为你飞.jpg" alt="心飞为你飞 公众号二维码" width="160">
+</p>
 
-本仓源码以 Apache-2.0 协议开源，可自由修改与商用，不收授权费。若需要在此基础上部署上线、按你的业务改造，或由我方承担交付，请先看方案：
+## 常见问题（FAQ）
 
-- [在线查看方案](docs/paid/商业交付方案-news.md)　|　[下载 Word 版](docs/paid/商业交付方案-news.docx)
-- 咨询与报价：itxinfei@gmail.com
+**1. 服务很多，应该按什么顺序启动？**
+先启动 MySQL、Nacos、Elasticsearch、Kafka 等基础设施并导入 SQL，再启动网关 `itxinfei-news-gateway`（端口 10000）与各业务服务（article、user、media、admin 等）；具体端口以 Nacos 配置和启动日志为准。
+
+**2. 启动报 Nacos 连接失败或鉴权失败？**
+网关默认指向 `192.168.20.88:8848`（namespace `itxinfei-news`），请确认网络可达，或改为自建 Nacos 地址并核对 namespace、group、账号密码；生产环境应使用加密配置与最小权限凭据。
+
+**3. 新前端和旧 portal 有什么区别？**
+`itxinfei-news-web` 是 Vue 3 + Vite + Element Plus / UniApp 的当前主线（Node 24.16.0）；`itxinfei-news-portal` 是 Vue 2 + webpack / Weex 的旧工程（Node 14.21.3），仅作历史参考，新功能建议在 web 主线开发。
+
+**4. 读者端 App 如何启动？**
+`itxinfei-news-web/itxinfei-news-app` 为 UniApp 工程，使用 `npm run dev:h5` 启动 H5 开发服务器，`npm run build:h5` 构建 H5 产物；其他端（App / 小程序）需按 UniApp 官方方式在 HBuilderX 或对应 CLI 中构建。
+
+**5. SQL 脚本应该导入哪个？**
+优先核对并导入主脚本 `itxinfei_news.sql`；`bak.sql` 表与数据量更大，可能是备份或分库导出，导入前确认目标库与重复执行风险，避免覆盖已有数据。
+
+**6. 在线演示怎么进？**
+访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-news/) 或 [Cloudflare 镜像](https://itxinfei-news.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看三端静态演示；在线页面不连接真实后端。
+
+**7. 如何编译验证后端？**
+在仓库根目录执行 `mvn -DskipTests compile`，2026-12-19 本机 JDK 25 环境验证 EXIT=0；该结果仅代表本地编译通过。
+
+**8. 为什么包含 MyCat、Elasticsearch、Kafka？**
+它们分别对应分库分表中间件、全文检索与用户行为消息等教学场景；可按实际需要按需启动，不要求本地一次性拉起全部组件。
+
+## 参与贡献
+
+欢迎提交 Issue 与 Pull Request。提交前请阅读：
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)：贡献流程与提交规范；
+- [SECURITY.md](SECURITY.md)：安全问题披露方式；
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)：社区行为约定；
+- [CHANGELOG.md](CHANGELOG.md)：版本变更记录；
+- [AGENTS.md](AGENTS.md)：仓库结构与协作约定。
+
+所有仓库主分支统一为 `master`；提交邮箱使用 `itxinfei@gmail.com`。提交前请确保后端 `mvn -DskipTests compile` 通过、前端 `npm run build` 成功，并避免提交 `target/`、`node_modules/`、`dist/` 等构建产物。
