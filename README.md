@@ -201,6 +201,10 @@ npm run dev:h5
 - [DESIGN.md](DESIGN.md)：设计说明；[README.en.md](README.en.md)：English README；[CHANGELOG.md](CHANGELOG.md)：版本变更。
 - 仓库：[Gitee](https://gitee.com/itxinfei/itxinfei-news) · [GitHub](https://github.com/itxinfei/itxinfei-news) · [Releases](https://gitee.com/itxinfei/itxinfei-news/releases)。
 
+- [部署运维手册.md](docs/部署运维手册.md)
+- [接口清单.md](docs/接口清单.md)
+- [中间件部署方案.md](docs/中间件部署方案.md)
+
 ## 边界与限制
 
 - **教学 / 演示型微服务骨架**：本仓用于学习与二次开发，服务与中间件数量多（Nacos、Elasticsearch、Kafka、MyCat、MySQL 等），本地全量启动资源开销大，不承诺开箱即用于生产资讯平台。
