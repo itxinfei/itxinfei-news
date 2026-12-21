@@ -1,98 +1,97 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/itxinfei-news
+  描述：发表文章页（标题/标签/频道/定时/内容块编辑器/封面选择 + 素材库弹层）
+-->
 <template>
   <div class="tinymce-container">
-    <header>发表文章</header>
-    <el-form ref="form" label-width="120px">
+    <header class="page-header">发表文章</header>
+    <el-form ref="formRef" label-width="120px">
       <el-form-item label="标题" prop="title">
-        <el-input
-          v-model="FormData.title"
-          placeholder="文章名称"
-          style="width: 400px;"
-          class="filter-item"
-        />
+        <el-input v-model="formData.title" placeholder="文章名称" class="filter-item form-input" />
       </el-form-item>
       <el-form-item label="标签" prop="labels">
-        <el-input
-          v-model="FormData.labels"
-          placeholder="内容标签"
-          style="width: 400px;"
-          class="filter-item"
-        />
+        <el-input v-model="formData.labels" placeholder="内容标签" class="filter-item form-input" />
       </el-form-item>
       <el-form-item label="频道：" prop="channel_id">
-        <el-select v-model="FormData.channel_id" size="small" style="width: 400px;">
+        <el-select v-model="formData.channel_id" size="small" class="form-input">
           <el-option
-            v-for="item in channel_list"
+            v-for="item in channelList"
             :key="item.id"
             :label="item.name"
             :value="item.id"
-          ></el-option>
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="定时：" prop="publish_time">
         <el-date-picker
-          v-model="FormData.publish_time"
+          v-model="formData.publish_time"
           type="datetime"
-          style="width: 400px;"
+          class="form-input"
           placeholder="选择日期时间"
-          default-time="12:00:00">
-        </el-date-picker>
+          default-time="12:00:00"
+        />
       </el-form-item>
       <el-form-item label="内容">
-        <NewsEditor ref="newsEditor" @addImg="selectNewsImg"/>
+        <news-editor ref="newsEditorRef" @addImg="selectNewsImg" />
       </el-form-item>
       <el-form-item label="封面">
-        <el-radio-group v-model="FormData.type">
-          <el-radio label="1">单图</el-radio>
-          <el-radio label="3">三图</el-radio>
-          <el-radio label="0">无图</el-radio>
-          <el-radio label="-1">自动</el-radio>
+        <el-radio-group v-model="formData.type">
+          <el-radio value="1">单图</el-radio>
+          <el-radio value="3">三图</el-radio>
+          <el-radio value="0">无图</el-radio>
+          <el-radio value="-1">自动</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="FormData.type == '1' || FormData.type == '3'">
-        <div v-if="FormData.type == '1'" class="single_pic" @click="selectSinglePic">
-          <div class="title">点击图标选择图片</div>
-          <img :src="parseImage(singlePic)">
+      <el-form-item v-if="formData.type === '1' || formData.type === '3'">
+        <div v-if="formData.type === '1'" class="single-pic" @click="selectSinglePic">
+          <div class="pic-title">点击图标选择图片</div>
+          <img :src="parseImage(singlePic)" alt="单图封面" />
         </div>
-        <div v-if="FormData.type == '3'" class="three_pic">
+        <div v-if="formData.type === '3'" class="three-pic">
           <div
-            class="three_pic_item"
-            v-for="(item,index) in threePicList"
+            v-for="(item, index) in threePicList"
             :key="index"
+            class="three-pic-item"
             @click="selectThreePic(index)"
           >
-            <div class="title">点击图标选择图片</div>
-            <img :src="parseImage(item)">
+            <div class="pic-title">点击图标选择图片</div>
+            <img :src="parseImage(item)" :alt="`三图封面-${index + 1}`" />
           </div>
         </div>
       </el-form-item>
       <el-form-item class="btn">
-        <el-button @click="publish(false)" class="filter-item" type="primary">提交审核</el-button>
-        <el-button @click="publish(true)" class="filter-item">存入草稿</el-button>
+        <el-button type="primary" class="filter-item" @click="publish(false)">提交审核</el-button>
+        <el-button class="filter-item" @click="publish(true)">存入草稿</el-button>
       </el-form-item>
     </el-form>
+
     <el-dialog
-      :visible.sync="showPicDialog"
+      v-model="showPicDialog"
       width="50%"
       :close-on-click-modal="false"
       :show-close="false"
       :center="true"
+      title="选择图片"
     >
-      <el-tabs type="card" v-model="activeName">
+      <el-tabs v-model="activeName" type="card">
         <el-tab-pane label="素材库" name="first">
-          <el-radio-group @change="getImgData" v-model="activeName2" style="margin-bottom: 30px;">
-            <el-radio-button label="all">全部</el-radio-button>
-            <el-radio-button label="collect">收藏</el-radio-button>
+          <el-radio-group v-model="activeName2" class="collect-radio" @change="getImgData">
+            <el-radio-button value="all">全部</el-radio-button>
+            <el-radio-button value="collect">收藏</el-radio-button>
           </el-radio-group>
-          <div class="img_list_con">
+          <div v-loading="imgLoading" class="img-list-con">
             <div
-              class="img_list"
               v-for="item in imgData"
               :key="item.id"
-              @click="selectPic(item.id,item.url)"
+              class="img-list"
+              @click="selectPic(item.id, item.url)"
             >
-              <img :src="item.url">
-              <img v-if="item.id == selectedImg.id" :src="selected_img_url" class="selected">
+              <img :src="item.url" :alt="`素材-${item.id}`" />
+              <img v-if="item.id === selectedImg.id" :src="selectedImgUrl" class="selected" alt="已选中" />
             </div>
+            <el-empty v-if="!imgLoading && !imgData.length" description="暂无素材" />
           </div>
           <div class="pagination">
             <el-pagination
@@ -100,319 +99,355 @@
               layout="total, prev, pager, next, jumper"
               :page-size="imgPage.pageSize"
               :total="imgPage.total"
-              :page-count="imgPage.pageCount"
-              :current-page.sync="imgPage.currentPage"
+              v-model:current-page="imgPage.currentPage"
               @current-change="getImgData"
-            ></el-pagination>
+            />
           </div>
         </el-tab-pane>
         <el-tab-pane label="上传图片" name="second">
-          <upload :imgChange="uploadSuccess"/>
+          <upload-pic :img-change="uploadSuccess" />
         </el-tab-pane>
       </el-tabs>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="cancleImg">取 消</el-button>
-        <el-button type="primary" @click="btnOKImg">确 定</el-button>
-      </span>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="cancleImg">取 消</el-button>
+          <el-button type="primary" @click="btnOKImg">确 定</el-button>
+        </div>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script>
-  import NewsEditor from "@/components/editor/itxinfei-news-editor.vue";
-  import Upload from "@/components/Upload/upload.vue";
-  import { getArticleById } from "@/api/content";
-  import {
-    getAllImgData,
-    getChannels,
-    publishArticles,
-    modifyArticles
-  } from "@/api/publish";
-  export default {
-    name: "News",
-    components: { Upload,NewsEditor },
-    data() {
-      return {
-        FormData: {
-          id:"",
-          title: "", //标题
-          type: "3",
-          labels:"",
-          publish_time:"",
-          channel_id: null//频道ID
-        },
-        host:'',//图片host
-        singlePic: null, //单图模式
-        threePicList: [null, null, null], //三图模式
-        pubForm: {},
-        channel_list: [],
-        showPicDialog: false, //显示图片上传提示框
-        activeName: "first",
-        activeName2: "all",
-        selected_img_url: require("@/assets/selected.png"),
-        upload_img_url: require("@/assets/pic_bg.png"),
-        imgPage: {
-          /***用来存储页面的页码及行数信息*****/
-          total: 0, //总页数
-          currentPage: 1, //第几页
-          pageSize: 5, //每页多少条
-          pageCount: 1 //共多少页
-        },
-        imgData: [], //存储图片的数据
-        selectedImg: {}, //已经选择的图片
-        currentType: {
-          key:0,//编辑序列
-          type: "" //存储弹层的操作类型  single three insert  之所以用对象是因为要存放三张图的索引
-        }
-      };
-    },
-    beforeMount() {
-      let { articleId } = this.$route.query;
-      if (articleId) {
-        //如果id存在 则拉取新数据
-        this.getArticle(articleId);
-      }
-      this.getChannels(); //拉取文章频道
-    },
-    methods: {
-      parseImage : function(item){
-        if(item){
-          if(item.indexOf('http')>-1){
-            return item;
-          }else{
-            return this.host+item;
-          }
-        }else{
-          return this.upload_img_url
-        }
-      },
-      //获取文章频道
-      async getChannels() {
-        let result = await getChannels();
-        this.channel_list = result.data;
-      },
-      //获取文章
-      async getArticle(id) {
-        let result = await getArticleById(id);
-        this.FormData = {
-          id:result.data.id,
-          title: result.data.title,
-          channel_id: result.data.channel_id,
-          labels:result.data.labels,
-          type: ""+result.data.type,
-          publish_time:result.data.publish_time
-        }
-        let conts = [];
-        if(result.data.content){
-          try{
-            conts = eval("("+result.data.content+")")
-          }catch (e) {
-            console.error(e)
-          }
-        }
-        this.$refs.newsEditor.setContent(conts)
-        this.host = result.host
-        this.transImages(this.FormData.type, result.data.images); //还原数据
-      },
-      //选择一张图片
-      selectPic(id, url) {
-        this.selectedImg = {id,url };
-      },
-      //上传成功后
-      uploadSuccess(url) {
-        this.selectedImg = { url }; //将上传的图片认为是新组件
-      },
-      selectNewsImg(key){
-        this.currentType.key = key;
-        this.currentType.type="insert"
-        this.uploadPic();
-      },
-      //点击图片上传图标
-      uploadPic() {
-        this.imgPage.currentPage=1
-        this.showPicDialog = true; //显示弹层
-        this.getImgData(); //拉取图片数据
-      },
-      //插入图片 或者替换封面图片
-      btnOKImg() {
-        if (this.selectedImg.url) {
-          if(this.selectedImg.url.indexOf('http')>0){
-            this.selectedImg.url=this.host+this.selectedImg.url;
-          }
-          if (this.currentType.type == "single") {
-            this.singlePic = this.selectedImg.url;
-          } else if (this.currentType.type == "three") {
-            //三张图时  需要找到数组中存储的对象
-            this.threePicList[this.currentType.index] = this.selectedImg.url; //找到那条记录更新
-            this.$forceUpdate(); //由于直接改变的对象 所以这里强制更新下
-          } else if (this.currentType.type == "insert") {
-            this.$refs['newsEditor'].saveImage(this.currentType.key,this.selectedImg.url)
-          }
-        }
-        this.currentType = {}; //清空类型缓存
-        this.selectedImg = {}; //首先清空选择的缓存
-        this.showPicDialog = false; //关闭弹层
-      },
-      //取消插入
-      cancleImg() {
-        this.showPicDialog = false; //关闭弹层
-      },
-      //点击三图中的图片
-      selectThreePic(index) {
-        this.currentType.type = "three";
-        this.currentType.index = index; //这里需要记录图片的索引 因为要按照顺序 不能乱
-        this.uploadPic(); //打开弹层
-      },
-      //选择单张图片
-      selectSinglePic() {
-        this.currentType.type = "single";
-        this.uploadPic(); //打开弹层
-      },
-      //拉取所有的图片数据
-      async getImgData(page) {
-        let temp = page==undefined?this.imgPage.currentPage:page
-        try{
-          temp = parseInt(temp)
-        }catch (e) {
-          temp=1
-        }
-        let isCollect = this.activeName2 == "collect"; //是否是收藏的列表
-        let result = await getAllImgData({
-          size: this.imgPage.pageSize,
-          page: temp,
-          is_collected: isCollect?1:0 //是否是收藏
-        });
-        this.imgData = result.data.list;
-        this.imgPage.total = result.data.total;
-        this.imgPage.pageCount = Math.ceil(
-          this.imgPage.total / this.imgPage.pageSize
-        );
-      },
-      //转换图片
-      transImages(type, images) {
-        images=images.split(",")
-        if (type == "1") {
-          this.singlePic = images[0];
-        } else if (type == "3") {
-          this.threePicList = [...images];
-        }
-      },
-      //获取图片列表
-      getImages() {
-        if (
-          this.FormData.type == "1" ||
-          this.FormData.type == "3"
-        ) {
-          if (this.FormData.type == "1") {
-            return this.singlePic ? [this.singlePic] : [];
-          } else {
-            return this.threePicList.map(item => item);
-          }
-        }
-        return [];
-      },
-      //发布文章
-      async publish(draft) {
-        let { articleId } = this.$route.query;
-        let params = {draft}; //路径参数
-        let images = this.getImages();
-        let data = {
-          ...this.FormData,
-          images: images,
-          status:draft?0:1,
-          content:this.$refs.newsEditor.getContent()
-        }; //请求参数
-        if (!draft) {
-          //非草稿需要校验
-          if (!data.title || data.title.length < 5||data.title.length>32) {
-            this.$message({
-              type: "warning",
-              message: "文章标题不能小于5个字符或大于32个字符"
-            });
-            return;
-          }
-          if (!data.labels||data.title.length>20) {
-            this.$message({ type: "warning", message: "内容标签不能为或超过20字符" });
-            return;
-          }
-          if (!data.content) {
-            this.$message({ type: "warning", message: "文章内容不能为空" });
-            return;
-          }
-          if (!data.channel_id) {
-            this.$message({ type: "warning", message: "文章频道不能为空" });
-            return;
-          }
-          if (
-            (data.type == "1" && data.images.length != 1) ||
-            (data.type == "3" && data.images.length != 3)
-          ) {
-            this.$message({ type: "warning", message: "文章封面未设置" });
-            return;
-          }
-        }
-        //编辑或者发布文章
-        !articleId
-          ? await publishArticles(params, data)
-          : await modifyArticles(articleId, params, data);
-        this.$message({
-          type: "success",
-          message: articleId ? "编辑文章成功" : "新增文章成功"
-        });
-        this.$router.replace({ path: "/article/list" });
-      }
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import NewsEditor from '@/components/editor/NewsEditor.vue'
+import UploadPic from '@/components/Upload/UploadPic.vue'
+import { getArticleById } from '@/api/content'
+import {
+  getAllImgData,
+  getChannels as getChannelsApi,
+  publishArticles,
+  modifyArticles
+} from '@/api/publish'
+import type { ChannelItem, ImageItem } from '@/types/api'
+import selectedPic from '@/assets/selected.png'
+import uploadImgPic from '@/assets/pic_bg.png'
+
+const route = useRoute()
+const router = useRouter()
+
+const formRef = ref()
+const newsEditorRef = ref<InstanceType<typeof NewsEditor> | null>(null)
+
+const formData = reactive({
+  id: '' as string,
+  title: '', // 标题
+  type: '3',
+  labels: '',
+  publish_time: '' as string | number,
+  channel_id: null as string | number | null // 频道ID
+})
+
+const host = ref('') // 图片host
+const singlePic = ref<string | null>(null) // 单图模式
+const threePicList = ref<(string | null)[]>([null, null, null]) // 三图模式
+const channelList = ref<ChannelItem[]>([])
+const showPicDialog = ref(false) // 显示图片选择弹层
+const activeName = ref('first')
+const activeName2 = ref('all')
+const selectedImgUrl = selectedPic
+const uploadImgUrl = uploadImgPic
+const imgLoading = ref(false)
+const imgData = ref<ImageItem[]>([]) // 素材图片数据
+const selectedImg = reactive<{ id?: string | number; url?: string }>({}) // 已选择的图片
+// 编辑器请求插入图片时的回传载荷（key + add/edit），确定时原样交回编辑器
+const editorPayload = ref<{ key: number; type: 'add' | 'edit' } | null>(null)
+// 弹层操作类型：single 单图 / three 三图（带索引）/ insert 插入编辑器
+const currentType = reactive<{ type: string; index: number }>({ type: '', index: 0 })
+const imgPage = reactive({
+  total: 0, // 总条数
+  currentPage: 1, // 第几页
+  pageSize: 5, // 每页多少条
+  pageCount: 1 // 共多少页
+})
+
+onMounted(() => {
+  const { articleId } = route.query
+  if (articleId) {
+    // 如果 id 存在，则拉取文章数据（编辑态）
+    getArticle(articleId as string)
+  }
+  getChannels() // 拉取文章频道
+})
+
+/** 解析图片地址：远程直链直接用，相对路径拼接 host，无图用占位图 */
+function parseImage(item: string | null): string {
+  if (item) {
+    if (item.indexOf('http') > -1) {
+      return item
     }
-  };
+    return host.value + item
+  }
+  return uploadImgUrl
+}
+
+/** 获取文章频道 */
+async function getChannels(): Promise<void> {
+  const result = await getChannelsApi()
+  channelList.value = result.data ?? []
+}
+
+/** 获取文章（编辑回显） */
+async function getArticle(id: string): Promise<void> {
+  const result = await getArticleById(id)
+  const data = result.data
+  if (!data) {
+    return
+  }
+  formData.id = String(data.id)
+  formData.title = data.title
+  formData.channel_id = data.channel_id
+  formData.labels = data.labels
+  formData.type = String(data.type)
+  formData.publish_time = data.publish_time ?? ''
+  let conts: unknown[] = []
+  if (data.content) {
+    try {
+      conts = JSON.parse(data.content) as unknown[]
+    } catch {
+      // 内容非合法 JSON 时按空内容处理，保持与原 eval 容错口径一致
+    }
+  }
+  newsEditorRef.value?.setContent(conts)
+  host.value = (result.host as string) ?? ''
+  transImages(formData.type, data.images ?? '') // 还原封面数据
+}
+
+/** 选择一张素材图片 */
+function selectPic(id: string | number, url: string): void {
+  selectedImg.id = id
+  selectedImg.url = url
+}
+
+/** 上传成功后（新图片直接视为已选中） */
+function uploadSuccess(url: string): void {
+  selectedImg.url = url
+}
+
+/** 编辑器请求插入图片 */
+function selectNewsImg(payload: { key: number; type: 'add' | 'edit' }): void {
+  editorPayload.value = payload
+  currentType.type = 'insert'
+  uploadPic()
+}
+
+/** 打开素材选择弹层 */
+function uploadPic(): void {
+  imgPage.currentPage = 1
+  showPicDialog.value = true
+  getImgData()
+}
+
+/** 确认插入 / 替换封面 */
+function btnOKImg(): void {
+  if (selectedImg.url) {
+    if (selectedImg.url.indexOf('http') > 0) {
+      selectedImg.url = host.value + selectedImg.url
+    }
+    if (currentType.type === 'single') {
+      singlePic.value = selectedImg.url
+    } else if (currentType.type === 'three') {
+      // 三张图时，按索引更新对应位置
+      threePicList.value[currentType.index] = selectedImg.url
+    } else if (currentType.type === 'insert') {
+      newsEditorRef.value?.saveImage(
+        editorPayload.value ?? { key: 0, type: 'add' },
+        selectedImg.url
+      )
+    }
+  }
+  currentType.type = '' // 清空类型缓存
+  editorPayload.value = null
+  selectedImg.id = undefined
+  selectedImg.url = undefined
+  showPicDialog.value = false
+}
+
+/** 取消选择 */
+function cancleImg(): void {
+  showPicDialog.value = false
+}
+
+/** 点击三图中的图片 */
+function selectThreePic(index: number): void {
+  currentType.type = 'three'
+  currentType.index = index // 记录图片索引，按顺序不能乱
+  uploadPic()
+}
+
+/** 点击单张图片 */
+function selectSinglePic(): void {
+  currentType.type = 'single'
+  uploadPic()
+}
+
+/** 拉取素材图片数据 */
+async function getImgData(page?: number): Promise<void> {
+  let temp = page === undefined ? imgPage.currentPage : page
+  try {
+    temp = parseInt(String(temp), 10)
+  } catch (e) {
+    temp = 1
+  }
+  const isCollect = activeName2.value === 'collect' // 是否是收藏列表
+  imgLoading.value = true
+  try {
+    const result = await getAllImgData({
+      size: imgPage.pageSize,
+      page: temp,
+      is_collected: isCollect ? 1 : 0 // 是否收藏
+    })
+    imgData.value = result.list ?? []
+    imgPage.total = result.total ?? 0
+    imgPage.pageCount = Math.ceil(imgPage.total / imgPage.pageSize)
+  } finally {
+    imgLoading.value = false
+  }
+}
+
+/** 编辑回显时转换封面图片 */
+function transImages(type: string, images: string): void {
+  const list = images.split(',')
+  if (type === '1') {
+    singlePic.value = list[0]
+  } else if (type === '3') {
+    threePicList.value = [...list]
+  }
+}
+
+/** 组装提交的封面图列表 */
+function getImages(): string[] {
+  if (formData.type === '1' || formData.type === '3') {
+    if (formData.type === '1') {
+      return singlePic.value ? [singlePic.value] : []
+    }
+    return threePicList.value.filter((item): item is string => Boolean(item))
+  }
+  return []
+}
+
+/** 发布文章 / 存草稿 */
+async function publish(draft: boolean): Promise<void> {
+  const { articleId } = route.query
+  const params = { draft } // 路径参数
+  const images = getImages()
+  const data = {
+    ...formData,
+    images,
+    status: draft ? 0 : 1,
+    content: newsEditorRef.value?.getContent() ?? ''
+  } // 请求参数
+  if (!draft) {
+    // 非草稿需要校验
+    if (!data.title || data.title.length < 5 || data.title.length > 32) {
+      ElMessage({
+        type: 'warning',
+        message: '文章标题不能小于5个字符或大于32个字符'
+      })
+      return
+    }
+    if (!data.labels || data.labels.length > 20) {
+      ElMessage({ type: 'warning', message: '内容标签不能为空或超过20字符' })
+      return
+    }
+    if (!data.content) {
+      ElMessage({ type: 'warning', message: '文章内容不能为空' })
+      return
+    }
+    if (!data.channel_id) {
+      ElMessage({ type: 'warning', message: '文章频道不能为空' })
+      return
+    }
+    if (
+      (data.type === '1' && data.images.length !== 1) ||
+      (data.type === '3' && data.images.length !== 3)
+    ) {
+      ElMessage({ type: 'warning', message: '文章封面未设置' })
+      return
+    }
+  }
+  // 编辑或者发布文章
+  if (articleId) {
+    await modifyArticles(articleId as string, params, data)
+  } else {
+    await publishArticles(params, data)
+  }
+  ElMessage({
+    type: 'success',
+    message: articleId ? '编辑文章成功' : '新增文章成功'
+  })
+  router.replace({ path: '/article/list' })
+}
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .tinymce-container {
-    background-color: #ffffff;
-    text-align: left;
-    border: 1px solid #e7e7e9;
-  header {
-    color: #323745;
-    font-size: 14px;
-    height: 55px;
-    line-height: 55px;
-    padding: 0 15px;
-    background-color: #fbfbfb;
-    border-bottom: 1px solid #e8e8e8;
+<style lang="scss" scoped>
+.tinymce-container {
+  background-color: var(--surface-card);
+  text-align: left;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-lg);
+
+  .page-header {
+    color: var(--text-title);
+    font-size: var(--font-small);
+    height: var(--space-6);
+    line-height: var(--space-6);
+    padding: 0 var(--space-4);
+    background-color: var(--fill-hover);
+    border-bottom: var(--border-width) solid var(--line);
   }
+
   .el-form {
-    padding: 20px 30px 0 0;
-  .el-form-item {
-    margin: 20px 0;
+    padding: var(--space-5) var(--space-6) var(--space-5) 0;
+
+    .el-form-item {
+      margin: var(--space-5) 0;
+    }
+
+    .form-input {
+      width: 400px;
+    }
   }
+
   .btn {
-    border-top: 1px solid #e8e8e8;
-    margin: 0 15px;
-    padding: 30px 0;
+    border-top: var(--border-width) solid var(--line);
+    margin: 0 var(--space-4);
+    padding: var(--space-6) 0;
   }
-  }
-  }
-  .editor-content {
-    margin-top: 20px;
-  }
-  .img_list {
+}
+
+.img-list {
+  width: 128px;
+  height: 100px;
+  float: left;
+  margin: 0 auto var(--space-5) var(--space-5);
+  border: var(--border-width) solid var(--line);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  position: relative;
+
+  img {
     width: 128px;
     height: 100px;
-    float: left;
-    margin: 0px auto;
-    border: 1px solid #eee;
-    overflow: hidden;
-    border-radius: 4px;
-    margin: 0px 20px 20px 0;
-    position: relative;
+    display: block;
+    cursor: pointer;
   }
-  .img_list_con {
-    overflow: hidden;
-    margin-left: 20px;
-    height: 250px;
-  }
+
   .selected {
-    width: 60px !important;
-    height: 60px !important;
+    width: var(--selected-size);
+    height: var(--selected-size);
     position: absolute;
     bottom: 0;
     left: 0;
@@ -420,53 +455,61 @@
     margin-bottom: 50%;
     transform: translate(-30px, 50px);
   }
-  .img_list img {
-    width: 128px;
-    height: 100px;
-    display: block;
-    cursor: pointer;
-  }
-  .pagination {
-    text-align: center;
-  }
-  .upload_pic_show {
-    display: block;
-    width: 240px;
-    height: 180px;
-    margin: 15px auto 10px;
-  }
-  .single_pic {
-    border: 1px solid #cccccc;
-    width: 280px;
-    height: 280px;
-    border-radius: 4px;
-  .title {
-    text-align: center;
-  }
-  img {
-    width: 220px;
-    height: 220px;
-    margin: 0 auto;
-    display: block;
-  }
-  }
-  .three_pic {
-    display: flex;
-    flex-direction: row;
-    border: 1px solid #cccccc;
-    width: 840px;
-  .three_pic_item {
-    width: 280px !important;
-  .title {
-    text-align: center;
-  }
-  img {
-    width: 220px;
-    height: 220px;
-    margin: 0 auto;
-    display: block;
-  }
-  }
-  }
-</style>
+}
 
+.img-list-con {
+  overflow: hidden;
+  margin-left: var(--space-5);
+  min-height: 250px;
+}
+
+.collect-radio {
+  margin-bottom: var(--space-6);
+}
+
+.pagination {
+  text-align: center;
+}
+
+.single-pic {
+  border: var(--border-width) solid var(--line-strong);
+  width: 280px;
+  height: 280px;
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+
+  .pic-title {
+    text-align: center;
+  }
+
+  img {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+.three-pic {
+  display: flex;
+  flex-direction: row;
+  border: var(--border-width) solid var(--line-strong);
+  width: 840px;
+  box-sizing: border-box;
+
+  .three-pic-item {
+    width: 280px;
+
+    .pic-title {
+      text-align: center;
+    }
+
+    img {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      display: block;
+    }
+  }
+}
+</style>

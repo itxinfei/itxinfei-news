@@ -7,184 +7,151 @@
       <router-link to="/fans/list">粉丝列表</router-link>
     </div>
     <div class="tabView">
-      <Progress name="粉丝性别分布" :percentage="manPercent" :legend="['男', '女']"/>
-      <category-chart
-        :ageRangeKey="ageRangeKey"
-        :ageRangeValue="ageRangeValue"
+      <Progress name="粉丝性别分布" :percentage="manPercent" :legend="['男', '女']" />
+      <CategoryChart
+        :age-range-key="ageRangeKey"
+        :age-range-value="ageRangeValue"
         :width="width"
         :height="height"
-        :autoResize="autoResize"
-        :fansAgePerc="fansAgePerc"
+        :fans-age-perc="fansAgePerc"
       />
       <Progress name="粉丝终端分布" :percentage="iosPercent" :legend="['Android', 'IOS']" />
-      <category-chart-big
-        :chartData="readData"
-      />
+      <CategoryChartBig :chart-data="readData" />
     </div>
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：粉丝画像，性别/年龄/终端/阅读分布
+ */
+import { ref, reactive, computed, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
 import Progress from './components/info/Progress.vue'
 import CategoryChart from './components/info/CategoryChart.vue'
 import CategoryChartBig from './components/info/CategoryChartBig.vue'
-import { getFollowersPortrait }  from '@/api/fans'
+import { getFollowersPortrait } from '@/api/fans'
 
-export default {
-  name: 'ContentManage',
-  data() {
-    return {
-      gender: {
-        male:0,
-        female:0
-      },
-      mobile: {
-        android: 0,
-        ios:0
-      },
-      ageRangeValue:[],
-      ageRangeKey:[],
-      width: '75%',
-      height: '350px',
-      autoResize: true,
-      fansAgePerc: [],
-      readData: {
-        key: [],
-        value: []
-      },
-    }
-  },
-  components: {
-    Progress,
-    CategoryChart,
-    CategoryChartBig
-  },
-  created () {
-    this.getFansPortrait();
-  },
-  computed: {
-     manPercent () {
-       if((this.gender.male + this.gender.female) > 0){
-          return Math.round(parseFloat(this.gender.male / (this.gender.male + this.gender.female)) * 100)
-       }
-       //目前没有粉丝数据 所以 男粉丝+女粉丝是0  所以 模拟一下数据50
-       return 50
-     },
-    iosPercent () {
-       if ((this.mobile.android + this.mobile.ios) > 0) {
-         return Math.round(parseFloat(this.mobile.android / (this.mobile.android + this.mobile.ios)) * 100);
-       }
-       return 50;
-    }
-  },
-  methods: {
-    //获取粉丝性别分布
-    async  getFansPortrait () {
-       let result = await getFollowersPortrait();
-       if (result.code == 0) {
+const gender = reactive({ male: 0, female: 0 })
+const mobile = reactive({ android: 0, ios: 0 })
+const ageRangeValue = ref<number[]>([])
+const ageRangeKey = ref<string[]>([])
+const fansAgePerc = ref<{ age: string; perc: string }[]>([])
+const readData = reactive<{ key: string[]; value: number[] }>({ key: [], value: [] })
+const width = '75%'
+const height = '350px'
 
-         let portraits = result.data;
-         let ageItems = [];
-         let readItems = [];
-         let totalFans = 0;
-         portraits.forEach((item) => {
-           var key = item.name.split(":")[1];
-           var value = Number(item.value);
-           //提取性别
-           if (item.name.startsWith("sex")) {
-             this.gender[key] = value;
-           }
-           //提取手机
-           if (item.name.startsWith("mobile")) {
-             this.mobile[key] = value;
-           }
-           //年龄分布
-           if (item.name.startsWith("age")) {
-              ageItems.push(item);
-              totalFans += value;
-           }
-           //阅读统计
-           if (item.name.startsWith("read")) {
-             readItems.push(item);
-           }
-         });
-         this.setAges(ageItems, totalFans)
-         this.statisticRead(readItems)
-       } else {
-         this.$message({type: "error", message: result.error_message})
-       }
-    },
-    setAges(ageItems, total) {
-      //排序年龄项
-      ageItems.sort((a, b) => {
-        if (a.name > b.name)
-          return 1;
-        else if (a.name < b.name)
-          return -1;
-        else
-          return 0;
-      });
-      ageItems.forEach((item)=>{
-        var key = item.name.split(":")[1];
-        var value = Number(item.value);
-        this.ageRangeKey.push(`${key}%`);
-        this.ageRangeValue.push(Number(value));
-        let perc = Math.round(parseFloat((value / total) * 100));
-        this.fansAgePerc.push({age: key, perc: `${perc}%`})
-      })
-    },
-    statisticRead(readItems) {
-      readItems.sort((a, b) => {
-        if (a.name > b.name)
-          return 1;
-        else if (a.name < b.name)
-          return -1;
-        else
-          return 0;
-      });
-      readItems.forEach((item) => {
-        var key = item.name.split(":")[1];
-        var value = Number(item.value);
-        this.readData.key.push(key)
-        this.readData.value.push(value)
-      })
-    }
+const manPercent = computed(() => {
+  if (gender.male + gender.female > 0) {
+    return Math.round((gender.male / (gender.male + gender.female)) * 100)
   }
+  return 50
+})
 
+const iosPercent = computed(() => {
+  if (mobile.android + mobile.ios > 0) {
+    return Math.round((mobile.android / (mobile.android + mobile.ios)) * 100)
+  }
+  return 50
+})
+
+async function getFansPortrait(): Promise<void> {
+  const result = await getFollowersPortrait()
+  if (Number(result.code) === 0) {
+    const portraits = result.data as unknown as { name: string; value: number }[]
+    const ageItems: { name: string; value: number }[] = []
+    const readItems: { name: string; value: number }[] = []
+    let totalFans = 0
+    portraits.forEach((item) => {
+      const key = item.name.split(':')[1]
+      const value = Number(item.value)
+      if (item.name.startsWith('sex')) {
+        if (key === 'male') gender.male = value
+        else gender.female = value
+      }
+      if (item.name.startsWith('mobile')) {
+        if (key === 'android') mobile.android = value
+        else mobile.ios = value
+      }
+      if (item.name.startsWith('age')) {
+        ageItems.push(item)
+        totalFans += value
+      }
+      if (item.name.startsWith('read')) {
+        readItems.push(item)
+      }
+    })
+    setAges(ageItems, totalFans)
+    statisticRead(readItems)
+  } else {
+    ElMessage({ type: 'error', message: (result.error_message as string) || '加载失败' })
+  }
 }
+
+function setAges(ageItems: { name: string; value: number }[], total: number): void {
+  ageItems.sort((a, b) => (a.name > b.name ? 1 : a.name < b.name ? -1 : 0))
+  ageItems.forEach((item) => {
+    const key = item.name.split(':')[1]
+    const value = Number(item.value)
+    ageRangeKey.value.push(`${key}%`)
+    ageRangeValue.value.push(value)
+    const perc = Math.round((value / total) * 100)
+    fansAgePerc.value.push({ age: key, perc: `${perc}%` })
+  })
+}
+
+function statisticRead(readItems: { name: string; value: number }[]): void {
+  readItems.sort((a, b) => (a.name > b.name ? 1 : a.name < b.name ? -1 : 0))
+  readItems.forEach((item) => {
+    const key = item.name.split(':')[1]
+    readData.key.push(key)
+    readData.value.push(Number(item.value))
+  })
+}
+
+onMounted(() => {
+  getFansPortrait()
+})
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
 .fans-container {
-  background-color: #ffffff;
+  background-color: var(--surface-card);
   text-align: left;
-  border: 1px solid #e7e7e9;
+  border: 1px solid var(--line);
+
   header {
-    color: #323745;
-    font-size: 14px;
+    color: var(--text-title);
+    font-size: var(--font-base);
     height: 55px;
     line-height: 55px;
-    padding: 0 15px;
-    background-color: #fbfbfb;
-    border-bottom: 1px solid #e8e8e8;
+    padding: 0 var(--space-3);
+    background-color: var(--surface-hover);
+    border-bottom: 1px solid var(--line);
   }
+
   .tabBar {
-    font-size: 14px;
-    padding: 0 15px;
+    font-size: var(--font-base);
+    padding: 0 var(--space-3);
     height: 55px;
     line-height: 55px;
-    border-bottom: 1px dashed #cccccc;
+    border-bottom: 1px dashed var(--line-strong);
+
     a {
-      margin-right: 35px;
-      color: #323745;
+      margin-right: var(--space-6);
+      color: var(--text-title);
+
       &.active {
-        color: #3296fa;
+        color: var(--brand);
       }
     }
   }
+
   .tabView {
-    padding: 0 30px;
+    padding: 0 var(--space-6);
   }
 }
 </style>
-

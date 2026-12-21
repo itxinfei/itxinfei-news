@@ -1,98 +1,84 @@
 <template>
   <section class="chart">
     <div class="box">
-      <div ref="chart" :style="{height:height,width:width}" class="doughnut"/>
+      <div ref="chartEl" class="doughnut" />
     </div>
   </section>
 </template>
 
-<script>
-import echarts from "echarts";
-require("echarts/theme/macarons"); // echarts theme
-export default {
-  props: {
-    width: {
-      type: String,
-      default: "100%"
-    },
-    height: {
-      type: String,
-      default: "380px"
-    },
-    data : {
-      type:Object
-    }
-  },
-  data() {
-    return {
-      chart: null
-    };
-  },
-  watch:{
-    data:function(val){
-      this.initChart()
-    }
-  },
-  mounted() {
-    this.initChart();
-  },
-  beforeDestroy() {
-    if (!this.chart) {
-      return;
-    }
-    this.chart.dispose();
-    this.chart = null;
-  },
-  methods: {
-    initChart() {
-      this.chart = echarts.init(this.$refs.chart, "macarons");
-      let temp = this.data.legend
-      if(temp.length>13){
-        temp = temp.splice(0,14)
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：环形图，依据 data 渲染转化率饼图
+ */
+import { ref, watch } from 'vue'
+import type { EChartsOption } from 'echarts'
+import { useEcharts } from '@/composables/useEcharts'
+
+interface DoughnutData {
+  btitle?: string
+  legend: string[]
+  data: { value: number; name: string }[]
+}
+
+const props = withDefaults(
+  defineProps<{
+    height?: string
+    data?: DoughnutData
+  }>(),
+  { height: '380px', data: () => ({ legend: [], data: [] }) }
+)
+
+const chartEl = ref<HTMLElement | null>(null)
+const { setOption } = useEcharts(chartEl)
+
+function buildOption(): EChartsOption {
+  const temp = props.data.legend
+  const legend = temp.length > 13 ? temp.slice(0, 14) : temp
+  return {
+    title: { text: props.data.btitle || '' },
+    tooltip: { trigger: 'item', formatter: '{a} <br/>{b}: {c} ({d}%)' },
+    legend: { bottom: 0, data: legend },
+    series: [
+      {
+        name: props.data.btitle || '',
+        type: 'pie',
+        radius: ['50%', '70%'],
+        roseType: 'radius',
+        avoidLabelOverlap: true,
+        label: { show: false, position: 'center' },
+        labelLine: { show: false },
+        data: props.data.data
       }
-      this.chart.setOption({
-        title: {text: this.data.btitle},
-        tooltip: {trigger: "item",formatter: "{a} <br/>{b}: {c} ({d}%)"},
-        legend: {y: 'bottom',data:temp},
-        series: [
-          {
-            name: this.data.btitle,
-            type: "pie",
-            radius: ["50%","70%"],
-            roseType: 'radius',
-            avoidLabelOverlap: true,
-            itemStyle:{
-              color: function(){return "#"+("00000"+((Math.random()*16777215+0.5)>>0).toString(16)).slice(-6); }
-            },
-            label: {
-              normal: {show: false,position: "center"},
-              emphasis: {show: true,textStyle: {fontSize: "30",fontWeight: "bold"}}
-            },
-            labelLine: {normal: {show: false}},
-            data: this.data.data
-          }
-        ]
-      });
-    }
+    ]
   }
-};
+}
+
+watch(
+  () => props.data,
+  () => setOption(buildOption()),
+  { deep: true, immediate: true }
+)
 </script>
-<style rel="stylesheet/scss" lang="scss" scoped>
+
+<style lang="scss" scoped>
 .chart {
-  margin-top: 10px;
+  margin-top: var(--space-2);
   width: 50%;
   float: left;
-  font-size: 14px;
+  font-size: var(--font-base);
+
   .box {
-    background-color: #fbfbfb;
+    background-color: var(--surface-hover);
     overflow: hidden;
+
     .doughnut {
       float: left;
+      height: v-bind('props.height');
+      width: 100%;
     }
-  }
-  .legend {
-    margin: 0 10px 10px 10px;
-    margin-left: 60%;
   }
 }
 </style>

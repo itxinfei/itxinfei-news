@@ -1,99 +1,119 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/itxinfei-news
+  描述：工作台「最新图文」列表卡片
+-->
 <template>
   <section class="dashboard-article">
     <header class="header">
-      最新图文
-      <a @click="noAction" href="#" class="">更多</a>
+      <span>最新图文</span>
+      <a href="javascript:;" class="more" @click="noAction">更多</a>
     </header>
     <ul>
-      <li>
-        <img class="article-img" src="@/assets/avatar.jpg">
+      <li v-for="(item, index) in articleList" :key="index">
+        <img class="article-img" src="@/assets/avatar.jpg" alt="文章封面" />
         <dl class="article-content">
-          <dt><a @click="noAction" href="#" class="">个税法二审起征点仍为5000元，但有一个新变化</a></dt>
-          <dd class="time"><span>已发表</span>2018-08-16 12:20:10</dd>
-          <dd>推荐 6   阅读 29   评论 0   转发 0   收藏 6</dd>
-        </dl>
-      </li>
-      <li>
-        <img class="article-img" src="@/assets/avatar.jpg">
-        <dl class="article-content">
-          <dt><a @click="noAction" href="#" class="">个税法二审起征点仍为5000元，但有一个新变化</a></dt>
-          <dd class="time"><span>已发表</span>2018-08-16 12:20:10</dd>
-          <dd>推荐 6   阅读 29   评论 0   转发 0   收藏 6</dd>
+          <dt><a href="javascript:;" @click="noAction">{{ item.title }}</a></dt>
+          <dd class="time"><span>已发表</span>{{ item.pubdate }}</dd>
+          <dd>{{ item.stats }}</dd>
         </dl>
       </li>
     </ul>
   </section>
 </template>
 
-<script>
+<script setup lang="ts">
+interface ArticleEntry {
+  title: string
+  pubdate: string
+  stats: string
+}
 
-export default {
-  props: {
-
+// 工作台占位数据（与原工程一致，为静态展示内容）
+const articleList: ArticleEntry[] = [
+  {
+    title: '个税法二审起征点仍为5000元，但有一个新变化',
+    pubdate: '2018-08-16 12:20:10',
+    stats: '推荐 6   阅读 29   评论 0   转发 0   收藏 6'
   },
-  data() {
-    return {
+  {
+    title: '个税法二审起征点仍为5000元，但有一个新变化',
+    pubdate: '2018-08-16 12:20:10',
+    stats: '推荐 6   阅读 29   评论 0   转发 0   收藏 6'
+  }
+]
+
+function noAction(): void {
+  alert('该功能暂未实现！')
+}
+</script>
+
+<style lang="scss" scoped>
+.dashboard-article {
+  background-color: var(--surface-card);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-3);
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-title);
+    font-size: var(--font-small);
+    height: var(--space-5);
+    line-height: var(--space-5);
+    padding: 0 var(--space-4);
+    background-color: var(--fill-hover);
+    border-bottom: var(--border-width) solid var(--line);
+
+    .more {
+      color: var(--state-info);
     }
-  },
-  mounted() {
-  },
-  methods: {
-    noAction:function(){
-      alert('该功能暂未实现！')
+  }
+
+  li {
+    overflow: hidden;
+    padding: var(--space-4) var(--space-2);
+    margin: 0 var(--space-3);
+    border-top: var(--border-width) solid var(--surface-muted);
+
+    &:first-child {
+      border: none;
+    }
+
+    .article-img {
+      float: left;
+      width: var(--cover-w);
+      height: var(--cover-h);
+      object-fit: cover;
+    }
+
+    .article-content {
+      margin-left: calc(var(--cover-w) + var(--space-4));
+      text-align: left;
+
+      dt {
+        color: var(--text-title);
+        font-size: var(--font-small);
+        margin: var(--space-1) 0;
+      }
+
+      .time {
+        margin-bottom: var(--space-2);
+
+        span {
+          color: var(--state-info);
+          margin-right: var(--space-2);
+        }
+      }
+
+      dd {
+        font-size: var(--font-caption);
+        margin: var(--space-1) 0;
+        color: var(--text-caption);
+      }
     }
   }
 }
-</script>
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .dashboard-article {
-    background-color: #ffffff;
-    border: 1px solid #e7e7e9;
-    margin-top: 10px;
-    .header {
-      display: flex;
-      justify-content: space-between;
-      color: #323745;
-      font-size: 14px;
-      height: 40px;
-      line-height: 40px;
-      padding: 0 15px;
-      background-color: #fbfbfb;
-      border-bottom: 1px solid #e8e8e8;
-    }
-    li {
-      overflow: hidden;
-      padding: 15px 5px;
-      margin: 0 10px;
-      border-top: 1px solid #f2f3f5;
-    }
-    li:first-child {
-      border: none;
-    }
-    .article-img {
-      float: left;
-      width: 150px;
-      height: 85px;
-    }
-    .article-content {
-      margin-left: 160px;
-      text-align: left;
-      dt {
-        color: #333333;
-        font-size: 14px;
-        margin: 7px 0;
-      }
-      .time {
-        margin-bottom: 10px;
-        span {
-          color:#3296fa;
-          margin-right: 8px;
-        }
-      }
-      dd {
-        font-size: 12px;
-        margin: 5px 0;
-        color: #999999;
-      }
-    }
-  }
 </style>

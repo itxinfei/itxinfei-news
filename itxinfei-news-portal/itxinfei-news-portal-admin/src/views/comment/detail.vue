@@ -1,348 +1,393 @@
 <template>
   <div class="comment-container">
-    <header><a>返回全部图文</a></header>
+    <header><a @click="goBack">返回全部图文</a></header>
     <div class="detail-wrap">
-      <h1>{{art_title}}</h1>
-      <span>{{art_pubdate}}</span>
+      <h1>{{ artTitle }}</h1>
+      <span>{{ artPubdate }}</span>
     </div>
-    <div class="comments_list">
-       <div class="comment_item" v-for="(item,index) in  comment_list" :key="index">
-           <div class="comment_article">
-           <img class="head_img" :src="item.aut_photo ? item.aut_photo : require('@/assets/avatar.jpg')" />
-            <div class="comment_info">
-              <div class='comment_info_first'><span class='comment_info_title'>{{item.aut_name}}</span><span class='comment_info_date'>{{item.pubdate}}</span></div>
-              <div class='comment_info_second'>
-                {{
-                  item.content
-                }}
+    <div class="comments-list">
+      <div v-for="(item, index) in commentList" :key="index" class="comment-item">
+        <div class="comment-article">
+          <img class="head-img" :src="item.aut_photo || defaultAvatar" alt="头像" />
+          <div class="comment-info">
+            <div class="comment-info-first">
+              <span class="comment-info-title">{{ item.aut_name }}</span>
+              <span class="comment-info-date">{{ item.pubdate }}</span>
+            </div>
+            <div class="comment-info-second">{{ item.content }}</div>
+            <div class="comment-info-third">
+              <div>
+                <img class="admire" :src="admireIcon" alt="点赞" />
+                <span class="admire-count">{{ item.like_count }}</span>
               </div>
-              <div class='comment_info_third'>
-                 <div >
-                   <img class='admire' src='@/assets/admire.png' />
-                    <span class='admire_count'>
-                      {{item.like_count}}
-                    </span>
-                 </div>
-                 <div>
-                   <img class='reply' src='@/assets/reply.png' />
-                    <span class='reply_count'>
-                      {{item.reply_count}}
-                    </span>
-                 </div>
+              <div>
+                <img class="reply" :src="replyIcon" alt="回复" />
+                <span class="reply-count">{{ item.reply_count }}</span>
               </div>
             </div>
-            <div class="comment_operate" @click="commentOperate(item,$event)">
-              <a data-type='top' href="javascript:void(0)">{{item.is_top ? '取消推荐' : '推荐'}}</a>
-              <a data-type='reply' href="javascript:void(0)">回复</a>
-              <a data-type='admire' href="javascript:void(0)">{{item.is_liking ? '取消点赞' : '点赞'}}</a>
+          </div>
+          <div class="comment-operate" @click="commentOperate(item, $event)">
+            <a data-type="top" href="javascript:void(0)">{{ item.is_top ? '取消推荐' : '推荐' }}</a>
+            <a data-type="reply" href="javascript:void(0)">回复</a>
+            <a data-type="admire" href="javascript:void(0)">{{ item.is_liking ? '取消点赞' : '点赞' }}</a>
+          </div>
+        </div>
+        <div v-if="item.showReply" class="reply-content">
+          <div class="replt-editor">
+            <div class="replt-editor-content">
+              <img class="head-img" :src="defaultAvatar" alt="头像" />
+              <el-input v-model="replyContent" type="textarea" :rows="3" class="textareaContent" placeholder="请输入内容" />
             </div>
-           </div>
-          <div class='reply_content' v-if="item.showReply">
-               <div class='replt_editor'>
-                 <div class='replt_editor_content'>
-                 <img class="head_img" :src="require('@/assets/avatar.jpg')" />
-                 <el-input type="textarea" v-model="replyContent" class="textareaContent" :rows="3"  placeholder="请输入内容" ></el-input>
-                 </div>
-                 <div class='btn_group'>
-                   <el-button size="small" @click="cancelReply(item)">取消</el-button>
-                   <el-button size="small" @click="okReply(item)" type="primary">回复</el-button>
-                 </div>
-               </div>
-               <div class='comment_article replylist' v-for="(reply,rindex) in item.replyList" :key="rindex">
-                 <img class="head_img" :src="reply.aut_photo ? reply.aut_photo : require('@/assets/avatar.jpg')" />
-                  <div class="comment_info">
-                   <div class='comment_info_first'><span class='comment_info_title'>{{reply.aut_name}}</span><span class='comment_info_date'>{{reply.pubdate}}</span></div>
-                     <div class='comment_info_second'>
-                      {{reply.content}}
-                   </div>
-                 </div>
-               </div>
-              <div @click="loadMoreReply(item)" :class="['replylist_last_more',(item.last_id !== item.end_id) || 'nomore']">{{(item.last_id !== item.end_id) ? '加载更多': '没有了' }}  </div>
+            <div class="btn-group">
+              <el-button size="small" @click="cancelReply(item)">取消</el-button>
+              <el-button size="small" type="primary" @click="okReply(item)">回复</el-button>
             </div>
-       </div>
-         <div @click="loadMoreComments" :class="['replylist_last_more',showLoadMore || 'nomore']">{{showLoadMore ? '加载更多' : '没有了' }}  </div>
+          </div>
+          <div v-for="(reply, rindex) in item.replyList" :key="rindex" class="comment-article replylist">
+            <img class="head-img" :src="reply.aut_photo || defaultAvatar" alt="头像" />
+            <div class="comment-info">
+              <div class="comment-info-first">
+                <span class="comment-info-title">{{ reply.aut_name }}</span>
+                <span class="comment-info-date">{{ reply.pubdate }}</span>
+              </div>
+              <div class="comment-info-second">{{ reply.content }}</div>
+            </div>
+          </div>
+          <div :class="['replylist-last-more', item.last_id !== item.end_id ? '' : 'nomore']" @click="loadMoreReply(item)">
+            {{ item.last_id !== item.end_id ? '加载更多' : '没有了' }}
+          </div>
+        </div>
+      </div>
+      <div :class="['replylist-last-more', showLoadMore ? '' : 'nomore']" @click="loadMoreComments">
+        {{ showLoadMore ? '加载更多' : '没有了' }}
+      </div>
     </div>
   </div>
 </template>
-<script>
-import { getCommentList , admireComment , cancleAdmire , changeTop , addComments} from  '@/api/comments'
-import { async } from 'q';
-export default {
-  name: 'Detail',
-  data() {
-    return {
-      replyContent:null,//当前的回复内容
-      art_title:null,//文章标题
-      art_pubdate:null,//文章时间
-      comment_list:[],//评论列表
-      end_id:null,//结束ID
-      last_id:null //当页的结束ID 要作为下次的请求参数
-    }
-  },
-  computed:{
-      showLoadMore () {
-         return this.end_id !== this.last_id  //最后一页的id 不等于最后的id时  说明还有下一页
-      }
-  },
-  created () {
-    let { articleId } = this.$route.query;//获取文章Id
-    if(!articleId) {
-        this.$router.replace({path:'/comment/list'}) //如果不存在id则回到列表页
-        return;
-    }
-    this.getCommentList({
-      source:articleId,
-      type:'a' //首次查询的是文章评论
+
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：评论详情，推荐/回复/点赞评论
+ */
+import { ref, computed, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { getCommentList, admireComment, cancleAdmire, changeTop, addComments } from '@/api/comments'
+import defaultAvatar from '@/assets/avatar.jpg'
+import admireIcon from '@/assets/admire.png'
+import replyIcon from '@/assets/reply.png'
+
+interface ReplyItem {
+  aut_name?: string
+  pubdate?: string
+  content?: string
+  aut_photo?: string
+}
+
+interface CommentItem {
+  com_id?: string | number
+  aut_name?: string
+  pubdate?: string
+  content?: string
+  aut_photo?: string
+  like_count?: number
+  reply_count?: number
+  is_top?: boolean
+  is_liking?: boolean
+  showReply?: boolean
+  replyList?: ReplyItem[]
+  last_id?: string | number
+  end_id?: string | number
+}
+
+const route = useRoute()
+const router = useRouter()
+
+const replyContent = ref<string | null>(null)
+const artTitle = ref<string | null>(null)
+const artPubdate = ref<string | null>(null)
+const commentList = ref<CommentItem[]>([])
+const endId = ref<string | number | null>(null)
+const lastId = ref<string | number | null>(null)
+
+const showLoadMore = computed(() => endId.value !== lastId.value)
+
+async function loadComments(params: Record<string, unknown>): Promise<void> {
+  const result = await getCommentList(params)
+  const data = result as unknown as Record<string, unknown>
+  artTitle.value = (data.art_title as string) || null
+  artPubdate.value = (data.art_pubdate as string) || null
+  lastId.value = (data.last_id as string | number) ?? null
+  endId.value = (data.end_id as string | number) ?? null
+  const results = (data.results as CommentItem[]) || []
+  commentList.value = params.offset ? [...commentList.value, ...results] : results
+}
+
+function cancelReply(item: CommentItem): void {
+  item.showReply = false
+}
+
+async function okReply(item: CommentItem): Promise<void> {
+  if (!replyContent.value) {
+    ElMessage({ type: 'warning', message: '回复内容不能为空' })
+    return
+  }
+  const articleId = route.query.articleId as string
+  await addComments({ target: item.com_id, content: replyContent.value, art_id: articleId })
+  replyContent.value = null
+  item.reply_count = (item.reply_count || 0) + 1
+  const newComments = await getCommentList({ type: 'c', source: item.com_id })
+  const data = newComments as unknown as Record<string, unknown>
+  item.last_id = (data.last_id as string | number) ?? item.last_id
+  item.end_id = (data.end_id as string | number) ?? item.end_id
+  item.replyList = (data.results as ReplyItem[]) || []
+}
+
+async function commentOperate(item: CommentItem, event: MouseEvent): Promise<void> {
+  const target = event.currentTarget as HTMLElement
+  const operatetype = target.dataset.type
+  const articleId = route.query.articleId as string
+  if (operatetype === 'top') {
+    await changeTop(item.com_id as string | number, !item.is_top)
+    ElMessage({ message: '操作成功', type: 'success' })
+    loadComments({ source: articleId, type: 'a' })
+  } else if (operatetype === 'reply') {
+    commentList.value.forEach((it) => {
+      if (it.showReply) it.showReply = false
     })
-  },
-  methods: {
-    /*****获取评论*****/
-    async getCommentList (params) {
-       let result = await getComments(params)
-       this.art_title = result.art_title  //标题文章
-       this.art_pubdate = result.art_pubdate //发布时间
-       this.last_id = result.last_id //当页结束ID
-       this.end_id = result.end_id  //最后一个ID
-       //拉取评论数组  如果偏移量不为空 则需要将此次返回结果和之前的结果合并
-       this.comment_list = params.offset ? this.comment_list.concat(result.results) : result.results
-     },
-     /****取消回复*****/
-     cancelReply (item) {
-        item.showReply = false //关闭显示回复评论
-        this.$forceUpdate() //强制刷新
-     },
-     /****回复内容******/
-    async okReply (item) {
-        if(!this.replyContent){
-            this.$message({type:'warning',message:'回复内容不能为空'})
-            return
-        }
-        let { articleId } = this.$route.query;//获取文章Id
-        //进行评论
-        let result =  await  addComments({
-           target:item.com_id,
-           content:this.replyContent,
-           art_id:articleId
-           })
-           if(result){
-              this.replyContent = null
-              item.reply_count = item.reply_count + 1; //评论数+1
-              //因为不想重新拉取整体的数量 所以这里重新拉取当前的评论内容
-            let  newComments = await  getComments({type:'c',source:item.com_id})
-            let replyList = newComments.results;//记录当前回复的当页记录
-            item.last_id = newComments.last_id; //记录当前回复的当页最后一条id
-            item.end_id = newComments.end_id; //记录当前回复的最后一条id
-            item.replyList =  replyList; //强制刷新第一屏的内容
-            this.$forceUpdate();
-        }
-     },
-     /***推荐 回复 点赞*****/
-    async commentOperate (item,event) {
-       let { articleId } = this.$route.query;//获取文章Id
-       let {target:{dataset:{type:operatetype}}} = event; //解构得到事件操作类型
-       if (operatetype == 'top'){
-          //推荐置顶
-         let result = changeTop(item.com_id,!item.is_top)
-         this.$message({ message:'操作成功', type:'success'})
-         this.getComments({source:articleId,type:'a'})
-       }
-       else if (operatetype == 'reply') {
-         //注意这种方式 必须采用强制更新 否则 UI会和视图不同步
-         this.comment_list.map(item => item.showReply && (item.showReply = false)) //先将其他的回复操作关掉 然后再设置当前的回复打开
-         item.showReply = true ; //显示回复
-         this.replyContent = null ;//每次切换回复的内容 要将模型的数据设置为空
-         //首先查找回复项
-         if (item.reply_count && (!item.replyList || !item.replyList.length)) {
-           //如果回复数大于零 且数据项中没有回复评论 才去进行拉取新回复数据  否则只进行回复框的显示
-          //调用封装的外部函数 而非自身的方法
-          let  result = await getComments({type:'c',source:item.com_id})
-          let replyList = result.results;//记录当前回复的当页记录
-          item.last_id = result.last_id; //记录当前回复的当页最后一条id
-          item.end_id = result.end_id; //记录当前回复的最后一条id
-          item.replyList = item.replyList ? item.replyList.concat(replyList) : replyList;
-        }
-         this.$forceUpdate(); //由于改变的是数组内部的对象 所以这里要进行强制刷新 否则UI会和视图不同步
-       }
-       else if (operatetype == 'admire') {
-          //点赞或者取消点赞 根据状态进行判断
-         let result = item.is_liking ? await cancleAdmire(item.com_id) : await  admireComment({ target:item.com_id})
-         this.$message({message:'操作成功', type:'success'})
-         this.getComments({ source:articleId,type:'a'}) //重新拉取文章
-       }
-     },
-      //加载更多地评论
-      async loadMoreComments () {
-         if(this.showLoadMore){
-             let { articleId } = this.$route.query;//获取文章Id
-             this.getComments({ source:articleId,type:'a',offset:this.last_id})
-             //重新拉取文章  加载更多需要传递偏移id 作为下一次加载的结果 然后将结果追加
-         }
-     },
-     //加载更多地回复
-     async loadMoreReply (item) {
-        if(item.last_id !== item.end_id) {
-            let  newComments = await  getComments({type:'c',source:item.com_id,offset:item.last_id})
-            let replyList = newComments.results;//记录当前回复的当页记录
-            item.last_id = newComments.last_id; //记录当前回复的当页最后一条id
-            item.end_id = newComments.end_id; //记录当前回复的最后一条id
-            item.replyList = item.replyList.concat(replyList)  //追加新的内容
-            this.$forceUpdate(); //强制刷新
-        }
-     }
+    item.showReply = true
+    replyContent.value = null
+    if (item.reply_count && (!item.replyList || !item.replyList.length)) {
+      const result = await getCommentList({ type: 'c', source: item.com_id })
+      const data = result as unknown as Record<string, unknown>
+      item.last_id = (data.last_id as string | number) ?? item.last_id
+      item.end_id = (data.end_id as string | number) ?? item.end_id
+      const replyList = (data.results as ReplyItem[]) || []
+      item.replyList = item.replyList ? [...item.replyList, ...replyList] : replyList
+    }
+  } else if (operatetype === 'admire') {
+    if (item.is_liking) {
+      await cancleAdmire(item.com_id as string | number)
+    } else {
+      await admireComment({ target: item.com_id })
+    }
+    ElMessage({ message: '操作成功', type: 'success' })
+    loadComments({ source: articleId, type: 'a' })
   }
 }
+
+async function loadMoreComments(): Promise<void> {
+  if (showLoadMore.value) {
+    const articleId = route.query.articleId as string
+    loadComments({ source: articleId, type: 'a', offset: lastId.value })
+  }
+}
+
+async function loadMoreReply(item: CommentItem): Promise<void> {
+  if (item.last_id !== item.end_id) {
+    const newComments = await getCommentList({ type: 'c', source: item.com_id, offset: item.last_id })
+    const data = newComments as unknown as Record<string, unknown>
+    item.last_id = (data.last_id as string | number) ?? item.last_id
+    item.end_id = (data.end_id as string | number) ?? item.end_id
+    const replyList = (data.results as ReplyItem[]) || []
+    item.replyList = [...(item.replyList || []), ...replyList]
+  }
+}
+
+function goBack(): void {
+  router.replace({ path: '/comment/list' })
+}
+
+onMounted(() => {
+  const articleId = route.query.articleId as string
+  if (!articleId) {
+    router.replace({ path: '/comment/list' })
+    return
+  }
+  loadComments({ source: articleId, type: 'a' })
+})
 </script>
-<style rel="stylesheet/scss" lang="scss" scoped>
+
+<style lang="scss" scoped>
 .comment-container {
-  background-color: #ffffff;
+  background-color: var(--surface-card);
   text-align: left;
-  border: 1px solid #e7e7e9;
+  border: 1px solid var(--line);
+
   header {
-    border-bottom: 1px dashed #cccccc;
-    margin: 0 5px;
-    padding: 0 10px;
-    font-size: 14px;
+    border-bottom: 1px dashed var(--line-strong);
+    margin: 0 var(--space-1);
+    padding: 0 var(--space-2);
+    font-size: var(--font-base);
     height: 55px;
     line-height: 55px;
-    color: #323745;
+    color: var(--text-title);
+
     a {
-      color: #3296fa;
+      color: var(--brand);
+      cursor: pointer;
     }
   }
+
   .detail-wrap {
-    padding: 30px;
+    padding: var(--space-6);
+
     h1 {
       font-weight: normal;
       padding: 0;
       margin: 0;
-      margin-bottom: 5px;
+      margin-bottom: var(--space-1);
+
       & + span {
-        font-size: 14px;
-        color: #888888;
+        font-size: var(--font-base);
+        color: var(--text-caption);
       }
     }
   }
-  .comments_list {
-    margin: 30px auto;
-    width:95%;
-    border:1px solid #CCCCCC;
-    .replylist_last_more {
+
+  .comments-list {
+    margin: var(--space-6) auto;
+    width: 95%;
+    border: 1px solid var(--line-strong);
+
+    .replylist-last-more {
       text-align: center;
-      height:40px;
+      height: 40px;
       line-height: 40px;
       cursor: pointer;
+
       &.nomore {
-        color:#CCCCCC;
+        color: var(--line-strong);
       }
     }
-    .comment_item {
+
+    .comment-item {
       display: flex;
       flex-direction: column;
-        .reply_content {
-            background: #F4F5F6;
-             .replt_editor {
 
-                 display: flex;
-                 flex-direction: column;
-                 margin-left:100px;
-                 margin-top:40px;
-                  .btn_group {
-                       display: flex;
-                       flex-direction: row-reverse;
-                       margin-top: 10px;
-                     .el-button {
-                       margin-right: 20px;
-                     }
-                  }
-                 .replt_editor_content {
-                      display: flex;
-                      flex-direction: row;
-                       .head_img {
-                          width: 40px;
-                          height: 40px;
-                          border-radius: 50%;
-                        }
-                      .textareaContent {
-                          width:90%;
-                          margin-left: 20px;
-                      }
+      .reply-content {
+        background: var(--surface-hover);
 
-                  }
-               }
-             }
-       .comment_article {
-        display: flex;
-        flex-direction:row;
-        padding: 20px 20px;
-        width:100%;
-        min-height: 150px;
-        border-bottom: 1px solid #CCCCCC;
-        position: relative;
-        .head_img {
-         width: 50px;
-         height: 50px;
-         border-radius: 50%;
+        .replt-editor {
+          display: flex;
+          flex-direction: column;
+          margin-left: var(--space-8);
+          margin-top: var(--space-8);
+
+          .btn-group {
+            display: flex;
+            flex-direction: row-reverse;
+            margin-top: var(--space-2);
+
+            .el-button {
+              margin-right: var(--space-4);
+            }
+          }
+
+          .replt-editor-content {
+            display: flex;
+            flex-direction: row;
+
+            .head-img {
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+            }
+
+            .textareaContent {
+              width: 90%;
+              margin-left: var(--space-4);
+            }
+          }
         }
+      }
+
+      .comment-article {
+        display: flex;
+        flex-direction: row;
+        padding: var(--space-4) var(--space-4);
+        width: 100%;
+        min-height: 150px;
+        border-bottom: 1px solid var(--line-strong);
+        position: relative;
+
+        .head-img {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+        }
+
         &.replylist {
-          border-bottom:none;
-          padding:10px 100px;
+          border-bottom: none;
+          padding: var(--space-2) var(--space-8);
           min-height: 80px;
-          background: #F4F5F6;
+          background: var(--surface-hover);
           box-sizing: border-box;
-          .head_img {
-             width: 40px;
+
+          .head-img {
+            width: 40px;
             height: 40px;
           }
+        }
 
-        }
-      .comment_info {
-        display: flex;
-        flex-grow: 1;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 50px;
-        margin-left: 20px;
-        .comment_info_first {
-          width: 100%;
+        .comment-info {
           display: flex;
-          flex-direction: row;
+          flex-grow: 1;
+          flex-direction: column;
           justify-content: space-between;
-         .comment_info_title {
-          color:rgb(19, 22, 22)
-        }
-         .comment_info_date {
-          font-size: 12px;
-          color:#BBBBBB;
-         }
-        }
-        .comment_info_second {
-          font-size:13px;
-          margin-top:40px;
-        }
-      }
-      .comment_info_third {
-        margin-top:20px ;
-         display: flex;
-          .admire,.reply {
-            width: 15px;
-            height:15px;
-            margin-left:10px;
+          height: 50px;
+          margin-left: var(--space-4);
+
+          .comment-info-first {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+
+            .comment-info-title {
+              color: var(--text-title);
+            }
+
+            .comment-info-date {
+              font-size: var(--font-xs);
+              color: var(--line-strong);
+            }
+          }
+
+          .comment-info-second {
+            font-size: var(--font-sm);
+            margin-top: var(--space-8);
           }
         }
-      .comment_operate {
-        position: absolute;
-        right: 40px;
-        bottom: 20px;
-        a {
-          color:#3296fa;
-          padding: 0 10px;
-          font-size: 13px;
+
+        .comment-info-third {
+          margin-top: var(--space-4);
+          display: flex;
+
+          .admire,
+          .reply {
+            width: 15px;
+            height: 15px;
+            margin-left: var(--space-2);
+          }
+        }
+
+        .comment-operate {
+          position: absolute;
+          right: var(--space-8);
+          bottom: var(--space-4);
+
+          a {
+            color: var(--brand);
+            padding: 0 var(--space-2);
+            font-size: var(--font-sm);
+          }
         }
       }
-
     }
-   }
   }
-
 }
 </style>

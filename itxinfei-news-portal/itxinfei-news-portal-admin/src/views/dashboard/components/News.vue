@@ -1,99 +1,95 @@
 <template>
   <section class="dashboard-article">
     <header class="header">
-      动态
-      <router-link to="/" class="">更多</router-link>
+      <span>动态</span>
+      <router-link to="/" class="more">更多</router-link>
     </header>
     <ul>
-      <li>
-        <img class="article-img" src="@/assets/avatar.jpg">
+      <li v-for="(item, index) in news" :key="index">
+        <img class="article-img" src="@/assets/avatar.jpg" alt="头像" />
         <dl class="article-content">
-          <dt>林东东 在 <router-link to="/" class="">Ant Design Pro</router-link> 发布了 评论</dt>
-          <dd>三天前</dd>
-        </dl>
-      </li>
-      <li>
-        <img class="article-img" src="@/assets/avatar.jpg">
-        <dl class="article-content">
-          <dt>周星星 收藏了  <router-link to="/" class="">项目管理感悟（五）</router-link> </dt>
-          <dd>三天前</dd>
-        </dl>
-      </li>
-      <li>
-        <img class="article-img" src="@/assets/avatar.jpg">
-        <dl class="article-content">
-          <dt>林东东 在 <router-link to="/" class="">Ant Design Pro</router-link> 发布了 评论</dt>
-          <dd>三天前</dd>
+          <dt><router-link to="/" class="title-link">{{ item.text }}</router-link></dt>
+          <dd>{{ item.time }}</dd>
         </dl>
       </li>
     </ul>
   </section>
 </template>
 
-<script>
-
-export default {
-  props: {
-    
-  },
-  data() {
-    return {
-    }
-  },
-  mounted() {
-  },
-  methods: {
-    
-  }
-}
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：工作台动态列表
+ */
+const news = [
+  { text: '林东东 在 Ant Design Pro 发布了 评论', time: '三天前' },
+  { text: '周星星 收藏了 项目管理感悟（五）', time: '三天前' },
+  { text: '林东东 在 Ant Design Pro 发布了 评论', time: '三天前' }
+]
 </script>
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .dashboard-article {
-    background-color: #ffffff;
-    border: 1px solid #e7e7e9;
-    margin-top: 10px;
-    .header {
-      display: flex;
-      justify-content: space-between;
-      color: #323745;
-      font-size: 14px;
-      height: 40px;
-      line-height: 40px;
-      padding: 0 15px;
-      background-color: #fbfbfb;
-      border-bottom: 1px solid #e8e8e8;
+
+<style lang="scss" scoped>
+.dashboard-article {
+  background-color: var(--surface-card);
+  border: 1px solid var(--line);
+  margin-top: var(--space-2);
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-title);
+    font-size: var(--font-base);
+    height: 40px;
+    line-height: 40px;
+    padding: 0 var(--space-3);
+    background-color: var(--surface-hover);
+    border-bottom: 1px solid var(--line);
+
+    .more {
+      color: var(--brand);
     }
-    li {
-      overflow: hidden;
-      padding: 15px 5px;
-      margin: 0 10px;
-      border-top: 1px solid #f2f3f5;
-    }
-    li:first-child {
+  }
+
+  li {
+    overflow: hidden;
+    padding: var(--space-3) var(--space-1);
+    margin: 0 var(--space-2);
+    border-top: 1px solid var(--surface-page);
+
+    &:first-child {
       border: none;
     }
-    .article-img {
-      float: left;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
+  }
+
+  .article-img {
+    float: left;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .article-content {
+    margin-left: 60px;
+    text-align: left;
+
+    dt {
+      color: var(--text-title);
+      font-size: var(--font-base);
+      margin: var(--space-1) 0;
+
+      .title-link {
+        color: var(--brand);
+      }
     }
-    .article-content {
-      margin-left: 60px;
-      text-align: left;
-      dt {
-        color: #333333;
-        font-size: 14px;
-        margin: 2px 0;
-        a {
-          color: #3296fa;
-        }
-      }
-      dd {
-        font-size: 14px;
-        margin: 5px 0;
-        color: #999999;
-      }
+
+    dd {
+      font-size: var(--font-base);
+      margin: var(--space-1) 0;
+      color: var(--text-caption);
     }
   }
+}
 </style>

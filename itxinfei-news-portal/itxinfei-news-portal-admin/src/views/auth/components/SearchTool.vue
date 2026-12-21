@@ -1,107 +1,77 @@
 <template>
   <section class="filter">
     <div class="filter-container">
-      <el-form ref="form">
+      <el-form>
         <el-form-item label="审核状态：" label-width="110px">
           <a
-            v-for='item in stateList'
+            v-for="item in stateList"
             :key="item.value"
             href="javascript:;"
-            :class="['state_label',(item.value === selectState.value) ? 'active' : '']"
-            @click="changeState(item)">{{item.label}}</a>
+            :class="['state_label', item.value === selectState.value ? 'active' : '']"
+            @click="changeState(item)"
+          >
+            {{ item.label }}
+          </a>
         </el-form-item>
       </el-form>
     </div>
   </section>
 </template>
 
-<script>
-  export default {
-    props:["changeParam"],
-    data() {
-      return {
-        stateList:[
-          {label:'待审核',value:1},
-          {label:'审核通过',value:9},
-          {label:'审核失败',value:2},
-        ],
-        date:null,
-        selectState:{
-          //选择的筛选状态
-          label:'待审核',value: 1
-        },
-        userName: ''
-      }
-    },
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：审核状态筛选工具
+ */
+import { reactive } from 'vue'
 
-    methods:{
-      queryData() {
-        let params = {
-          status: this.selectState.value
-        }
-        this.changeParam(params)
-      },
-      //切换状态
-      changeState (state) {
-        this.selectState = state //设置状态
-        this.queryData() //查询数据
-      }
-    }
-  }
+const emit = defineEmits<{
+  changeParam: [param: { status: number }]
+}>()
+
+const stateList = [
+  { label: '待审核', value: 1 },
+  { label: '审核通过', value: 9 },
+  { label: '审核失败', value: 2 }
+]
+
+const selectState = reactive({ label: '待审核', value: 1 })
+
+function changeState(state: { label: string; value: number }): void {
+  selectState.label = state.label
+  selectState.value = state.value
+  emit('changeParam', { status: state.value })
+}
 </script>
 
+<style lang="scss" scoped>
+.filter {
+  background-color: var(--surface-card);
+  text-align: left;
+  border: 1px solid var(--line);
 
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .filter {
-    background-color: #ffffff;
-    text-align: left;
-    border: 1px solid #e7e7e9;
-    header {
-      border-bottom: 1px dashed #cccccc;
-      margin: 0 5px;
-      padding: 0 10px;
-      font-size: 14px;
-      height: 55px;
-      line-height: 55px;
-      color: #323745;
-    }
-    .filter-container {
+  .filter-container {
+    .el-form {
+      padding: var(--space-4) var(--space-4) 0;
       overflow: hidden;
-      .el-form {
-        padding: 20px 20px 0;
-        overflow: hidden;
-        .el-form-item {
-          margin: 20px 0
-        }
-      }
-      .date-filter {
-        padding: 25px 20px 20px;
-        overflow: hidden;
-        span {
-          font-size: 14px;
-          margin-right: 20px;
-          height: 40px;
-          line-height: 40px;
-          float: left;
-          cursor: pointer;
-          &.active, &:hover {
-            color: #3296fa;
-          }
-        }
-        .time-container {
-          float: left;
-          position: relative;
-        }
+
+      .el-form-item {
+        margin: var(--space-5) 0;
       }
     }
   }
-  .state_label {
-    float:left;
-    padding-right:25px;
-    font-size:14px;
-    color:#333;
-  }
-  .active{
-    color:#3296fa
-  }
+}
+
+.state_label {
+  float: left;
+  padding-right: var(--space-6);
+  font-size: var(--font-base);
+  color: var(--text-title);
+}
+
+.active {
+  color: var(--brand);
+}
 </style>
