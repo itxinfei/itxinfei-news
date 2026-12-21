@@ -68,7 +68,7 @@
         <ali.core.version>4.7.10</ali.core.version>
         <ali.green.version>3.6.6</ali.green.version>
         <reflections.version>0.10.2</reflections.version>
-        <minio.version>8.5.17</minio.version>
+        <minio.version>8.6.0</minio.version>
         <!-- ZooKeeper 客户端：与 curator 5.9.0 匹配，避免 hbase 传递引入 3.4.10 -->
         <zookeeper.version>3.9.3</zookeeper.version>
         <!-- Hadoop 客户端：3.4.3 包含 HADOOP-19212（UGI 改用 Subject.current()），修复 JDK 25 下 getSubject is not supported -->
@@ -76,6 +76,17 @@
         <spring.boot.admin.version>4.0.4</spring.boot.admin.version>
         <baidu.version>4.16.27</baidu.version>
         <skipTests>true</skipTests>
+            <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
+            <httpcore5.version>5.4.3</httpcore5.version>
+            <httpclient5.version>5.6.3</httpclient5.version>
+            <snappy-java.version>1.1.10.9</snappy-java.version>
+            <commons-compress.version>1.28.0</commons-compress.version>
+            <poi.version>6.0.0</poi.version>
+            <guava.version>33.7.2-jre</guava.version>
+            <commons-io.version>2.22.0</commons-io.version>
+            <commons-beanutils.version>1.11.0</commons-beanutils.version>
+            <commons-collections.version>3.2.2</commons-collections.version>
+            <httpclient.version>4.5.14</httpclient.version>
     </properties>
 
     <dependencies>
@@ -155,7 +166,7 @@
             <dependency>
                 <groupId>commons-io</groupId>
                 <artifactId>commons-io</artifactId>
-                <version>${commons.io.version}</version>
+                <version>${commons-io.version}</version>
             </dependency>
 
             <!-- MyBatis 3 + MyBatis-Spring -->
@@ -275,7 +286,47 @@
                 <artifactId>opentelemetry-semconv</artifactId>
                 <version>1.29.0-alpha</version>
             </dependency>
-        </dependencies>
+                    <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>${snappy-java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>${commons-compress.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>${commons-beanutils.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-collections</groupId>
+                <artifactId>commons-collections</artifactId>
+                <version>${commons-collections.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>${httpclient.version}</version>
+            </dependency>
+</dependencies>
     </dependencyManagement>
 
     <!--插件-->
