@@ -3,27 +3,27 @@
     <el-row :gutter="40">
       <el-col :span="8">
         <div class="grid-content">
-          <i></i>
-          <div>
-            <div>{{article}} 个</div>
+          <i class="dot" />
+          <div class="info">
+            <div class="num">{{ article }} 个</div>
             <span>图文发布量</span>
           </div>
         </div>
       </el-col>
       <el-col :span="8">
         <div class="grid-content">
-          <i></i>
-          <div>
-            <div>{{likes}} 个</div>
+          <i class="dot" />
+          <div class="info">
+            <div class="num">{{ likes }} 个</div>
             <span>点赞数量</span>
           </div>
         </div>
       </el-col>
       <el-col :span="8">
         <div class="grid-content">
-          <i></i>
-          <div>
-            <div>{{collection}}</div>
+          <i class="dot" />
+          <div class="info">
+            <div class="num">{{ collection }}</div>
             <span>收藏量</span>
           </div>
         </div>
@@ -32,50 +32,56 @@
   </div>
 </template>
 
-<script>
-export default {
-  props:["collection","likes","article"],
-  components: {
-  },
-  computed: {
-
-  },
-  methods: {
-
-  }
-}
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：统计数据卡片
+ */
+withDefaults(
+  defineProps<{
+    article?: number
+    likes?: number
+    collection?: number
+  }>(),
+  { article: 0, likes: 0, collection: 0 }
+)
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
 .content {
-  padding: 0 20px 20px;
+  padding: 0 var(--space-5) var(--space-5);
 }
+
 .el-row {
   .el-col {
     .grid-content {
-      background-color: #f8f8f8;
-      padding: 30px 0;
+      background-color: var(--surface-hover);
+      padding: var(--space-6) 0;
       display: flex;
       justify-content: center;
-      i {
+
+      .dot {
         width: 50px;
         height: 50px;
-        background-color: red;
+        background-color: var(--brand);
         border-radius: 50%;
       }
-      & > div {
-        margin: 0px 0 0 10px;
+
+      .info {
+        margin: 0 0 0 var(--space-2);
+
         span {
-          color: #444444;
-          font-size: 14px;
+          color: var(--text-body);
+          font-size: var(--font-base);
         }
-        div {
-          font-size: 24px;
+
+        .num {
+          font-size: var(--font-xl);
         }
       }
     }
   }
 }
-
 </style>
-

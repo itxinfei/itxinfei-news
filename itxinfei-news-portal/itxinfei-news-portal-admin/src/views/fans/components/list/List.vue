@@ -2,84 +2,100 @@
   <div>
     <ul class="list">
       <li v-for="item in fanList" :key="item.id">
-        <img class="article-img" :src="item.photo ? item.photo : require('@/assets/avatar.jpg') ">
-        <div>{{item.fans_name}}</div>
-        <el-button type="primary" v-if="!item.is_follow" @click="followFan(item.fans_id, $event)">关注</el-button>
-        <el-button type="warning" v-if="item.is_follow" @click="cancleFollowFan(item.fans_id, $event)">取消关注</el-button>
+        <img class="article-img" :src="item.photo || defaultAvatar" alt="头像" />
+        <div class="fan-name">{{ item.fans_name }}</div>
+        <el-button v-if="!item.is_follow" type="primary" @click="followFan(item.fans_id)">关注</el-button>
+        <el-button v-else type="warning" @click="cancleFollowFan(item.fans_id)">取消关注</el-button>
       </li>
-      <!--因为目前的接口没有数据 所以为了体验 这里采用模拟的数据-->
-      <!--    <div v-if="!fansList || !fansList.length">
-            <li v-for="(item,index) in list" :key="index">
-             <img class="article-img" src="@/assets/avatar.jpg">
-             <div>测试粉丝</div>
-             <el-button type="primary">关注</el-button>
-            </li>
-          </div>-->
     </ul>
     <div class="pagination">
       <el-pagination
-        layout="total,prev, pager, next"
-        @current-change='pageChange'
-        :current-page.sync='listPage.currentPage'
+        layout="total, prev, pager, next"
+        :current-page="listPage.currentPage"
         :page-size="pageSize"
-        :total="total">
-      </el-pagination>
+        :total="total"
+        @current-change="pageChange"
+      />
     </div>
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-       list:[1,2,3,4,5,6,7,8,8,9,9],
-       listPage:{
-         currentPage:1
-       }
-    }
-  },
-  props: ["name", "fanList", "total", "pageSize", "changePage", "followOperate"],
-  components: {
-  },
-  computed: {
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：粉丝列表，关注/取消关注
+ */
+import { reactive } from 'vue'
+import defaultAvatar from '@/assets/avatar.jpg'
 
-  },
-  methods: {
-    pageChange: function (newPage) {
-      this.changePage && this.changePage({page: newPage})
-    },
-    cancleFollowFan: function (fanId, event) {
-      this.followOperate && this.followOperate({fans_id: fanId, switch_state: false})
-    },
-    followFan: function (fanId, event) {
-      this.followOperate && this.followOperate({fans_id: fanId, switch_state: true})
-    }
+interface FanRow {
+  id?: string | number
+  fans_id?: string | number
+  fans_name?: string
+  photo?: string
+  is_follow?: boolean
+}
+
+const props = defineProps<{
+  fanList: FanRow[]
+  total: number
+  pageSize: number
+  changePage?: (param: { page: number }) => void
+  followOperate?: (data: { fans_id: string | number; switch_state: boolean }) => void
+}>()
+
+const listPage = reactive({ currentPage: 1 })
+
+function pageChange(newPage: number): void {
+  listPage.currentPage = newPage
+  props.changePage?.({ page: newPage })
+}
+
+function cancleFollowFan(fanId?: string | number): void {
+  if (fanId !== undefined) {
+    props.followOperate?.({ fans_id: fanId, switch_state: false })
+  }
+}
+
+function followFan(fanId?: string | number): void {
+  if (fanId !== undefined) {
+    props.followOperate?.({ fans_id: fanId, switch_state: true })
   }
 }
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .list {
-    overflow: hidden;
-    padding: 15px;
-    li {
-      border: 1px solid #e7e7e9;
-      width: 17%;
-      float: left;
-      margin:10px 1.5%;
-      text-align: center;
-      padding: 20px 0;
-      img {
-        border-radius: 50%;
-        width: 70px;
-        height: 70px;
-      }
-      div {
-        font-size: 14px;
-        color: #666666;
-        margin: 10px 0;
-      }
+<style lang="scss" scoped>
+.list {
+  overflow: hidden;
+  padding: var(--space-3);
+
+  li {
+    border: 1px solid var(--line);
+    width: 17%;
+    float: left;
+    margin: var(--space-2) var(--space-2);
+    text-align: center;
+    padding: var(--space-4) 0;
+
+    img {
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+    }
+
+    .fan-name {
+      font-size: var(--font-base);
+      color: var(--text-body);
+      margin: var(--space-2) 0;
     }
   }
-</style>
+}
 
+.pagination {
+  text-align: center;
+  padding: var(--space-4);
+}
+</style>

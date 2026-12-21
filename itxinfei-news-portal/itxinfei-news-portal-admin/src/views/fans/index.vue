@@ -3,218 +3,194 @@
     <div class="detail-container">
       <header>详情分析</header>
       <div class="filter">
-        <el-radio-group  @change="loadDataByButton" v-model="parms.type">
-          <el-radio-button  label="0">今日</el-radio-button>
-          <el-radio-button  label="1">本周</el-radio-button>
-          <el-radio-button  label="7">近7天</el-radio-button>
-          <el-radio-button  label="30">近30天</el-radio-button>
+        <el-radio-group v-model="parms.type" @change="loadDataByButton">
+          <el-radio-button value="0">今日</el-radio-button>
+          <el-radio-button value="1">本周</el-radio-button>
+          <el-radio-button value="7">近7天</el-radio-button>
+          <el-radio-button value="30">近30天</el-radio-button>
         </el-radio-group>
-        <el-date-picker v-model="parms.time" type="datetimerange"
-                        range-separator="-"
-                        start-placeholder="开始日期"
-                        end-placeholder="结束日期"  @change="loadDataByTimeRange" :picker-options="pickerOptions" format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期"/>
+        <el-date-picker
+          v-model="timeRange"
+          type="datetimerange"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          format="yyyy-MM-dd HH:mm:ss"
+          :picker-options="pickerOptions"
+          @change="loadDataByTimeRange"
+        />
       </div>
-      <Statist :article="all.article" :likes="all.likes" :collection="all.collection"/>
-      <line-chart ref="lineChart"/>
+      <Statist :article="all.article" :likes="all.likes" :collection="all.collection" />
+      <LineChart ref="lineChartRef" />
       <div class="chart">
-        <template v-for="item in pie">
-          <doughnut-chart :data="item" v-if="item.btitle !='发文量-转化率'"/>
-        </template>
+        <DoughnutChart v-for="item in pieList" :key="item.btitle" :data="item" />
       </div>
     </div>
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：网站统计，按时间维度统计图文与粉丝数据
+ */
+import { ref, reactive, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
 import Statist from './components/index/Statist.vue'
 import LineChart from './components/index/LineChart.vue'
 import DoughnutChart from './components/index/DoughnutChart.vue'
-import {getFansStatistics} from '@/api/fans'
+import { getFansStatistics } from '@/api/fans'
 import DateUtil from '@/utils/date'
+import type { EChartsOption } from 'echarts'
 
-export default {
-  name: 'ContentManage',
-  data() {
-    return {
-      parms:{
-        type:'0',
-        stime:'',
-        etime:''
-      },
-      all:{},
-      list:'',
-      graph:'',
-      pie:{},
-      lineInfo : [
-        {name:'发文量',type:'article'},
-        {name:'阅读量',type:'read_count'},
-        {name:'点赞量',type:'likes'},
-        {name:'评论量',type:'comment'},
-        {name:'收藏量',type:'collection'},
-        {name:'转发量',type:'follow'},
-        {name:'不喜欢',type:'unlikes'}
-      ],
-      pickerOptions: {
-        disabledDate(time) {
-          return time.getTime() > Date.now()
-        }
-      }
-    }
-  },
-  components: {
-    Statist,
-    LineChart,
-    DoughnutChart
-  },
-  created(){
-    this.getFansStatistics()
-  },
-  methods : {
-    loadDataByTimeRange:function(e){
-      this.parms.type=-1
-      this.parms.stime=e[0].getTime()
-      this.parms.etime=e[1].getTime()
-      this.getFansStatistics();
-    },
-    loadDataByButton:function(e){
-      if(e=='1'){// 本周
-        this.parms.stime=DateUtil.getWeekSTime()
-        this.parms.etime=DateUtil.getWeekETime()
-      }else{
-        this.parms.stime=DateUtil.getNearTime(0)
-        this.parms.etime=DateUtil.getNearTime(e)
-      }
-      this.getFansStatistics();
-    },
-    async getFansStatistics (){
-      console.log(this.parms)
-      let result = await getFansStatistics(this.parms)
-      this.list = result.data
-      let all = {article:0,likes:0,collection:0,forward:0,comment:0,read_count:0}
-      let chats = {}
-      for (let i = 0; i < result.data.length; i++) {
-        let tmp = result.data[i];
-        let time = DateUtil.format13(tmp.created_time)
-        let data = chats[time]?chats[time]:{}
-        for (let j = 0; j <this.lineInfo.length ; j++) {
-          let k=this.lineInfo[j].type
-          all[k]+=tmp[k]
-          let val = data[k]?data[k]:0
-          val +=tmp[k]
-          data[k]=val
-        }
-        chats[time]=data
-      }
-      this.all = all
-      this.graph = chats
-      this.parseToLine(chats,all)
-    },
-    parseToLine : function(chats,all){
-      // 排序
-      var name = [];
-      for (let k in chats) {
-        name.push(k)
-      }
-      name.sort()
-      let series = {}//折线图数据
-      let pie = {}//饼图数据
-      for (let i = 0; i <name.length ; i++) {
-        for (let j = 0; j <this.lineInfo.length ; j++) {
-          let k=this.lineInfo[j].type
-          series[k] = series[k]?series[k]:[]
-          series[k].push(chats[name[i]][k])
-          pie[k] = pie[k]?pie[k]:{}
-          pie[k]['btitle.vue'] = this.lineInfo[j].name+'-转化率'
-          pie[k]['data'] = pie[k]['data']?pie[k]['data']:[]
-          pie[k]['legend'] = pie[k]['legend']?pie[k]['legend']:[]
-          pie[k]['legend'].push(name[i])
-          pie[k]['data'].push({value:(chats[name[i]][k]/chats[name[i]]['article']).toFixed(2),name:name[i]})
-        }
-      }
-      let data = []
-      let legend=[]
-      for (let i = 0; i <this.lineInfo.length ; i++) {
-        data.push({
-          name:this.lineInfo[i].name,
-          type:'line',
-          stack: '总量',
-          areaStyle: {},
-          data:series[this.lineInfo[i].type]
-        })
-        legend.push(this.lineInfo[i].name)
-      }
-      let lineOption = {
-        title: {text: '明细数据'},
-        tooltip: {trigger: 'axis'},
-        legend: {data:legend},
-        grid: {left: '2%',right: '2%', bottom: '2%',containLabel: true},
-        xAxis: {type: 'category',boundaryGap: false,data: name},
-        yAxis: {type: 'value'},
-        series: data
-      }
-      this.pie = pie
-      this.$refs['lineChart'].setOptions(lineOption)
-    }
+const parms = reactive({ type: '0', stime: 0, etime: 0 })
+const all = reactive({ article: 0, likes: 0, collection: 0, forward: 0, comment: 0, read_count: 0 })
+
+interface PieData {
+  btitle?: string
+  legend: string[]
+  data: { value: number; name: string }[]
+}
+const pieList = ref<PieData[]>([])
+const lineChartRef = ref<InstanceType<typeof LineChart>>()
+const timeRange = ref<[Date, Date] | null>(null)
+
+const pickerOptions = {
+  disabledDate(time: Date) {
+    return time.getTime() > Date.now()
   }
 }
+
+const lineInfo = [
+  { name: '发文量', type: 'article' },
+  { name: '阅读量', type: 'read_count' },
+  { name: '点赞量', type: 'likes' },
+  { name: '评论量', type: 'comment' },
+  { name: '收藏量', type: 'collection' },
+  { name: '转发量', type: 'follow' },
+  { name: '不喜欢', type: 'unlikes' }
+]
+
+function loadDataByTimeRange(e: [Date, Date] | null): void {
+  if (!e) return
+  parms.type = '-1'
+  parms.stime = e[0].getTime()
+  parms.etime = e[1].getTime()
+  loadStatistics()
+}
+
+function loadDataByButton(e: string): void {
+  if (e === '1') {
+    parms.stime = DateUtil.getWeekSTime()
+    parms.etime = DateUtil.getWeekETime()
+  } else {
+    parms.stime = DateUtil.getNearTime(0)
+    parms.etime = DateUtil.getNearTime(Number(e))
+  }
+  loadStatistics()
+}
+
+async function loadStatistics(): Promise<void> {
+  const result = await getFansStatistics({ ...parms })
+  const rawData = result.data as unknown as Record<string, number>[]
+  const chats: Record<string, Record<string, number>> = {}
+  for (let i = 0; i < rawData.length; i++) {
+    const tmp = rawData[i]
+    const time = DateUtil.format13(tmp.created_time as number)
+    const rowData = chats[time] || {}
+    for (let j = 0; j < lineInfo.length; j++) {
+      const k = lineInfo[j].type
+      all[k as keyof typeof all] = (all[k as keyof typeof all] as number) + (tmp[k] as number)
+      const val = rowData[k] || 0
+      rowData[k] = val + (tmp[k] as number)
+    }
+    chats[time] = rowData
+  }
+  parseToLine(chats)
+}
+
+function parseToLine(chats: Record<string, Record<string, number>>): void {
+  const name = Object.keys(chats).sort()
+  const series: Record<string, number[]> = {}
+  const pie: Record<string, PieData> = {}
+
+  for (let i = 0; i < name.length; i++) {
+    for (let j = 0; j < lineInfo.length; j++) {
+      const k = lineInfo[j].type
+      series[k] = series[k] || []
+      series[k].push(chats[name[i]][k])
+      pie[k] = pie[k] || { legend: [], data: [] }
+      pie[k].btitle = lineInfo[j].name + '-转化率'
+      pie[k].legend.push(name[i])
+      pie[k].data.push({
+        value: Number(((chats[name[i]][k] / chats[name[i]]['article']) || 0).toFixed(2)),
+        name: name[i]
+      })
+    }
+  }
+
+  const seriesData: Record<string, unknown>[] = []
+  const legend: string[] = []
+  for (let i = 0; i < lineInfo.length; i++) {
+    seriesData.push({
+      name: lineInfo[i].name,
+      type: 'line',
+      stack: '总量',
+      areaStyle: {},
+      data: series[lineInfo[i].type]
+    })
+    legend.push(lineInfo[i].name)
+  }
+
+  const lineOption = {
+    title: { text: '明细数据' },
+    tooltip: { trigger: 'axis' },
+    legend: { data: legend },
+    grid: { left: '2%', right: '2%', bottom: '2%', containLabel: true },
+    xAxis: { type: 'category', boundaryGap: false, data: name },
+    yAxis: { type: 'value' },
+    series: seriesData
+  } as unknown as EChartsOption
+  pieList.value = Object.values(pie)
+  lineChartRef.value?.setOptions(lineOption)
+}
+
+onMounted(() => {
+  loadStatistics()
+})
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
 .fans-container {
-  background-color: #ffffff;
+  background-color: var(--surface-card);
   text-align: left;
-  border: 1px solid #e7e7e9;
+  border: 1px solid var(--line);
+
   header {
-    color: #323745;
-    font-size: 14px;
+    color: var(--text-title);
+    font-size: var(--font-base);
     height: 55px;
     line-height: 55px;
-    padding: 0 15px;
-    background-color: #fbfbfb;
-    border-bottom: 1px solid #e8e8e8;
+    padding: 0 var(--space-3);
+    background-color: var(--surface-hover);
+    border-bottom: 1px solid var(--line);
   }
-  .tabBar {
-    font-size: 14px;
-    padding: 0 15px;
-    height: 55px;
-    line-height: 55px;
-    border-bottom: 1px dashed #cccccc;
-    a {
-      margin-right: 35px;
-      color: #323745;
-      &.active {
-        color: #3296fa;
-      }
-    }
-  }
+
   .filter {
-    font-size: 14px;
-    padding: 20px 0 20px 20px;
-    span {
-      border: 1px solid #3296fa;
-      color: #3296fa;
-      padding: 5px 10px;
-      cursor: pointer;
-      &:nth-child(1){
-        border-right: none;
-      }
-      &:nth-child(2){
-        border-right: none;
-      }
-      &.active {
-        background-color: #3296fa;
-        color: #ffffff;
-      }
-    }
+    font-size: var(--font-base);
+    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+
     .el-date-editor {
-      margin-left: 20px;
+      margin-left: var(--space-4);
     }
   }
+
   .chart {
-    padding: 0 20px;
+    padding: 0 var(--space-4);
     overflow: hidden;
-    margin-bottom: 30px;
+    margin-bottom: var(--space-6);
   }
 }
 </style>
-

@@ -1,32 +1,29 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/itxinfei-news
+  描述：根组件（路由出口，全局标题与原工程一致）
+-->
 <template>
   <div id="app">
-    <router-view/>
+    <router-view />
   </div>
 </template>
-<script>
-export default {
-  mounted() {
-    document.title='欢迎登录-心飞头条自媒体管理系统'
-  }
-}
+
+<script setup lang="ts">
+import { onMounted } from 'vue'
+
+onMounted(() => {
+  document.title = '欢迎登录-心飞头条自媒体管理系统'
+})
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 #app {
-  font-family: 'Avenir', Helvetica, Arial, sans-serif;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
-#nav {
-  padding: 30px;
-  a {
-    font-weight: bold;
-    color: #2c3e50;
-    &.router-link-exact-active {
-      color: #42b983;
-    }
-  }
+  color: var(--text-title);
+  height: 100%;
 }
 </style>

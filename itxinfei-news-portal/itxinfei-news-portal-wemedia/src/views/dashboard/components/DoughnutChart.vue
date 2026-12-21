@@ -1,157 +1,153 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/itxinfei-news
+  描述：工作台图文数据环形图（echarts v5）
+-->
 <template>
   <section class="chart">
     <header class="header">
-      图文数据
+      <span>图文数据</span>
     </header>
-    <div ref="chart" :style="{height:height,width:width}"/>
+    <div ref="chartRef" class="chart-box" :style="{ height: height, width: width }" />
     <el-row class="legend">
       <el-col :span="8">
-        <div>23</div>
-        <span>平均阅读进度</span>
+        <div class="legend-num">23</div>
+        <span class="legend-label legend-first">平均阅读进度</span>
       </el-col>
       <el-col :span="8">
-        <div>283</div>
-        <span>跳出率</span>
+        <div class="legend-num">283</div>
+        <span class="legend-label legend-second">跳出率</span>
       </el-col>
       <el-col :span="8">
-        <div>123</div>
-        <span>平均阅读速度</span>
+        <div class="legend-num">123</div>
+        <span class="legend-label legend-third">平均阅读速度</span>
       </el-col>
     </el-row>
   </section>
-    
 </template>
 
-<script>
-import echarts from 'echarts'
-require('echarts/theme/macarons') // echarts theme
-export default {
-  props: {
-    width: {
-      type: String,
-      default: '100%'
-    },
-    height: {
-      type: String,
-      default: '230px'
-    }
-  },
-  data() {
-    return {
-      chart: null
-    }
-  },
-  mounted() {
-    this.initChart()
-  },
-  beforeDestroy() {
-    if (!this.chart) {
-      return
-    }
-    this.chart.dispose()
-    this.chart = null
-  },
-  methods: {
-    initChart() {
-      this.chart = echarts.init(this.$refs.chart, 'macarons')
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { useChart, type EChartsOption } from '@/utils/echarts'
 
-      this.chart.setOption({
-        tooltip: {
-          trigger: 'item',
-          formatter: "{a} <br/>{b}: {c} ({d}%)"
-        },
-        series: [{
-          name:'图文数据',
-          type:'pie',
-          radius: ['50%', '70%'],
-          avoidLabelOverlap: false,
-          label: {
-            normal: {
-                show: false,
-                position: 'center'
-            },
-            emphasis: {
-                show: false,
-                textStyle: {
-                    fontSize: '30',
-                    fontWeight: 'bold'
-                }
-            }
-          },
-          labelLine: {
-              normal: {
-                  show: false
-              }
-          },
-          data:[
-              {value:335, name:'平均阅读进度'},
-              {value:310, name:'跳出率'},
-              {value:234, name:'平均阅读速度'},
-          ]
-        }]
-      })
-    }
+const props = withDefaults(
+  defineProps<{
+    width?: string
+    height?: string
+  }>(),
+  {
+    width: '100%',
+    height: '230px'
   }
-}
-</script>
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .chart {
-    background-color: #ffffff;
-    border: 1px solid #e7e7e9;
-    margin-top: 10px;
-    .header {
-      display: flex;
-      justify-content: space-between;
-      color: #323745;
-      font-size: 14px;
-      height: 40px;
-      line-height: 40px;
-      padding: 0 15px;
-      background-color: #fbfbfb;
-      border-bottom: 1px solid #e8e8e8;
+)
+
+const chartRef = ref<HTMLElement | null>(null)
+const { setOptions } = useChart(chartRef)
+
+const option: EChartsOption = {
+  color: ['#ED4040', '#ffab2e', '#27ba9b'],
+  tooltip: {
+    trigger: 'item',
+    formatter: '{a} <br/>{b}: {c} ({d}%)'
+  },
+  series: [
+    {
+      name: '图文数据',
+      type: 'pie',
+      radius: ['50%', '70%'],
+      avoidLabelOverlap: false,
+      label: {
+        show: false,
+        position: 'center'
+      },
+      labelLine: {
+        show: false
+      },
+      data: [
+        { value: 335, name: '平均阅读进度' },
+        { value: 310, name: '跳出率' },
+        { value: 234, name: '平均阅读速度' }
+      ]
     }
-    .legend {
-      border: 1px solid #e9e9e9;
-      margin: 0 10px 10px 10px;
-      .el-col {
-        padding: 10px 0;
-        border-right: 1px solid #e9e9e9;
-        &>div {
-          color: #444444;
+  ]
+}
+
+// 图表容器挂载后再渲染，避免在 init 前调用 setOption 丢失
+onMounted(() => {
+  setOptions(option)
+})
+</script>
+
+<style lang="scss" scoped>
+.chart {
+  background-color: var(--surface-card);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-3);
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-title);
+    font-size: var(--font-small);
+    height: var(--space-5);
+    line-height: var(--space-5);
+    padding: 0 var(--space-4);
+    background-color: var(--fill-hover);
+    border-bottom: var(--border-width) solid var(--line);
+  }
+
+  .chart-box {
+    box-sizing: border-box;
+  }
+
+  .legend {
+    border: var(--border-width) solid var(--line);
+    margin: 0 var(--space-3) var(--space-3) var(--space-3);
+
+    .el-col {
+      padding: var(--space-2) 0;
+      border-right: var(--border-width) solid var(--line);
+
+      &:last-child {
+        border: none;
+      }
+
+      .legend-num {
+        color: var(--text-body);
+      }
+
+      .legend-label {
+        position: relative;
+        display: block;
+        color: var(--text-caption);
+        font-size: var(--font-caption);
+        padding-left: var(--space-5);
+
+        &:before {
+          content: '';
+          position: absolute;
+          width: var(--space-2);
+          height: var(--space-2);
+          border-radius: 50%;
+          left: 0;
+          top: var(--space-1);
         }
-        &:nth-child(1){
-          span:before {
-            background-color: blue;
-          }
-        }
-        &:nth-child(2){
-          span:before {
-            background-color: yellow;
-          }
-        }
-        &:nth-child(3){
-          span:before {
-            background-color: green;
-          }
-        }
-        span {
-          color: #afafaf;
-          font-size: 12px;
-          position: relative;
-          &:before {
-            content: '';
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            left: -16px;
-            top: 4px;
-          }
-        }
-        &:last-child {
-          border: none
-        }
+      }
+
+      .legend-first:before {
+        background-color: var(--brand);
+      }
+
+      .legend-second:before {
+        background-color: var(--state-warning);
+      }
+
+      .legend-third:before {
+        background-color: var(--state-success);
       }
     }
   }
+}
 </style>

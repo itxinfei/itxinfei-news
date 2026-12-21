@@ -1,9 +1,10 @@
-@import './variables.scss';
-@import './mixin.scss';
-// @import './transition.scss';
-@import './element-ui.scss';
-@import './sidebar.scss';
-// @import './btn.scss';
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：全局样式唯一入口（token 样式在 main.ts 中先于本文件引入）
+ */
+@import './transition.scss';
 
 body {
   padding: 0;
@@ -12,10 +13,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-label {
-  font-weight: 700;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 html {
@@ -25,32 +23,25 @@ html {
 
 #app {
   height: 100%;
-  font-family: Microsoft YaHei;
-}
-.app-wrapper {
-  height: 100%;
 }
 
 *,
 *:before,
 *:after {
-  box-sizing: inherit;
+  box-sizing: border-box;
 }
 
 li {
   list-style: none;
 }
-dl,dd,dt,ul,li{
+
+dl,
+dd,
+dt,
+ul,
+li {
   margin: 0;
   padding: 0;
-}
-
-.no-padding {
-  padding: 0px !important;
-}
-
-.padding-content {
-  padding: 4px 0;
 }
 
 a:focus,
@@ -82,14 +73,6 @@ div:focus {
   float: left;
 }
 
-.pr-5 {
-  padding-right: 5px;
-}
-
-.pl-5 {
-  padding-left: 5px;
-}
-
 .block {
   display: block;
 }
@@ -98,121 +81,28 @@ div:focus {
   cursor: pointer;
 }
 
-.inlineBlock {
-  display: block;
-}
-
 .clearfix {
-  &:after {
-    visibility: hidden;
-    display: block;
-    font-size: 0;
-    content: " ";
-    clear: both;
-    height: 0;
-  }
+  @include clearfix;
 }
 
-code {
-  background: #eef1f6;
-  padding: 15px 16px;
-  margin-bottom: 20px;
-  display: block;
-  line-height: 36px;
-  font-size: 15px;
-  font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
-
-  a {
-    color: #337ab7;
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(32, 160, 255);
-    }
-  }
-}
-
-.warn-content {
-  background: rgba(66, 185, 131, .1);
-  border-radius: 2px;
-  padding: 16px;
-  padding: 1rem;
-  line-height: 1.6rem;
-  word-spacing: .05rem;
-
-  a {
-    color: #42b983;
-    font-weight: 600; 
-  }
-}
-
-//main-container全局样式
 .app-container {
-  padding: 20px;
-}
-
-.components-container {
-  margin: 30px 50px;
-  position: relative;
+  padding: var(--space-5);
 }
 
 .pagination-container {
-  margin-top: 30px;
+  margin-top: var(--space-6);
 }
 
 .text-center {
-  text-align: center
-}
-
-.sub-navbar {
-  height: 50px;
-  line-height: 50px;
-  position: relative;
-  width: 100%;
-  text-align: right;
-  padding-right: 20px;
-  transition: 600ms ease position;
-  background: linear-gradient(90deg, rgba(32, 182, 249, 1) 0%, rgba(32, 182, 249, 1) 0%, rgba(33, 120, 241, 1) 100%, rgba(33, 120, 241, 1) 100%);
-
-  .subtitle {
-    font-size: 20px;
-    color: #fff;
-  }
-
-  &.draft {
-    background: #d0d0d0;
-  }
-
-  &.deleted {
-    background: #d0d0d0;
-  }
-}
-
-.link-type,
-.link-type:focus {
-  color: #337ab7;
-  cursor: pointer;
-
-  &:hover {
-    color: rgb(32, 160, 255);
-  }
+  text-align: center;
 }
 
 .filter-container {
-  padding-bottom: 10px;
+  padding-bottom: var(--space-3);
 
   .filter-item {
     display: inline-block;
     vertical-align: middle;
-    margin-bottom: 10px;
+    margin-bottom: var(--space-3);
   }
-}
-
-//refine vue-multiselect plugin
-.multiselect {
-  line-height: 16px;
-}
-
-.multiselect--active {
-  z-index: 1000 !important;
 }

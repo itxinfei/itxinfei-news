@@ -1,74 +1,70 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/itxinfei-news
+  描述：双值进度条（如性别分布：主色 + 补色的占比展示）
+-->
 <template>
   <div class="content">
-    <header>{{name}}
+    <header class="progress-header">
+      <span>{{ name }}</span>
       <div class="legend">
-        <span class="m">{{legend[0]}}（{{percentage}}%）</span>
-        <span class="f">{{legend[1]}}（{{100-percentage}}%）</span>
+        <span class="m">{{ legend[0] }}（{{ percentage }}%）</span>
+        <span class="f">{{ legend[1] }}（{{ 100 - percentage }}%）</span>
       </div>
     </header>
-    <el-progress :text-inside="true" :stroke-width="30" :percentage="percentage" color="#69b4ff"></el-progress>
+    <el-progress :text-inside="true" :stroke-width="30" :percentage="percentage" color="var(--state-info)" />
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-        
-    }
-  },
-  props: {
-    name: {
-      type: String,
-      required: true
-    },
-    percentage: {
-      type: Number,
-      required: true
-    },
-    legend: {
-      type: Array,
-      default:  () => ['','']
-    },
-  },
-  components: {
-  },
-  computed: {
-
-  },
-  methods: {
-
+<script setup lang="ts">
+withDefaults(
+  defineProps<{
+    name: string
+    percentage: number
+    legend?: string[]
+  }>(),
+  {
+    legend: () => ['', '']
   }
-}
+)
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .content {
-    font-size: 14px;
-    header {
-      margin: 20px 0;
+<style lang="scss" scoped>
+.content {
+  font-size: var(--font-small);
+
+  .progress-header {
+    margin: var(--space-5) 0;
+    display: flex;
+    justify-content: space-between;
+
+    .legend {
       display: flex;
-      justify-content:space-between;
-      .legend span {
+
+      span {
         position: relative;
-        margin-left: 20px;
-        &.m:before {
-          background-color: #69b4ff;
-        }
-        &.f:before {
-          background-color: #fa8665;
-        }
+        margin-left: var(--space-4);
+
         &:before {
           content: '';
           position: absolute;
-          width: 10px;
-          height: 10px;
-          left: -15px;
-          top: 6px;
-          border-radius: 3px;
+          width: var(--space-2);
+          height: var(--space-2);
+          left: calc(var(--space-4) * -1 - var(--space-2));
+          top: var(--space-1);
+          border-radius: var(--radius-sm);
+        }
+
+        &.m:before {
+          background-color: var(--state-info);
+        }
+
+        &.f:before {
+          background-color: var(--state-warning);
         }
       }
     }
   }
+}
 </style>
-

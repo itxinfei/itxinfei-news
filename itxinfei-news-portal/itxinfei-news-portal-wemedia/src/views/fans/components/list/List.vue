@@ -1,85 +1,100 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/itxinfei-news
+  描述：粉丝列表卡片网格（头像 + 名称 + 关注/取消关注 + 分页）
+-->
 <template>
-  <div>
+  <div class="fans-list-view">
     <ul class="list">
-      <li v-for="item in fanList" :key="item.id">
-        <img class="article-img" :src="item.photo ? item.photo : require('@/assets/avatar.jpg') ">
-        <div>{{item.fans_name}}</div>
-        <el-button type="primary" v-if="!item.is_follow" @click="followFan(item.fans_id, $event)">关注</el-button>
-        <el-button type="warning" v-if="item.is_follow" @click="cancleFollowFan(item.fans_id, $event)">取消关注</el-button>
+      <li v-for="item in fanList" :key="item.fans_id ?? item.id">
+        <img class="article-img" :src="item.photo ? item.photo : defaultAvatar" alt="粉丝头像" />
+        <div class="fans-name">{{ item.fans_name }}</div>
+        <el-button v-if="!item.is_follow" type="primary" @click="followFan(item.fans_id)">关注</el-button>
+        <el-button v-else type="warning" @click="cancleFollowFan(item.fans_id)">取消关注</el-button>
       </li>
-      <!--因为目前的接口没有数据 所以为了体验 这里采用模拟的数据-->
-      <!--    <div v-if="!fansList || !fansList.length">
-            <li v-for="(item,index) in list" :key="index">
-             <img class="article-img" src="@/assets/avatar.jpg">
-             <div>测试粉丝</div>
-             <el-button type="primary">关注</el-button>
-            </li>
-          </div>-->
     </ul>
+    <el-empty v-if="!fanList.length" description="暂无粉丝" />
     <div class="pagination">
       <el-pagination
-        layout="total,prev, pager, next"
-        @current-change='pageChange'
-        :current-page.sync='listPage.currentPage'
+        layout="total, prev, pager, next"
         :page-size="pageSize"
-        :total="total">
-      </el-pagination>
+        :total="total"
+        v-model:current-page="listPage.currentPage"
+        @current-change="pageChange"
+      />
     </div>
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-       list:[1,2,3,4,5,6,7,8,8,9,9],
-       listPage:{
-         currentPage:1
-       }
-    }
-  },
-  props: ["name", "fanList", "total", "pageSize", "changePage", "followOperate"],
-  components: {
-  },
-  computed: {
+<script setup lang="ts">
+import { reactive } from 'vue'
+import avatarImg from '@/assets/avatar.jpg'
+import type { FansItem } from '@/types/api'
 
-  },
-  methods: {
-    pageChange: function (newPage) {
-      this.changePage && this.changePage({page: newPage})
-    },
-    cancleFollowFan: function (fanId, event) {
-      this.followOperate && this.followOperate({fans_id: fanId, switch_state: false})
-    },
-    followFan: function (fanId, event) {
-      this.followOperate && this.followOperate({fans_id: fanId, switch_state: true})
-    }
-  }
+const props = defineProps<{
+  fanList: FansItem[]
+  total: number
+  pageSize: number
+  changePage?: (params: Record<string, unknown>) => void
+  followOperate?: (data: { fans_id: string | number; switch_state: boolean }) => void
+}>()
+
+const defaultAvatar = avatarImg
+const listPage = reactive({ currentPage: 1 })
+
+/** 页码变化，调用上层查询方法 */
+function pageChange(newPage: number): void {
+  props.changePage?.({ page: newPage })
+}
+
+/** 取消关注 */
+function cancleFollowFan(fanId: string | number): void {
+  props.followOperate?.({ fans_id: fanId, switch_state: false })
+}
+
+/** 关注 */
+function followFan(fanId: string | number): void {
+  props.followOperate?.({ fans_id: fanId, switch_state: true })
 }
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .list {
-    overflow: hidden;
-    padding: 15px;
-    li {
-      border: 1px solid #e7e7e9;
-      width: 17%;
-      float: left;
-      margin:10px 1.5%;
-      text-align: center;
-      padding: 20px 0;
-      img {
-        border-radius: 50%;
-        width: 70px;
-        height: 70px;
-      }
-      div {
-        font-size: 14px;
-        color: #666666;
-        margin: 10px 0;
-      }
+<style lang="scss" scoped>
+.fans-list-view {
+  padding: var(--space-4);
+}
+
+.list {
+  overflow: hidden;
+  padding: var(--space-4);
+
+  li {
+    border: var(--border-width) solid var(--line);
+    width: 17%;
+    float: left;
+    margin: var(--space-2) var(--space-1) var(--space-2) calc(var(--space-3) * 0.5);
+    text-align: center;
+    padding: var(--space-5) 0;
+    box-sizing: border-box;
+
+    img {
+      border-radius: 50%;
+      width: var(--fans-avatar);
+      height: var(--fans-avatar);
+    }
+
+    .fans-name {
+      font-size: var(--font-small);
+      color: var(--text-body);
+      margin: var(--space-2) 0;
+      word-break: break-all;
     }
   }
-</style>
+}
 
+.pagination {
+  .el-pagination {
+    justify-content: center;
+  }
+}
+</style>

@@ -1,103 +1,54 @@
 <template>
   <div class="chart-content">
-    <div ref="chart" :style="{height:height,width:width}"/>
+    <div ref="chartEl" class="chart-box" />
   </div>
 </template>
 
-<script>
-import echarts from 'echarts'
-require('echarts/theme/macarons') // echarts theme
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-news
+ * 描述：折线图，父组件通过 ref 调用 setOptions 更新数据
+ */
+import { ref, onMounted } from 'vue'
+import type { EChartsOption } from 'echarts'
+import { useEcharts } from '@/composables/useEcharts'
 
-export default {
-  props: {
-    className: {
-      type: String,
-      default: 'chart'
-    },
-    width: {
-      type: String,
-      default: '100%'
-    },
-    height: {
-      type: String,
-      default: '350px'
-    },
-    autoResize: {
-      type: Boolean,
-      default: true
-    },
-    chartData: {
-      type: Object,
-      required: false
-    }
-  },
-  data() {
-    return {
-      chart: null,
-      sidebarElm: null
-    }
-  },
-  watch: {
-    chartData: {
-      deep: true,
-      handler(val) {
-        this.setOptions(val)
-      }
-    }
-  },
-  mounted() {
-    this.initChart()
-    // 监听侧边栏的变化
-    this.sidebarElm = document.getElementsByClassName('sidebar-container')[0]
-    this.sidebarElm && this.sidebarElm.addEventListener('transitionend', this.sidebarResizeHandler)
-  },
-  beforeDestroy() {
-    if (!this.chart) {
-      return
-    }
-    if (this.autoResize) {
-      window.removeEventListener('resize', this.__resizeHandler)
-    }
+const props = withDefaults(
+  defineProps<{
+    height?: string
+  }>(),
+  { height: '350px' }
+)
 
-    this.sidebarElm && this.sidebarElm.removeEventListener('transitionend', this.sidebarResizeHandler)
+const chartEl = ref<HTMLElement | null>(null)
+const { setOption } = useEcharts(chartEl)
 
-    this.chart.dispose()
-    this.chart = null
-  },
-  methods: {
-    sidebarResizeHandler(e) {
-      if (e.propertyName === 'width') {
-        this.__resizeHandler()
-      }
-    },
-    setOptions(lineOption) {
-      lineOption = lineOption?lineOption:{
-        xAxis: {
-          type: 'category',
-          boundaryGap: false,
-          data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-        },
-        yAxis: {
-          type: 'value'
-        },
-        series: [{
-          data: [820, 932, 901, 934, 1290, 1330, 1320],
-          type: 'line',
-          areaStyle: {}
-        }]
-      }
-      this.chart.setOption(lineOption)
-    },
-    initChart() {
-      this.chart = echarts.init(this.$refs.chart, 'macarons')
-      this.setOptions()
-    }
-  }
+/** 供父组件调用更新图表 */
+function setOptions(option: EChartsOption): void {
+  setOption(option)
 }
+
+onMounted(() => {
+  const defaultOption: EChartsOption = {
+    xAxis: { type: 'category', boundaryGap: false, data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },
+    yAxis: { type: 'value' },
+    series: [{ data: [820, 932, 901, 934, 1290, 1330, 1320], type: 'line', areaStyle: {} }]
+  }
+  setOption(defaultOption)
+})
+
+defineExpose({ setOptions })
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .chart-content {
-    padding: 0 30px;
-  }
+<style lang="scss" scoped>
+.chart-content {
+  padding: 0 var(--space-6);
+}
+
+.chart-box {
+  height: v-bind('props.height');
+  width: 100%;
+}
 </style>
