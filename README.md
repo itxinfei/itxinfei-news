@@ -69,9 +69,9 @@
 
 ## 关键数字
 
-以下为 2026-12-19 对当前工作区的结构统计（非压测数据）：
+以下为对当前工作区的结构统计（非压测数据；2026-12-23 复核订正，此前统计日期 2026-12-19）：
 
-- **后端结构**：根 POM 聚合 **15 个 Maven 模块**（common、utils、apis、model、article、behavior、user、login、media、admin、crawler、images、migration、gateway、mycat）；约 **557 个 Java 文件**、**9 个后端 Spring 启动类**（admin、article、behavior、crawler、images、login、media、migration、user，多为 `*JarApplication`）、约 **32 个 Controller**。
+- **后端结构**：根 POM 聚合 **15 个 Maven 模块**（common、utils、apis、model、article、behavior、user、login、media、admin、crawler、images、migration、gateway、mycat）；**543 个 Java 文件**（不含 `target/`）、**10 个后端 Spring 启动类**（admin、article、behavior、crawler、gateway、images、login、media、migration、user；除网关 `MyGateway` 外多为 `*JarApplication`）、**27 个 Controller**。
 - **网关端口**：`itxinfei-news-gateway` 配置 `server.port=10000`，应用名 `itxinfei-news-gateway`，active profile 为 `dev`，使用 Spring Cloud Gateway（WebFlux）并开启服务发现路由；其余服务端口由 Nacos 配置下发，以实际启动日志为准。
 - **前端工程（3 个 package.json，全部在 `itxinfei-news-web/`）**：
   - `itxinfei-news-admin`（Vue **3.5.46** + Element Plus **2.14.9** + Pinia **4.1.0** + vue-router **5.6.0** + axios，`npm run dev`，Node **24.16.0**）、`itxinfei-news-wemedia`（Vue 3.5.46 + Element Plus + ECharts **6.1.0** + Pinia，`npm run dev`，Node 24.16.0）、`itxinfei-news-app`（**UniApp** Vue 3.4.21 + Pinia，`npm run dev:h5` / `build:h5`，Node 24.16.0）。
