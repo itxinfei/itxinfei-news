@@ -13,7 +13,7 @@
 # 鉴权两种模式自适应：
 #   1) NACOS_AUTH_ENABLE=true：用 NACOS_USER/NACOS_PASSWORD 登录取 accessToken，随 URL query 携带
 #      （使用本项目自建账号 itxinfei-news/123456；未改动实例内既有用户）；
-#   2) 登录不可用时退回共享栈服务身份头（默认 xfwms: 123456）。
+#   2) 登录不可用时退回共享栈服务身份头（默认 xfwms: 123456；属 88 运行态 Nacos 实体，暂不切换）
 set -euo pipefail
 
 NACOS_HOST="${NACOS_HOST:-192.168.20.88}"
@@ -22,6 +22,7 @@ NAMESPACE_ID="${NAMESPACE_ID:-itxinfei-news}"
 GROUP="${GROUP:-DEFAULT_GROUP}"
 NACOS_USER="${NACOS_USER:-nacos}"
 NACOS_PASSWORD="${NACOS_PASSWORD:-123456}"
+# 同 verify-middleware.sh：identity 是 88 运行态实体，需与 .compose-88.yml 同步变更，勿单方面改这里
 IDENTITY_KEY="${NACOS_IDENTITY_KEY:-xfwms}"
 IDENTITY_VALUE="${NACOS_IDENTITY_VALUE:-123456}"
 
