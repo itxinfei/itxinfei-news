@@ -56,15 +56,15 @@
 | 定位 | 资讯内容平台（读者 / 自媒体 / 管理三端），适合学习微服务、检索与行为数据链路 |
 | 后端 | Spring Boot 4.0.10 + JDK 25 + Spring Cloud Alibaba（Nacos）+ Spring Cloud Gateway，15 个 Maven 模块 |
 | 数据与中间件 | MySQL 多业务库、Elasticsearch 检索、Kafka 行为数据、MyCat 分库模块（版本以各模块 pom 为准） |
-| 前端 | 新主线 `itxinfei-news-web`（admin / wemedia 为 Vue 3 + Vite，app 为 UniApp）；旧 `itxinfei-news-portal`（Vue 2 / Weex）保留 |
+| 前端 | `itxinfei-news-web`（admin / wemedia 为 Vue 3 + Vite，app 为 UniApp）；旧门户 `itxinfei-news-portal` 已移除 |
 | 开源 | Apache-2.0，可自由使用、修改与商用 |
 
 > 本仓为教学 / 演示型微服务骨架，组件与服务数量较多，本地全量启动资源开销大；生产使用前需完成部署编排、配置替换、安全加固与高可用设计，详见「边界与限制」。
 
 ## 三条主线
 
-1. **读者内容主线**：文章与频道（article）、检索（Elasticsearch）、读者端 App（UniApp / 旧 Weex）、媒体与图片（media / images），支撑浏览、搜索与内容展示。
-2. **自媒体创作主线**：自媒体工作台（wemedia，Vue 3 新前端 + 旧 Vue 2 工程），支持写稿、图片素材与提交审核，对应媒体、图片与文章服务。
+1. **读者内容主线**：文章与频道（article）、检索（Elasticsearch）、读者端 App（UniApp）、媒体与图片（media / images），支撑浏览、搜索与内容展示。
+2. **自媒体创作主线**：自媒体工作台（wemedia，Vue 3 + Vite 新前端），支持写稿、图片素材与提交审核，对应媒体、图片与文章服务。
 3. **平台管理与数据主线**：运营后台（admin）、用户与登录（user / login）、行为数据采集（behavior + Kafka）、爬虫（crawler）、数据迁移（migration）、网关（gateway）与 MyCat 分库（mycat），由 Nacos 统一注册配置。
 
 ## 关键数字
@@ -73,9 +73,9 @@
 
 - **后端结构**：根 POM 聚合 **15 个 Maven 模块**（common、utils、apis、model、article、behavior、user、login、media、admin、crawler、images、migration、gateway、mycat）；约 **557 个 Java 文件**、**9 个后端 Spring 启动类**（admin、article、behavior、crawler、images、login、media、migration、user，多为 `*JarApplication`）、约 **32 个 Controller**。
 - **网关端口**：`itxinfei-news-gateway` 配置 `server.port=10000`，应用名 `itxinfei-news-gateway`，active profile 为 `dev`，使用 Spring Cloud Gateway（WebFlux）并开启服务发现路由；其余服务端口由 Nacos 配置下发，以实际启动日志为准。
-- **前端工程（6 个 package.json，新旧两套）**：
-  - 新主线 `itxinfei-news-web/`：`itxinfei-news-admin`（Vue **3.5.46** + Element Plus **2.14.9** + Pinia **4.1.0** + vue-router **5.6.0** + axios，`npm run dev`，Node **24.16.0**）、`itxinfei-news-wemedia`（Vue 3.5.46 + Element Plus + ECharts **6.1.0** + Pinia，`npm run dev`，Node 24.16.0）、`itxinfei-news-app`（**UniApp** Vue 3.4.21 + Pinia，`npm run dev:h5` / `build:h5`，Node 24.16.0）。
-  - 旧遗留 `itxinfei-news-portal/`：portal-admin / portal-wemedia（Vue **2.6** + element-ui **2.4** + ECharts 4 + webpack，Node **14.21.3**）、portal-app（Vue 2.5 + Weex 渲染，Node 14.21.3），仅作历史参考。
+- **前端工程（3 个 package.json，全部在 `itxinfei-news-web/`）**：
+  - `itxinfei-news-admin`（Vue **3.5.46** + Element Plus **2.14.9** + Pinia **4.1.0** + vue-router **5.6.0** + axios，`npm run dev`，Node **24.16.0**）、`itxinfei-news-wemedia`（Vue 3.5.46 + Element Plus + ECharts **6.1.0** + Pinia，`npm run dev`，Node 24.16.0）、`itxinfei-news-app`（**UniApp** Vue 3.4.21 + Pinia，`npm run dev:h5` / `build:h5`，Node 24.16.0）。
+  - 旧门户 `itxinfei-news-portal/`（Vue 2 / Weex）已于 2026-12-23 从仓库移除，功能由上述三端承接。
 - **数据脚本**：随仓 SQL 含主脚本 `itxinfei_news.sql`（约 **117** 张表、**49** 条 INSERT）与 `bak.sql` 备份（约 **393** 张表、**71** 条 INSERT，可能为全量 / 分库导出，导入前需核对）。
 - **演示与素材**：`docs/demo/` 含 **admin / app / wemedia** 三端静态演示（另有 assets 资源目录），`docs/screenshots/` 附 **4 张**截图，`docs/paid/` 附商业交付方案，`docs/brand/banner.png` 为项目 Banner，`docs/badges/` 含本地徽章 SVG。
 - **编译验证**：2026-12-19 在本机 JDK 25 环境执行 `mvn -DskipTests compile` **EXIT=0**（15 个模块全量编译通过）。
@@ -124,7 +124,6 @@ itxinfei-news/
 ├── itxinfei-news-gateway/         API 网关（端口 10000）
 ├── itxinfei-news-mycat/           MyCat 分库中间件模块
 ├── itxinfei-news-web/             新前端：admin / wemedia（Vue3+Vite）、app（UniApp）
-├── itxinfei-news-portal/          旧前端：admin / wemedia（Vue2+webpack）、app（Weex）
 ├── deploy/                        部署相关文件
 ├── docs/                          演示站、截图、商业方案、徽章与品牌素材
 └── tools/                         辅助工具
@@ -185,9 +184,9 @@ npm install
 npm run dev:h5
 ```
 
-### 4. 旧前端（仅历史参考，Node 14.21.3）
+### 4. 旧门户已移除
 
-`itxinfei-news-portal/` 下的 portal-admin / portal-wemedia / portal-app 为 Vue 2 + webpack / Weex 旧工程，需使用 Node 14.21.3 安装依赖并按各自 `package.json` 脚本启动；新功能建议在 `itxinfei-news-web` 主线开发。
+旧门户 `itxinfei-news-portal/`（portal-admin / portal-wemedia / portal-app，Vue 2 + webpack / Weex）功能已由 `itxinfei-news-web` 三端承接，自 2026-12-23 起从仓库移除；如需查阅历史实现可用 `git log -- itxinfei-news-portal`。
 
 ### 5. 访问在线演示（无需本地环境）
 
@@ -209,7 +208,6 @@ npm run dev:h5
 
 - **教学 / 演示型微服务骨架**：本仓用于学习与二次开发，服务与中间件数量多（Nacos、Elasticsearch、Kafka、MyCat、MySQL 等），本地全量启动资源开销大，不承诺开箱即用于生产资讯平台。
 - **配置含开发示例凭据**：网关配置默认连接内网 Nacos `192.168.20.88:8848` 并带有示例账号密码，仅用于开发 / 演示；生产必须替换为自有地址、使用配置加密与最小权限账号，避免真实密钥入库。
-- **新旧前端并存**：`itxinfei-news-web`（Vue 3 / UniApp，Node 24.16.0）为当前主线；`itxinfei-news-portal`（Vue 2 / Weex，Node 14.21.3）为遗留工程，两者 Node 版本与构建方式不同，需分别管理依赖，新功能不应继续在旧 portal 上堆叠。
 - **SQL 脚本需核对**：`itxinfei_news.sql` 与 `bak.sql` 的表 / 数据量差异较大，`bak.sql` 可能是全量备份或分库导出；导入前务必核对目标库、字符集、外键与重复执行风险，勿直接在生产库执行。
 - **大数据组件版本以 pom 为准**：Elasticsearch、Kafka、MyCat 等组件的具体版本、启用方式与连接配置以各模块 `pom.xml`、配置文件与 `deploy/` 目录为准；本 README 的结构数字为 2026-12-19 工作区实测。
 - **演示站为静态 mock**：`docs/demo/` 三端仅展示界面与交互，不连接真实微服务、不写入数据库；资讯内容为教学演示数据，不构成真实新闻来源，也不代表具备新闻采编 / 发布资质。
@@ -242,8 +240,8 @@ npm run dev:h5
 **2. 启动报 Nacos 连接失败或鉴权失败？**
 网关默认指向 `192.168.20.88:8848`（namespace `itxinfei-news`），请确认网络可达，或改为自建 Nacos 地址并核对 namespace、group、账号密码；生产环境应使用加密配置与最小权限凭据。
 
-**3. 新前端和旧 portal 有什么区别？**
-`itxinfei-news-web` 是 Vue 3 + Vite + Element Plus / UniApp 的当前主线（Node 24.16.0）；`itxinfei-news-portal` 是 Vue 2 + webpack / Weex 的旧工程（Node 14.21.3），仅作历史参考，新功能建议在 web 主线开发。
+**3. 旧门户 itxinfei-news-portal 为什么移除了？**
+旧门户为 Vue 2 + webpack / Weex 工程，功能已由 `itxinfei-news-web`（Vue 3 + Vite / UniApp）三端承接，2026-12-23 从仓库移除；如需历史实现见 `git log -- itxinfei-news-portal`。
 
 **4. 读者端 App 如何启动？**
 `itxinfei-news-web/itxinfei-news-app` 为 UniApp 工程，使用 `npm run dev:h5` 启动 H5 开发服务器，`npm run build:h5` 构建 H5 产物；其他端（App / 小程序）需按 UniApp 官方方式在 HBuilderX 或对应 CLI 中构建。

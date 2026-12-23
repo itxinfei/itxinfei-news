@@ -11,7 +11,6 @@
 | `itxinfei-news-web/itxinfei-news-admin` | Vue ^3.5.46 / Element Plus ^2.14.9 / Pinia ^4.1.0 / Vite ^8.4.1 / TS ^6.0.3 | `src/theme.css` | 在用 |
 | `itxinfei-news-web/itxinfei-news-wemedia` | Vue ^3.5.46 / Element Plus ^2.14.9 / Pinia ^4.1.0 / Vite ^8.4.1 / TS ^6.0.3 | `src/tokens.css` | 在用 |
 | `itxinfei-news-web/itxinfei-news-app` | uni-app / Vue ^3.4.21 / Pinia ^2.2.6 / Vite ^5.4.8 / TS ^5.5.4 | `src/tokens.css` | 在用 |
-| `itxinfei-news-portal/**`（三套） | Vue ^2.6.5 / Element UI ^2.4.11 | `src/styles/variables.scss` | **冻结**，只修 bug 不加新页面 |
 
 ## 2. 品牌色：存在冲突，待拍板
 
@@ -81,4 +80,3 @@
 
 1. 拍板主色（`#F74346` vs `#ED4040`）。
 2. 拍板后把 admin / wemedia 的 `--el-color-primary` 六档与 `--brand` 成套改齐。
-3. `itxinfei-news-portal` 三套 Vue 2 工程保持冻结，不参与令牌收敛。
