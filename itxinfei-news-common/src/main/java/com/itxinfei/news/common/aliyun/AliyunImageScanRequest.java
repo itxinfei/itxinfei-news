@@ -34,7 +34,9 @@ import java.util.UUID;
 @Setter
 @Configuration
 @ConfigurationProperties(prefix = "aliyun")
-@PropertySource("classpath:aliyun.properties")
+// ignoreResourceNotFound：本地/测试环境不入库真实凭证（见 aliyun.properties.example），缺失时跳过；
+// 生产凭据由 Nacos 的 aliyun.access-key / aliyun.secret 提供，绑定行为不变。
+@PropertySource(value = "classpath:aliyun.properties", ignoreResourceNotFound = true)
 public class AliyunImageScanRequest {
 
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AliyunImageScanRequest.class);
