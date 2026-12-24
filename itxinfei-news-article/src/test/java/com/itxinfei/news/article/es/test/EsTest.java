@@ -11,6 +11,7 @@ import com.itxinfei.news.model.common.constants.ESIndexConstants;
 import com.itxinfei.news.model.mappers.app.ApArticleContentMapper;
 import com.itxinfei.news.model.mappers.app.ApArticleMapper;
 import com.itxinfei.news.utils.common.ZipUtils;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -18,6 +19,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.io.IOException;
 import java.util.List;
 
+@Disabled("需 dev 中间件 Elasticsearch(9200)；dev 机未启动时写索引必然失败，默认构建跳过。中间件就绪后可移除本注解手动执行")
 @SpringBootTest
 public class EsTest {
 
