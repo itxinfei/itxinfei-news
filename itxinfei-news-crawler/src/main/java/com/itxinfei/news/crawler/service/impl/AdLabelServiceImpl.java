@@ -10,6 +10,7 @@ import lombok.extern.log4j.Log4j2;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,6 +31,10 @@ public class AdLabelServiceImpl implements AdLabelService {
     private AdChannelLabelMapper adChannelLabelMapper;
 
     @Override
+    // 该方法内部会 insert 新标签（自调用 add* 不经 AOP，仍落在本方法的事务里），
+    // 而事务配置按方法名把 get* 判为只读事务，insert 会报 "Connection is read-only"。
+    // 显式声明可写事务，与真实读写语义对齐。
+    @Transactional(readOnly = false, transactionManager = "mysqlCoreDataSourceTransactionManager")
     public String getLabelIds(String labels) {
         long currentTimeMillis = System.currentTimeMillis();
         log.info("获取channel信息，标签:labels:{}", labels);

@@ -40,7 +40,7 @@ public class UserRelationControllerTest {
         dto.setOperation((short)0);
         dto.setArticleId(1);
         dto.setAuthorId(1);
-        MockHttpServletRequestBuilder builder = MockMvcRequestBuilders.post("/api/v1/login/user_follow");
+        MockHttpServletRequestBuilder builder = MockMvcRequestBuilders.post("/api/v1/user/user_follow");
         builder.contentType(MediaType.APPLICATION_JSON_VALUE)
                 .content(mapper.writeValueAsBytes(dto));
         mvc.perform(builder).andExpect(MockMvcResultMatchers.status().isOk()).andDo(MockMvcResultHandlers.print());
@@ -54,7 +54,7 @@ public class UserRelationControllerTest {
         dto.setOperation((short)1);
         dto.setArticleId(1);
         dto.setAuthorId(1);
-        MockHttpServletRequestBuilder builder = MockMvcRequestBuilders.post("/api/v1/login/user_follow");
+        MockHttpServletRequestBuilder builder = MockMvcRequestBuilders.post("/api/v1/user/user_follow");
         builder.contentType(MediaType.APPLICATION_JSON_VALUE)
                 .content(mapper.writeValueAsBytes(dto));
         mvc.perform(builder).andExpect(MockMvcResultMatchers.status().isOk()).andDo(MockMvcResultHandlers.print());
