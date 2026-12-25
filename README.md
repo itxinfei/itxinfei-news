@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-news/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-news/demo/admin/"><b>🖥️ 运营后台</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-news/demo/app/"><b>📱 读者端</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-news/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
+  <a href="https://itxinfei-news.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-news.pages.dev/demo/admin/"><b>🖥️ 运营后台</b></a> ·
+  <a href="https://itxinfei-news.pages.dev/demo/app/"><b>📱 读者端</b></a> ·
+  <a href="https://itxinfei-news.pages.dev/demo/wemedia/"><b>✍️ 自媒体工作台</b></a>
 </p>
 
 <p align="center">
@@ -105,9 +105,9 @@
 
 在线静态演示（访问码 `itxinfei`，`admin / 123456`）：
 
-- [运营后台（GitHub Pages）](https://itxinfei.github.io/itxinfei-news/demo/admin/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/admin/)
-- [读者端（GitHub Pages）](https://itxinfei.github.io/itxinfei-news/demo/app/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/app/)
-- [自媒体工作台（GitHub Pages）](https://itxinfei.github.io/itxinfei-news/demo/wemedia/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/wemedia/)
+- [运营后台（GitHub Pages）](https://itxinfei-news.pages.dev/demo/admin/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/admin/)
+- [读者端（GitHub Pages）](https://itxinfei-news.pages.dev/demo/app/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/app/)
+- [自媒体工作台（GitHub Pages）](https://itxinfei-news.pages.dev/demo/wemedia/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/demo/wemedia/)
 
 > 在线演示为静态 mock，不连接真实微服务与大数据组件；完整功能以本地启动的前后端为准。
 
@@ -200,11 +200,11 @@ npm run dev:h5
 
 ### 5. 访问在线演示（无需本地环境）
 
-打开 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-news/) 或 [Cloudflare 镜像](https://itxinfei-news.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看三端静态演示；在线页面不连接真实微服务。
+打开 [GitHub Pages 演示站](https://itxinfei-news.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-news.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看三端静态演示；在线页面不连接真实微服务。
 
 ## 文档与资源
 
-- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-news/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/)
+- [项目官网（GitHub Pages）](https://itxinfei-news.pages.dev/) · [Cloudflare 镜像](https://itxinfei-news.pages.dev/)
 - [docs/demo/](docs/demo/)：admin / app / wemedia 三端静态演示站源码。
 - [docs/screenshots/](docs/screenshots/)：界面截图；[docs/paid/](docs/paid/)：商业交付说明；[docs/badges/](docs/badges/)：本地徽章。
 - [DESIGN.md](DESIGN.md)：设计说明；[README.en.md](README.en.md)：English README；[CHANGELOG.md](CHANGELOG.md)：版本变更。
@@ -260,7 +260,7 @@ npm run dev:h5
 优先核对并导入主脚本 `itxinfei_news.sql`；`bak.sql` 表与数据量更大，可能是备份或分库导出，导入前确认目标库与重复执行风险，避免覆盖已有数据。
 
 **6. 在线演示怎么进？**
-访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-news/) 或 [Cloudflare 镜像](https://itxinfei-news.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看三端静态演示；在线页面不连接真实后端。
+访问 [GitHub Pages](https://itxinfei-news.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-news.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看三端静态演示；在线页面不连接真实后端。
 
 **7. 如何编译验证后端？**
 在仓库根目录执行 `mvn -DskipTests compile`，2026-12-19 本机 JDK 25 环境验证 EXIT=0；该结果仅代表本地编译通过。
