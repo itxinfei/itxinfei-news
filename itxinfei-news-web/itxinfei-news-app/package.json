@@ -42,6 +42,7 @@
     "postcss-scss": "4.0.9",
     "rollup": "4.14.3",
     "sass": "1.79.0",
+    "stylelint": "18.1.0",
     "stylelint-config-prettier": "9.0.5",
     "stylelint-declaration-strict-value": "1.10.11",
     "typescript": "6.0.3",
