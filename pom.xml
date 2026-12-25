@@ -68,7 +68,7 @@
         <ali.core.version>4.7.10</ali.core.version>
         <ali.green.version>3.6.6</ali.green.version>
         <reflections.version>0.10.2</reflections.version>
-        <minio.version>8.6.0</minio.version>
+        <minio.version>9.0.4</minio.version>
         <!-- ZooKeeper 客户端：与 curator 5.9.0 匹配，避免 hbase 传递引入 3.4.10 -->
         <zookeeper.version>3.9.3</zookeeper.version>
         <!-- Hadoop 客户端：3.4.3 包含 HADOOP-19212（UGI 改用 Subject.current()），修复 JDK 25 下 getSubject is not supported -->
