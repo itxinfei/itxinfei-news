@@ -72,7 +72,7 @@
         <!-- ZooKeeper 客户端：与 curator 5.9.0 匹配，避免 hbase 传递引入 3.4.10 -->
         <zookeeper.version>3.9.3</zookeeper.version>
         <!-- Hadoop 客户端：3.4.3 包含 HADOOP-19212（UGI 改用 Subject.current()），修复 JDK 25 下 getSubject is not supported -->
-        <hadoop.version>3.4.3</hadoop.version>
+        <hadoop.version>3.5.0</hadoop.version>
         <spring.boot.admin.version>4.0.4</spring.boot.admin.version>
         <baidu.version>4.16.27</baidu.version>
         <skipTests>true</skipTests>
