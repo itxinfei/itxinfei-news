@@ -22,7 +22,7 @@
         <itxinfei-news.okio.version>1.14.0</itxinfei-news.okio.version>
         <!-- webmagic 0.7.3 按 jedis 2.9.0 API 编译（JedisPool 构造器、RedisScheduler.sadd）；
              上游 BOM 顶成 7.4.1 后运行时报 NoSuchMethodError: Jedis.sadd(String, String[]) -->
-        <itxinfei-news.jedis.version>2.9.0</itxinfei-news.jedis.version>
+        <itxinfei-news.jedis.version>8.1.0</itxinfei-news.jedis.version>
         <!-- 父 pom 全局把 jsoup 管到 1.24.1，但 xsoup 0.3.1（webmagic 的 xpath 实现）依赖
              org.jsoup.helper.StringUtil，该类 1.15+ 已移除；本模块单独钉住含此类的最高版本 1.11.3。
              只影响 crawler：其余模块用 jsoup 新 API（如 Safelist），保持新版不受牵连。 -->
