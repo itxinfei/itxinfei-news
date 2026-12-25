@@ -6,6 +6,41 @@
 
 ---
 
+## [1.1.0] - 2026-12-25
+
+### 新增
+
+- feat: 新闻移动端升级 vue3.5 + vite8 + TS，对齐 uni-app alpha-50401
+
+### 修复
+
+- fix: news-app 补齐 stylelint 依赖并修正失效的样式守卫配置
+- fix: 修复 news 三处测试真缺陷（关注接口URL、阿里云凭证缺失、只读事务内写入）
+- fix: 测试数据源凭据对齐部署手册口径，恢复 MySQL 类用例
+- fix(docs): 官网内容对齐真实仓库（15 个微服务）
+
+### 文档与维护
+
+- chore: 补齐开源协作基建（CODEOWNERS / dependabot / 行为准则）
+- docs(readme): 开头点明克隆后跑不起来是正常的，避免重复提问
+- test: 标注依赖未启动中间件的用例 @Disabled（ES/Kafka/ZK/Mongo）并写明原因
+- build: 加 .mvn/jvm.config 抑制 lombok 在 JDK25 的 Unsafe 弃用告警
+- docs: 订正关键数字统计（Java 543/启动类 10 含网关/Controller 27）
+- style: 字体栈统一 Noto Sans SC 优先，清理商业字体声明
+- style: 全站字体改用免费可商用的思源黑体（Noto Sans SC），清除商业字体声明
+- docs: 移除废弃旧门户 itxinfei-news-portal，功能由 news-web 三端承接
+- chore: 共享 Nacos 服务身份由 xfwms 切换为 itxinfei
+- chore: 删除 Quartz 死种子 WmNewsStatisticJob
+- docs: 官网页脚「前端与文档」换成本仓 README 与文档目录，去除他方 jpower 外链
+- docs: 标注 Nacos identity 为 88 运行态实体，暂不切换
+- chore: 同步 lockfile（依赖去 ^/~ 钉版后）
+- chore: 前端依赖去 ^/~，钉精确版本
+- refactor: 清理旧代号，Quartz 类名与配置前缀统一现名
+- docs: news-portal 标记废弃归档，口径指向主线 itxinfei-news-web
+- refactor(ui): 门户三端由 vue-cli 迁移到 vite，移除 babel/postcss 与环境配置
+- chore(security): SCA 依赖版本对齐（httpcore5 5.4.3 / httpclient5 5.6.3 / commons-compress 1.28.0 / poi 6.0.0 / minio 8.6.0 / guava 33.7.2-jre / commons-io 2.22.0 / commons-beanutils 1.11.0 / commons-collections 3.2.2 / httpclient 4.5.14）+ 明文凭据改环境变量注入
+
+
 ## [未发版] 2026-10-23
 
 | 日期 | 模块 | 变更内容 | 提交 |
