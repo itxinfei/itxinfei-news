@@ -98,6 +98,8 @@ docs/18-测试账号与人工测试手册.md
 # 第三方安装包（体积大、无源码价值）
 docs/MicroSIP-*.zip
 docs/MicroSIP-*/
+# 第三方中间件二进制（MyCat 服务端，许可自核，改为部署期自备）
+itxinfei-news-mycat/libs/*.jar
 docs/img/
 pd_auth.sql
 pd_goods_info.sql
