@@ -52,7 +52,7 @@ import java.util.Map;
  * <p>
  * 增加了如果下载失败后自动调用 selenium 的方式进行文档下载
  *
- * @author code4crafter@gmail.com <br>
+ * @author itxinfei（心飞为你飞）
  * @since 0.1.0
  */
 @Log4j2
